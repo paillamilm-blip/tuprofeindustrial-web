@@ -195,6 +195,17 @@ export const getSubproductExactTimes = (slot: string) => {
       wa: "18:30",
     };
   }
+  if (slot === "23:59") {
+    return {
+      video: "23:59",
+      cover: "23:59",
+      carousel: "23:59",
+      stories: "23:59",
+      copy: "23:59",
+      comment: "23:59",
+      wa: "07:30",
+    };
+  }
   return {
     video: "21:15",
     cover: "21:15",
@@ -492,13 +503,16 @@ export function GrillaCockpitClient({
       let timeSlot = "12:30";
       if (vAction.time.includes("17") || vAction.time.includes("18")) timeSlot = "17:30";
       if (vAction.time.includes("20") || vAction.time.includes("21")) timeSlot = "21:15";
+      if (vAction.time.includes("23")) timeSlot = "23:59";
 
       const associated = dayTasks.filter((a) => {
-        if (a.id === vAction.id) return false;
+        if (a.id === vAction.id || a.category === "video") return false;
         if (timeSlot === "12:30") return a.minutesFromMidnight <= 14 * 60;
         if (timeSlot === "17:30")
           return a.minutesFromMidnight > 14 * 60 && a.minutesFromMidnight < 20 * 60;
-        return a.minutesFromMidnight >= 20 * 60;
+        if (timeSlot === "21:15")
+          return a.minutesFromMidnight >= 20 * 60 && a.minutesFromMidnight < 23 * 60;
+        return a.minutesFromMidnight >= 23 * 60;
       });
 
       const carousel = currentDayData.carousels.find(
