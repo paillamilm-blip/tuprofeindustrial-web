@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-28T08:28:32-03:00",
+  "syncedAt": "2026-11-29T15:38:00-03:00",
   "syncSource": "publicar-scan",
   "registroEntries": 0,
   "completedBaseline": {
@@ -11,11 +11,31 @@
       "jue-1230-video": true,
       "jue-1730-video": true,
       "jue-2115-video": true
+    },
+    "vie27": {
+      "vie-1230-video": true,
+      "vie-1730-video": true,
+      "vie-2115-video": true
+    },
+    "sab28": {
+      "sab-1230-video": true,
+      "sab-1730-video": true,
+      "sab-2115-video": true
+    },
+    "dom29": {
+      "dom-1230-video": true
     }
   },
-  "prunedPastVideos": [],
-  "activeVideoCount": 9,
-  "activeVideoSizeMb": 66.2,
+  "prunedPastVideos": [
+    "VIERNES-1230-video-inecuaciones-signo.mp4",
+    "VIERNES-1730-video-maxima-ganancia-vertice.mp4",
+    "VIERNES-2115-noche07-copo-koch.mp4",
+    "SABADO-1230-video-funcion-inversa.mp4",
+    "SABADO-1730-video-interseccion-ejes.mp4",
+    "SABADO-2115-noche08-identidad-euler.mp4"
+  ],
+  "activeVideoCount": 3,
+  "activeVideoSizeMb": 30.1,
   "weekendReadiness": [
     {
       "iso": "2026-11-27",
@@ -23,23 +43,23 @@
       "status": "calibrado",
       "summary": "Inecuaciones trampa · Máxima Ganancia · Fractales",
       "assetCount": 32,
-      "notes": "Detectados 32 archivos calibrados recientes"
+      "notes": "Completado"
     },
     {
       "iso": "2026-11-28",
       "label": "Sábado 28 Noviembre",
       "status": "calibrado",
-      "summary": "Intersección Ejes · Función Inversa · Infinito de Hilbert",
+      "summary": "Función Inversa · Intersección Ejes · Identidad de Euler",
       "assetCount": 35,
-      "notes": "Detectados 35 archivos calibrados recientes"
+      "notes": "Completado"
     },
     {
       "iso": "2026-11-29",
       "label": "Domingo 29 Noviembre",
       "status": "calibrado",
-      "summary": "Puntos Clave PAES · Ritual Calma · Mensaje de Confianza",
-      "assetCount": 29,
-      "notes": "Detectados 29 archivos calibrados recientes"
+      "summary": "5 Trampas DEMRE · Regla de los 45s · Ritual de Calma PAES 2027",
+      "assetCount": 38,
+      "notes": "Renderizado HD Gemini Charon 17:30 y 21:15 listo"
     }
   ]
 }
