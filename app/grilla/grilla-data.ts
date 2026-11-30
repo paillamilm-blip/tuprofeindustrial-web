@@ -139,9 +139,9 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         role: "matias",
         title: "Video Funciones #1: Las 2 Prohibiciones del Dominio Real",
         detail:
-          "Dual · IG: consola_error (44.9s Escena Fija + Carrusel 8 láminas) | TikTok: pizarra_acrilica (22.0s Portada 0,5s).",
+          "Dual · IG: consola_error (44.9s Escena Fija + Carrusel 8 láminas) | TikTok: pizarra_acrilica (29.8s Portada 0,5s).",
         videoDownloadUrl: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB) + TikTok (2.0 MB)",
+        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB) + TikTok (2.5 MB)",
         assetPreview: {
           url: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
           downloadUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
@@ -159,10 +159,10 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "22.0 s · Portada 0,5 s limpia",
+            durationTarget: "29.8 s · Portada 0,5 s limpia",
             visualFocus: "Portada blanca minimalista sin cajas · 1 foco gigante f(x) = √(x−3)/(x−5)",
             mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
-            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (2.0 MB)",
+            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (2.5 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
             coverName: "Portada TikTok Dominio Real",
           },
