@@ -229,18 +229,30 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         role: "matias",
         title: "Dato Nocturno: ¿Por qué dividir por cero rompe cualquier sistema?",
         detail:
-          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s ¿Sabías que...?).",
-        videoLabel: "Pendiente de renderizar · Lunes 21:00 (Dual IG + TikTok)",
+          "Dual · IG: consola_noche Ámbar (56.9s Escena Fija) | TikTok: pizarra_acrilica (29.1s Portada limpia).",
+        videoDownloadUrl: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
+        videoLabel: "LUNES-2100-ig-dividir-por-cero.mp4 (4.4 MB) + TikTok (2.4 MB)",
+        assetPreview: {
+          url: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
+          downloadUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
+          name: "Portada Lunes 21:00 IG",
+        },
         dual: {
           ig: {
             theme: "consola_noche · Blackprint Ámbar",
-            durationTarget: "42–50 s · Simulación profunda",
-            visualFocus: "Terminal oscura · Ramas disparándose a −∞ y +∞ en x = 5",
+            durationTarget: "56.9 s · Escena fija + gráfica 1/x",
+            visualFocus: "Terminal oscura · Contradicción 0·c = 1 + curva 1/x",
+            mp4Url: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
+            mp4Label: "LUNES-2100-ig-dividir-por-cero.mp4 (4.4 MB)",
+            coverUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "20–26 s · Curiosidad rápida",
-            visualFocus: "Pizarra blanca · 1/0 en gigante + cortocircuito / resonancia real",
+            durationTarget: "29.1 s · Portada limpia + 1/0",
+            visualFocus: "Pizarra blanca · ¿Por qué 1/0 no es infinito? + curva 1/x",
+            mp4Url: "/motor-assets/videos/LUNES-2100-tiktok-dividir-por-cero.mp4",
+            mp4Label: "LUNES-2100-tiktok-dividir-por-cero.mp4 (2.4 MB)",
+            coverUrl: "/motor-assets/portadas/LUNES-2100-tiktok-dividir-por-cero.jpg",
           },
         },
         copies: [
@@ -250,22 +262,19 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             tone: "primary",
             text: `¿Por qué dividir por cero no da «infinito», sino que rompe el sistema? ⚡🌌
 
-En f(x) = 1 / (x - 5), mira qué ocurre en el análisis preliminar cuando te acercas a x = 5:
-• Por la derecha (5,001) ➔ f(x) = +1.000 (se dispara a +∞).
-• Por la izquierda (4,999) ➔ f(x) = -1.000 (se desploma a -∞).
+Si 1/0 fuera un número c, entonces 0 · c tendría que dar 1. Imposible: cero por cualquier cosa es cero. Y 0/0 es peor: cualquier número cumple, así que no hay respuesta única.
 
-Dos límites opuestos en el mismo punto: la función se parte en una ASÍNTOTA VERTICAL.
-En ingeniería eso equivale a un cortocircuito eléctrico (R → 0) o una resonancia mecánica destructiva.
+En la curva y = 1/x se ve el corte: por la derecha sube a +∞ y por la izquierda cae a −∞. En x = 0 no hay valor que leer, y un controlador que divide por el sensor se cae justo ahí.
 
-💬 ¿En qué ramo viste aparecer tu primera asíntota vertical?
-📩 Comparte este dato nocturno y escríbeme «TUTORÍA» por DM si estás preparando finales.
+👉 ¿Y (−1)/0? ¿Se va a −∞ o tampoco existe? Te leo en comentarios.
+💾 Guárdalo para tu certamen de Cálculo y escríbeme «TUTORÍA» por DM si estás preparando finales.
 
-Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
+Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
           },
           {
             key: "lun2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Por qué dividir por cero rompe cualquier sistema en ingeniería? ⚡ Mira cómo nace una asíntota vertical cuando x se acerca por izquierda (-∞) y derecha (+∞) 👇 Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #fisica`,
+            text: `¿Por qué 1/0 no da infinito? 🌙 Si 1/0 fuera un número, cero por ese número daría 1. Imposible. ¿Y (−1)/0? Te leo 👇 Creado con IA. #tuprofeindustrial #calculo #ingenieria #matematicas`,
           },
           {
             key: "lun2100-pin",
@@ -281,7 +290,7 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
         id: "vid-lun-1300-ig",
         time: "13:00",
         title: "IG Consola: 2 Prohibiciones del Dominio Real",
-        duration: "48.9s",
+        duration: "44.9s",
         mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
         mp4Name: "LUNES-1300-ig-dominio-real.mp4",
         coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
@@ -291,11 +300,31 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
         id: "vid-lun-1300-tt",
         time: "13:00",
         title: "TikTok Blanco: Trampa del Dominio Real",
-        duration: "22.2s",
+        duration: "29.8s",
         mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
         mp4Name: "LUNES-1300-tiktok-dominio-real.mp4",
         coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
         coverName: "LUNES-1300-tiktok-dominio-real.jpg",
+      },
+      {
+        id: "vid-lun-2100-ig",
+        time: "21:00",
+        title: "IG Dato Nocturno: ¿Por qué 1/0 rompe todo?",
+        duration: "56.9s",
+        mp4Url: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
+        mp4Name: "LUNES-2100-ig-dividir-por-cero.mp4",
+        coverUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
+        coverName: "LUNES-2100-ig-dividir-por-cero.jpg",
+      },
+      {
+        id: "vid-lun-2100-tt",
+        time: "21:00",
+        title: "TikTok Blanco: ¿Por qué 1/0 no es infinito?",
+        duration: "29.1s",
+        mp4Url: "/motor-assets/videos/LUNES-2100-tiktok-dividir-por-cero.mp4",
+        mp4Name: "LUNES-2100-tiktok-dividir-por-cero.mp4",
+        coverUrl: "/motor-assets/portadas/LUNES-2100-tiktok-dividir-por-cero.jpg",
+        coverName: "LUNES-2100-tiktok-dividir-por-cero.jpg",
       },
     ],
     carousels: [
@@ -321,6 +350,20 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
         tag: "DM «TUTORÍA» 9:16",
         url: "/motor-assets/historias/lunes-1300-historia-02-clases.png",
         downloadName: "lunes-1300-historia-02-clases.png",
+      },
+      {
+        id: "st-lun-2100-1",
+        title: "21:00 Encuesta ¿1/0 es infinito?",
+        tag: "Encuesta 9:16",
+        url: "/motor-assets/historias/lunes-2100-historia-01-encuesta.png",
+        downloadName: "lunes-2100-historia-01-encuesta.png",
+      },
+      {
+        id: "st-lun-2100-2",
+        title: "21:00 Dato Nocturno · Tutorías",
+        tag: "DM «TUTORÍA» 9:16",
+        url: "/motor-assets/historias/lunes-2100-historia-02-clases.png",
+        downloadName: "lunes-2100-historia-02-clases.png",
       },
     ],
   },
