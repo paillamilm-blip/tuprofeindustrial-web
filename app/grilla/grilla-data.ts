@@ -119,10 +119,10 @@ export const SLIDE_NAMES_8 = [
 ];
 
 const PINNED_COMMENT_TUTORIAS =
-  "📌 ¿Necesitas reforzar Funciones, Cálculo o preparar exámenes? Cupos abiertos para Tutorías personalizadas ($20.000/h), Programa de Nivelación de Contenidos ($100.000 / 6h) y Programa Intensivo de Ingeniería ($600.000 / 36h). Escríbeme «TUTORÍA» por mensaje interno (DM) para coordinar 📩";
+  "📌 ¿Necesitas reforzar Funciones, Cálculo o preparar exámenes? Cupos abiertos para Tutorías personalizadas, Programa de Nivelación de Contenidos y Programa Intensivo de Ingeniería. Escríbeme «TUTORÍA» por mensaje interno (DM) para evaluar tu caso y coordinar 📩";
 
 const PINNED_COMMENT_NOCHE =
-  "📌 ¿Quieres dominar Funciones, Cálculo y Física con método de Ingeniero Industrial? Agenda tus Tutorías personalizadas ($20.000/h, online todo Chile y presencial RM). Envíame «TUTORÍA» por DM 📲";
+  "📌 ¿Quieres dominar Funciones, Cálculo y Física con método de Ingeniero Industrial? Cupos abiertos para Tutorías personalizadas (online en todo Chile y presencial en Santiago). Envíame «TUTORÍA» por DM 📲";
 
 export const DAYS_DATA: Record<DayKey, DaySchedule> = {
   lun30: {
@@ -139,18 +139,32 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         role: "matias",
         title: "Video Funciones #1: Las 2 Prohibiciones del Dominio Real",
         detail:
-          "Dual · IG: consola_error (48s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (24s Blanco Limpio).",
-        videoLabel: "Pendiente de renderizar · Lunes 13:00 (Dual IG + TikTok)",
+          "Dual · IG: consola_error (48.9s + Carrusel 8 láminas) | TikTok: pizarra_acrilica (22.2s Blanco Limpio).",
+        videoDownloadUrl: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
+        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (6.7 MB) + TikTok (3.3 MB)",
+        assetPreview: {
+          url: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
+          downloadUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
+          name: "Portada Lunes 13:00 IG",
+        },
         dual: {
           ig: {
             theme: "consola_error · Rojo Alerta",
-            durationTarget: "45–55 s · Desarrollo + Resumen",
+            durationTarget: "48.9 s · Desarrollo + Resumen",
             visualFocus: "Marco TPI 7.6 · Cascada algebraica + Recta [3, +∞[ y asíntota x ≠ 5",
+            mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
+            mp4Label: "LUNES-1300-ig-dominio-real.mp4 (6.7 MB)",
+            coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
+            coverName: "Portada IG Dominio Real",
           },
           tiktok: {
-            theme: "cuaderno_del_profe · Blanco Cuadriculado",
-            durationTarget: "22–28 s · Trampa en 0,5 s",
-            visualFocus: "Fondo blanco limpio · Foco gigante f(x) = √(x−3)/(x−5) en el frame 1",
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "22.2 s · Trampa en 0,5 s",
+            visualFocus: "Fondo blanco limpio · Foco gigante √(x−3)/(x−5) en el frame 1",
+            mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
+            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (3.3 MB)",
+            coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
+            coverName: "Portada TikTok Dominio Real",
           },
         },
         copies: [
@@ -262,9 +276,53 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
         ],
       },
     ],
-    videos: [],
-    carousels: [],
-    stories: [],
+    videos: [
+      {
+        id: "vid-lun-1300-ig",
+        time: "13:00",
+        title: "IG Consola: 2 Prohibiciones del Dominio Real",
+        duration: "48.9s",
+        mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
+        mp4Name: "LUNES-1300-ig-dominio-real.mp4",
+        coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
+        coverName: "LUNES-1300-ig-dominio-real.jpg",
+      },
+      {
+        id: "vid-lun-1300-tt",
+        time: "13:00",
+        title: "TikTok Blanco: Trampa del Dominio Real",
+        duration: "22.2s",
+        mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
+        mp4Name: "LUNES-1300-tiktok-dominio-real.mp4",
+        coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
+        coverName: "LUNES-1300-tiktok-dominio-real.jpg",
+      },
+    ],
+    carousels: [
+      {
+        id: "car-lun-1300",
+        title: "Carrusel 8 Láminas: Dominio Real √(x-3)/(x-5)",
+        subtitle: "Incluye Slide 7 Formulario de Bolsillo",
+        folderPath: "/motor-assets/carruseles/lunes-1300-dominio-real",
+        slides: SLIDE_NAMES_8,
+      },
+    ],
+    stories: [
+      {
+        id: "st-lun-1300-1",
+        title: "13:00 Encuesta Dominio Real",
+        tag: "Encuesta 9:16",
+        url: "/motor-assets/historias/lunes-1300-historia-01-encuesta.png",
+        downloadName: "lunes-1300-historia-01-encuesta.png",
+      },
+      {
+        id: "st-lun-1300-2",
+        title: "13:00 Tutorías Exámenes",
+        tag: "DM «TUTORÍA» 9:16",
+        url: "/motor-assets/historias/lunes-1300-historia-02-clases.png",
+        downloadName: "lunes-1300-historia-02-clases.png",
+      },
+    ],
   },
 
   mar01: {
@@ -487,7 +545,7 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Mitad de semana! 🚀 Hoy en la serie de Funciones resolvimos uno de los puntos donde más descuentan en certámenes: cómo demostrar el *Recorrido (Imagen)* sin tantear números. Si quieres asegurar tu nota final con Tutorías personalizadas ($20.000/h), escríbeme y reservamos bloque 📐`,
+            text: `¡Mitad de semana! 🚀 Hoy en la serie de Funciones resolvimos uno de los puntos donde más descuentan en certámenes: cómo demostrar el *Recorrido (Imagen)* sin tantear números. Si quieres asegurar tu nota final con Tutorías personalizadas, escríbeme y reservamos bloque 📐`,
           },
         ],
       },
@@ -1047,7 +1105,7 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #examenesfinal
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Feliz domingo! 🏆 Cerramos nuestra semana de *Funciones y Análisis Preliminar* con el Checklist Maestro de 5 pasos antes de derivar (ideal para guardar antes de tus exámenes finales). Ya dejé abierta la agenda de esta semana para Tutorías personalizadas ($20.000/h) y el Programa Intensivo de Ingeniería. ¡Escríbeme si necesitas asegurar tu ramo! 📐🚀`,
+            text: `¡Feliz domingo! 🏆 Cerramos nuestra semana de *Funciones y Análisis Preliminar* con el Checklist Maestro de 5 pasos antes de derivar (ideal para guardar antes de tus exámenes finales). Ya dejé abierta la agenda de esta semana para Tutorías personalizadas y el Programa Intensivo de Ingeniería. ¡Escríbeme si necesitas asegurar tu ramo! 📐🚀`,
           },
         ],
       },
