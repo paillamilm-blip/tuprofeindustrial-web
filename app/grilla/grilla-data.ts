@@ -92,6 +92,21 @@ export interface DaySchedule {
   storiesSheetUrl?: string;
 }
 
+export interface BackupVideoItem {
+  id: string;
+  title: string;
+  duration: string;
+  theme: string;
+  status: string;
+  statusTone: "inedito" | "parcial";
+  note: string;
+  mp4Url: string;
+  mp4Name: string;
+  coverUrl?: string;
+  coverName?: string;
+  copyText: string;
+}
+
 export const SUPERPROF_URL =
   "https://www.superprof.cl/ingeniero-industrial-diplomado-docencia-innovacion-educacion-superior-clases-calculo-algebra-fisica.html";
 
@@ -1212,6 +1227,49 @@ Creado con IA. #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
     stories: [],
   },
 };
+
+export const BACKUP_VIDEOS: BackupVideoItem[] = [
+  {
+    id: "backup-nocturno-01",
+    title: "Dato Nocturno: ¿Por qué a⁰ = 1 y no da cero?",
+    duration: "51.6 s",
+    theme: "consola_noche",
+    status: "Inédito · Falta IG y TikTok",
+    statusTone: "inedito",
+    note: "Video y portada limpios (Charon). Falta versión TikTok blanca (30 s) y música Flow.",
+    mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4",
+    mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
+    coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
+    coverName: "NOCTURNO-01-elevado-a-cero.jpg",
+    copyText: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
+
+En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
+
+👉 Ahora tú: ¿Cuánto da (-3)⁰ y cuánto da -3⁰? Te leo en comentarios.
+📩 Si estás preparando certámenes o nivelación, escríbeme «TUTORÍA» por DM.
+
+Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calculo #chile`,
+  },
+  {
+    id: "backup-nocturno-02",
+    title: "Dato Nocturno: ¿Por qué 2⁻³ = 1/8? (Exp. Negativos)",
+    duration: "56.0 s",
+    theme: "consola_noche",
+    status: "Ya en IG · Falta TikTok",
+    statusTone: "parcial",
+    note: "Subido en IG Reels (~658 vistas). Falta en TikTok (portada antigua tenía símbolo roto 2☐³).",
+    mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4",
+    mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
+    copyText: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
+
+2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
+
+👉 ¿Cuánto es (-2)⁻³ y cuánto es -(2)⁻³? Te leo en comentarios.
+📩 Escríbeme «TUTORÍA» por DM si quieres reforzar tus ramos.
+
+Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
+  },
+];
 
 export const QUOTES_WA = [
   {

@@ -26,7 +26,7 @@ import {
   Globe,
   ExternalLink,
 } from "lucide-react";
-import type { ActionItem, DayKey, DaySchedule } from "./grilla-data";
+import { BACKUP_VIDEOS, type ActionItem, type DayKey, type DaySchedule } from "./grilla-data";
 import {
   decodeSyncState,
   encodeSyncState,
@@ -715,7 +715,7 @@ export function GrillaCockpitClient({
         ready: [
           "Eje temático #1: Dominio Real de una función f(x) = √(x-3)/(x-5)",
           "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
-          "Posicionamiento 100% Tutorías personalizadas ($20.000/h)",
+          "Posicionamiento 100% Tutorías personalizadas (Embudo 2 Capas · Cero $ público)",
         ],
         pending: [
           "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
@@ -2268,6 +2268,109 @@ export function GrillaCockpitClient({
           >
             <span>📘 Facebook</span>
           </a>
+        </div>
+      </div>
+
+      {/* 4B. BAÚL DE VIDEOS SIN SUBIR (COMODINES) */}
+      <div className="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-3 space-y-2.5 shrink-0 shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h3 className="text-xs font-black text-amber-950 flex items-center gap-1.5">
+              <span>📦 Videos sin subir (Comodines)</span>
+            </h3>
+            <p className="text-[10px] text-amber-800 leading-snug">
+              Material listo en tu disco que aún no publicas en una o ambas redes.
+            </p>
+          </div>
+          <span className="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-mono font-black text-[10px] shrink-0">
+            {BACKUP_VIDEOS.length}
+          </span>
+        </div>
+
+        <div className="space-y-2">
+          {BACKUP_VIDEOS.map((item) => {
+            const igDone = !!completedMap[`${item.id}-ig`];
+            const ttDone = !!completedMap[`${item.id}-tt`];
+            return (
+              <div
+                key={item.id}
+                className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-black text-slate-900 leading-tight">
+                      {item.title}
+                    </div>
+                    <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
+                      {item.theme} · {item.duration}
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
+                      item.statusTone === "inedito"
+                        ? "bg-emerald-100 text-emerald-900"
+                        : "bg-amber-100 text-amber-900"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+
+                <p className="text-[10px] text-slate-600 leading-snug">{item.note}</p>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <a
+                    href={item.mp4Url}
+                    download={item.mp4Name}
+                    className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1 hover:bg-slate-800"
+                  >
+                    <Download className="w-3 h-3" />
+                    <span>MP4</span>
+                  </a>
+                  {item.coverUrl && (
+                    <a
+                      href={item.coverUrl}
+                      download={item.coverName}
+                      className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1 hover:bg-slate-200"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Portada</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(item.id, item.copyText)}
+                    className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-black text-[10px] flex items-center gap-1 hover:bg-amber-200"
+                  >
+                    <Copy className="w-3 h-3" />
+                    <span>{copiedKey === item.id ? "Copiado ✓" : "Copy"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleTask(`${item.id}-ig`)}
+                    className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
+                      igDone
+                        ? "bg-emerald-600 border-emerald-700 text-white"
+                        : "bg-white border-slate-300 text-slate-700"
+                    }`}
+                  >
+                    {igDone ? "IG ✓" : "IG ⚪"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleTask(`${item.id}-tt`)}
+                    className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
+                      ttDone
+                        ? "bg-emerald-600 border-emerald-700 text-white"
+                        : "bg-white border-slate-300 text-slate-700"
+                    }`}
+                  >
+                    {ttDone ? "TT ✓" : "TT ⚪"}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
