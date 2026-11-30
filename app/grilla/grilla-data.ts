@@ -229,7 +229,7 @@ Creado con IA. #tuprofeindustrial #paesm1 #geometria #cuerposgeometricos #demre`
             key: "mie1730-pin",
             label: "📌 1er Comentario Fijado (Tutorías)",
             tone: "green",
-            text: `📌 Tutorías personalizadas 1 a 1 de Geometría y PAES M1 ($20.000/h · Programa PAES 6h $100.000). Envíame un mensaje interno (DM) para revisar cupos disponibles 📲`,
+            text: `📌 Tutorías personalizadas de Geometría y Matemática ($20.000/h · Programas a medida). Envíame un mensaje interno (DM) para revisar cupos disponibles 📲`,
           },
         ],
       },
@@ -377,7 +377,7 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #calculo #algebra #cienciachil
           {
             key: "mie2130-st",
             label: "📸 Texto Story Cierre",
-            text: `Últimos cupos antes del lunes 30 ⏳ Programa PAES (6 horas de tutorías 1 a 1) a $100.000 CLP. Escríbeme por aquí y aseguramos tus puntos clave 👇`,
+            text: `Últimos cupos antes del lunes 30 ⏳ Programa PAES (6 horas de tutorías personalizadas) a $100.000 CLP. Escríbeme por aquí y aseguramos tus puntos clave 👇`,
           },
         ],
       },
@@ -747,7 +747,7 @@ Le sumas 1... ¡y cierra en cero!
           {
             key: "jue2130-st",
             label: "📸 Texto Story Noche",
-            text: `¿Ramos complejos de Ingeniería o recta final PAES? Tutorías 1 a 1 ($20k/h · Programa PAES $100k · Intensivo U $600k). Escríbeme por DM 👇`,
+            text: `¿Ramos complejos de Ingeniería o nivelación universitaria? Tutorías personalizadas ($20k/h · Programa Intensivo Ingeniería $600k). Escríbeme por DM 👇`,
           },
         ],
       },
