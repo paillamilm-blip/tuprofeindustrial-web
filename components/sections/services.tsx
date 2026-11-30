@@ -1,5 +1,6 @@
 import {
   Target,
+  Layers,
   Rocket,
   Building2,
   Sigma,
@@ -13,21 +14,20 @@ import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { cn } from "@/lib/utils";
 
 const SERVICES_MESSAGE =
-  "Hola! Quiero información sobre tus tutorías (individuales, Programa PAES o Intensivo de Ingeniería). ¿Me cuentas?";
+  "Hola! Quiero información sobre tus tutorías personalizadas (hora individual, Programa de Nivelación de Contenidos, Programa PAES M1/M2 o Programa Intensivo de Ingeniería). ¿Me cuentas?";
 
 /**
- * Services — tres servicios DIFERENCIADOS (anti-slop: no tres tarjetas
- * identicas). El intensivo PAES se destaca como tarjeta featured (mas ancha y
- * con borde de acento) porque es el servicio de mayor demanda; los otros dos
- * ocupan tarjetas estandar. Iconos lucide (SVG), nunca emoji.
+ * Services — cuatro servicios oficiales diferenciados en grilla 2x2.
+ * El Programa de Nivelación de Contenidos se destaca como tarjeta featured
+ * durante la etapa de cierre de año, nivelación y preparación universitaria.
  */
 const SERVICES = [
   {
     icon: Target,
-    name: "Tutoría individual",
+    name: "Tutoría personalizada",
     tagline: "1 hora, a domicilio u online",
     description:
-      "Una hora de tutoría personalizada enfocada en tus dudas reales, a domicilio en Santiago o por videollamada. Ideal para preparar una prueba que viene pronto o repasar un tema específico a tu ritmo.",
+      "Una hora de tutoría 100% personalizada enfocada en tus dudas reales, a domicilio en Santiago o por videollamada en todo Chile. Ideal para preparar una evaluación próxima o destrabar un tema específico a tu ritmo.",
     points: [
       "1 hora de tutoría 100% personalizada",
       "A domicilio en Santiago u online en todo Chile",
@@ -38,14 +38,14 @@ const SERVICES = [
     featured: false,
   },
   {
-    icon: Rocket,
-    name: "Programa PAES",
-    tagline: "6 horas de preparación",
+    icon: Layers,
+    name: "Programa de Nivelación de Contenidos",
+    tagline: "6 horas para cerrar vacíos y avanzar firme",
     description:
-      "Seis horas de tutorías individuales para la PAES de Matemáticas (M1 y M2). Vemos los temas clave, resolvemos ensayos juntos y aprendemos a no caer en las trampas del DEMRE.",
+      "Seis horas de tutorías personalizadas para nivelar unidades clave (Funciones, Álgebra, Cálculo Cero o Física), preparar exámenes finales o llegar con base sólida al primer año de universidad.",
     points: [
-      "6 horas de tutorías personalizadas",
-      "Ensayos reales con retroalimentación ítem por ítem",
+      "6 horas de tutorías personalizadas (ahorras $20.000)",
+      "Plan a medida según tus vacíos o temario de examen",
       "Dudas resueltas por WhatsApp entre sesiones",
     ],
     price: "$100.000",
@@ -53,14 +53,29 @@ const SERVICES = [
     featured: true,
   },
   {
+    icon: Rocket,
+    name: "Programa PAES M1/M2",
+    tagline: "6 horas de preparación estructurada",
+    description:
+      "Seis horas de tutorías personalizadas para la PAES de Matemáticas (M1 y M2), enfocadas en PAES de Invierno y Admisión 2027. Dominamos los ejes clave, resolvemos ensayos reales y entrenamos gestión de tiempo.",
+    points: [
+      "6 horas de tutorías personalizadas (M1 y/o M2)",
+      "Ensayos reales con retroalimentación ítem por ítem",
+      "Dudas resueltas por WhatsApp entre sesiones",
+    ],
+    price: "$100.000",
+    priceLabel: "por las 6 horas",
+    featured: false,
+  },
+  {
     icon: Building2,
     name: "Programa Intensivo de Ingeniería",
     tagline: "36 horas en el mes",
     description:
-      "Treinta y seis horas de tutorías en un mes para salvar o asegurar ramos difíciles de universidad: Cálculo, Álgebra y Física. Son 9 horas por semana (3 tutorías de 3 horas) resolviendo certámenes pasados.",
+      "Treinta y seis horas de tutorías personalizadas en un mes para salvar o asegurar ramos exigentes de universidad: Cálculo, Álgebra y Física. Son 9 horas por semana (3 sesiones de 3 horas) resolviendo certámenes reales.",
     points: [
-      "36 horas de tutorías en el mes",
-      "3 tutorías a la semana de 3 horas (9 horas semanales)",
+      "36 horas de tutorías personalizadas en el mes",
+      "3 sesiones a la semana de 3 horas (9 horas semanales)",
       "Enfoque total en certámenes de Cálculo, Álgebra y Física",
     ],
     price: "$600.000",
@@ -87,7 +102,7 @@ export function Services() {
             Servicios
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Clases pensadas para cada etapa
+            Tutorías personalizadas para cada etapa
           </h2>
           <p className="mt-3 text-muted-foreground text-pretty">
             Desde 1° medio hasta el último año de ingeniería, a domicilio en
@@ -97,13 +112,12 @@ export function Services() {
           </p>
         </Reveal>
 
-        {/* Tarjetas diferenciadas: la featured ocupa 2 columnas en desktop. */}
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        {/* Cuatro tarjetas en grilla 2x2 con el programa destacado resaltado. */}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {SERVICES.map((service, i) => (
             <Reveal
               key={service.name}
               delayMs={i * 80}
-              className={cn(service.featured && "lg:col-span-2")}
             >
               <ServiceCard service={service} />
             </Reveal>

@@ -27,7 +27,7 @@ const HERRAMIENTAS: readonly Herramienta[] = [
     eyebrow: "Diagnóstico en 1 minuto",
     name: "¿Qué plan necesitas?",
     description:
-      "Cinco preguntas y sales con el plan claro: tutorías personalizadas, Programa PAES o Nivelación, a domicilio en Santiago u online.",
+      "Cinco preguntas y sales con el plan claro: Tutorías personalizadas, Programa de Nivelación de Contenidos, Programa PAES M1/M2 o Intensivo de Ingeniería.",
     chip: "gratis",
     ctaLabel: "Hacer el diagnóstico",
   },

@@ -103,7 +103,7 @@ export const SLIDE_NAMES_8 = [
 ];
 
 const PINNED_COMMENT_TUTORIAS =
-  "📌 ¿Preparando exámenes finales de Cálculo, Álgebra o nivelación de Ingeniería? Cupos abiertos en diciembre para Tutorías personalizadas ($20.000/h) y Programa Intensivo de Ingeniería ($600.000 / 36h). Escríbeme «TUTORÍA» por mensaje interno (DM) para coordinar 📩";
+  "📌 ¿Necesitas reforzar Funciones, Cálculo o preparar exámenes? Cupos abiertos para Tutorías personalizadas ($20.000/h), Programa de Nivelación de Contenidos ($100.000 / 6h) y Programa Intensivo de Ingeniería ($600.000 / 36h). Escríbeme «TUTORÍA» por mensaje interno (DM) para coordinar 📩";
 
 const PINNED_COMMENT_NOCHE =
   "📌 ¿Quieres dominar Funciones, Cálculo y Física con método de Ingeniero Industrial? Agenda tus Tutorías personalizadas ($20.000/h, online todo Chile y presencial RM). Envíame «TUTORÍA» por DM 📲";
@@ -933,38 +933,47 @@ export const QUOTES_WA = [
     key: "wa1",
     name: "Tutoría personalizada (1 hora)",
     price: "$20.000 CLP",
-    sub: "Online todo Chile o presencial RM",
+    sub: "Online todo Chile o a domicilio en Santiago",
     featured: false,
     purple: false,
-    message: `¡Hola! Con mucho gusto te puedo apoyar. La tutoría personalizada de 1 hora tiene un valor de $20.000 CLP (online o presencial en Santiago). Trabajamos directo sobre tus guías, certámenes o análisis de funciones y Cálculo paso a paso. ¿Qué día y horario te acomoda más coordinar?`,
+    message: `¡Hola! Con mucho gusto te puedo apoyar. La tutoría personalizada de 1 hora tiene un valor de $20.000 CLP (online en todo Chile o a domicilio en Santiago). Trabajamos directo sobre tus dudas, guías o preparación de evaluaciones paso a paso. ¿Qué día y horario te acomoda más coordinar?`,
   },
   {
     key: "wa2",
-    name: "Pack Exámenes / Cálculo Cero (6h)",
+    name: "Programa de Nivelación de Contenidos (6h)",
     price: "$100.000 CLP",
-    sub: "Ahorro $20k · Preparación intensiva de finales o nivelación",
+    sub: "Ahorro $20k · Funciones, Álgebra, Cálculo Cero o exámenes",
     featured: true,
     purple: false,
-    message: `¡Hola! Para preparar exámenes finales o partir blindado en la universidad te recomiendo el Pack de 6 horas de tutorías personalizadas por $100.000 CLP (ahorras $20.000 frente a la hora individual). Resolvemos pautas reales de certamen, análisis completo de funciones y método paso a paso. ¿Agendamos la primera sesión esta semana?`,
+    message: `¡Hola! Para cerrar vacíos de base, nivelar contenidos antes de entrar a la U o preparar exámenes te recomiendo el Programa de Nivelación de Contenidos: incluye 6 horas de tutorías personalizadas por $100.000 CLP (ahorras $20.000 frente a la hora individual) más resolución de dudas por WhatsApp entre sesiones. ¿Coordinamos la primera sesión esta semana?`,
   },
   {
     key: "wa3",
+    name: "Programa PAES M1/M2 (6h)",
+    price: "$100.000 CLP",
+    sub: "Ahorro $20k · PAES Invierno y Admisión 2027",
+    featured: false,
+    purple: false,
+    message: `¡Hola! Para preparar la PAES de Matemáticas (M1 y M2) cuento con el Programa PAES M1/M2: son 6 horas de tutorías personalizadas por $100.000 CLP (ahorras $20.000 frente a la hora individual), trabajando contenidos clave, ensayos reales y resolución de dudas por WhatsApp. ¿Te gustaría agendar tu primera sesión?`,
+  },
+  {
+    key: "wa4",
     name: "Programa Intensivo de Ingeniería (36h)",
     price: "$600.000 CLP",
-    sub: "Mensual · Cálculo, Álgebra, Física y Nivelación",
+    sub: "Mensual · Cálculo, Álgebra, Física y acompañamiento",
     featured: false,
     purple: true,
-    message: `¡Hola! El Programa Intensivo de Ingeniería incluye 36 horas mensuales de tutorías personalizadas (Cálculo diferencial/integral, Álgebra Lineal, Física y Nivelación universitaria) por $600.000 CLP al mes, con seguimiento continuo por WhatsApp para resolución de dudas. Cuéntame qué ramos estás preparando para diseñar tu plan.`,
+    message: `¡Hola! El Programa Intensivo de Ingeniería incluye 36 horas mensuales de tutorías personalizadas (9 horas por semana en Cálculo, Álgebra Lineal y Física) por $600.000 CLP al mes, resolviendo certámenes reales y con seguimiento continuo por WhatsApp. Cuéntame qué ramos estás cursando para diseñar tu plan.`,
   },
 ];
 
 export const CONVOCATORIAS_BASE = [
   {
-    nombre: "Ciclo Exámenes Finales & Cálculo Cero",
-    entidad: "Universidades / Nivelación Ingeniería",
+    nombre: "Ciclo Nivelación de Contenidos & Ingeniería",
+    entidad: "Tutorías personalizadas · Todo Chile",
     fechaIso: "2026-12-18",
     fechaLabel: "Dic-2026",
-    monto: "$20k/h · Pack $100k · Intensivo $600k",
+    monto: "$20k/h · Nivelación $100k · Intensivo $600k",
     estado: "alerta" as const,
     accion: "Semana temática Funciones y Análisis Preliminar (2 turnos diarios: 13:00 y 21:00).",
   },

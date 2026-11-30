@@ -25,9 +25,10 @@ export function DiagnosticoSection() {
             ¿Qué plan necesitas?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-pretty">
-            Responde cinco preguntas y un Ingeniero y Docente Innovador te
-            recomienda el camino: tutorías personalizadas, Programa PAES o
-            nivelación para Ingeniería, a domicilio en Santiago u online.
+            Responde cinco preguntas y un Ingeniero Industrial y Docente te
+            recomienda el camino: Tutorías personalizadas, Programa de Nivelación
+            de Contenidos, Programa PAES M1/M2 o Programa Intensivo de Ingeniería,
+            a domicilio en Santiago u online en todo Chile.
           </p>
         </Reveal>
         <Reveal delayMs={80}>

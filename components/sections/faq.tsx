@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "¿Cuánto cuestan las tutorías?",
-    a: "Tengo tres opciones claras con aranceles transparentes:\n• Tutoría individual: $20.000 por 1 hora (a domicilio en Santiago u online).\n• Programa PAES: $100.000 por 6 horas de tutoría personalizada, con ensayos reales y resolución de dudas por WhatsApp.\n• Intensivo de Ingeniería: $600.000 por 36 horas de tutoría en el mes (9 horas a la semana, divididas en 3 sesiones de 3 horas) para salvar o asegurar ramos como Cálculo, Álgebra y Física.",
+    a: "Tengo cuatro opciones claras con aranceles transparentes:\n• Tutoría personalizada: $20.000 por 1 hora (a domicilio en Santiago u online en todo Chile).\n• Programa de Nivelación de Contenidos: $100.000 por 6 horas de tutorías personalizadas para cerrar vacíos de base, nivelar Funciones / Cálculo Cero o preparar exámenes.\n• Programa PAES M1/M2: $100.000 por 6 horas de tutorías personalizadas, con ensayos reales y resolución de dudas por WhatsApp.\n• Programa Intensivo de Ingeniería: $600.000 por 36 horas de tutorías personalizadas en el mes (9 horas a la semana, en 3 sesiones de 3 horas) para salvar o asegurar ramos como Cálculo, Álgebra y Física.",
   },
   {
     q: "¿Qué horarios tienes disponibles?",
