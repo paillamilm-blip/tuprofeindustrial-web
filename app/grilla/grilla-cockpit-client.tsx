@@ -399,7 +399,17 @@ export function GrillaCockpitClient({
 
   const toggleTask = (taskId: string) => {
     const nextState = !completedMap[taskId];
-    const nextMap = { ...completedMap, [taskId]: nextState };
+    const nextMap: Record<string, boolean> = { ...completedMap, [taskId]: nextState };
+
+    // Sincronización dual: si se marca/desmarca _ig o _tt, actualiza el bloque maestro si ambos están listos
+    if (taskId.endsWith("_ig") || taskId.endsWith("_tt")) {
+      const baseId = taskId.slice(0, -3);
+      nextMap[baseId] = Boolean(nextMap[`${baseId}_ig`] && nextMap[`${baseId}_tt`]);
+    } else if (dayTasks.some((a) => a.id === taskId && a.dual)) {
+      nextMap[`${taskId}_ig`] = nextState;
+      nextMap[`${taskId}_tt`] = nextState;
+    }
+
     try {
       localStorage.setItem(`tpi_tracking_${selectedDay}`, JSON.stringify(nextMap));
       window.dispatchEvent(new Event("tpi-tracking-update"));
@@ -421,17 +431,24 @@ export function GrillaCockpitClient({
     block?: VideoBlock
   ) => {
     if (block && block.mainAction.copies && block.mainAction.copies.length > 0) {
-      let copyText = block.mainAction.copies[0].text;
+      const igCopy =
+        block.mainAction.copies.find((c) => c.key.endsWith("-ig")) ?? block.mainAction.copies[0];
+      const tkCopy =
+        block.mainAction.copies.find((c) => c.key.endsWith("-tk")) ??
+        block.mainAction.copies[1] ??
+        igCopy;
+
+      let copyText = platform === "tiktok" ? tkCopy.text : igCopy.text;
       if (platform === "facebook") {
-        copyText = `${copyText}\n\n🔗 Web oficial: https://tuprofeindustrial-web.vercel.app\n💬 WhatsApp tutorías: https://wa.me/56957936649`;
+        copyText = `${igCopy.text}\n\n🔗 Web oficial: https://tuprofeindustrial-web.vercel.app\n💬 WhatsApp tutorías: https://wa.me/56957936649`;
       }
       await copyTextSafe(copyText);
       showToast(
         platform === "instagram"
-          ? "📋 ¡Copy copiado! Abriendo Instagram..."
+          ? "📋 ¡Copy IG Reels copiado! Abriendo Instagram..."
           : platform === "tiktok"
-          ? "📋 ¡Copy copiado! Abriendo TikTok..."
-          : "📋 ¡Copy copiado con links web! Abriendo Facebook..."
+          ? "📋 ¡Copy corto TikTok copiado! Abriendo TikTok..."
+          : "📋 ¡Copy con links web copiado! Abriendo Facebook..."
       );
     } else {
       showToast(
@@ -535,13 +552,30 @@ export function GrillaCockpitClient({
 
     for (const b of videoBlocks) {
       const times = getSubproductExactTimes(b.timeSlot);
-      list.push({
-        id: b.mainAction.id,
-        blockId: b.id,
-        timeSlot: times.video,
-        type: "video",
-        name: `${times.video} Video Master`,
-      });
+      if (b.mainAction.dual) {
+        list.push({
+          id: `${b.id}_ig`,
+          blockId: b.id,
+          timeSlot: times.video,
+          type: "video",
+          name: `${times.video} Video IG (Consola)`,
+        });
+        list.push({
+          id: `${b.id}_tt`,
+          blockId: b.id,
+          timeSlot: times.video,
+          type: "video",
+          name: `${times.video} Video TikTok (Blanco)`,
+        });
+      } else {
+        list.push({
+          id: b.mainAction.id,
+          blockId: b.id,
+          timeSlot: times.video,
+          type: "video",
+          name: `${times.video} Video Master`,
+        });
+      }
       if (b.mainAction.assetPreview) {
         list.push({
           id: `${b.id}_cover`,
@@ -575,8 +609,17 @@ export function GrillaCockpitClient({
           blockId: b.id,
           timeSlot: times.copy,
           type: "copy",
-          name: `${times.copy} Copy Publicación`,
+          name: `${times.copy} Copy IG Reels`,
         });
+        if (b.mainAction.copies.length > 1) {
+          list.push({
+            id: `${b.id}_copy_tk`,
+            blockId: b.id,
+            timeSlot: times.copy,
+            type: "copy",
+            name: `${times.copy} Copy Corto TikTok`,
+          });
+        }
         if (b.mainAction.copies.length > 2) {
           list.push({
             id: `${b.id}_comment`,
@@ -1150,15 +1193,20 @@ export function GrillaCockpitClient({
             <div className="px-3 py-2 bg-slate-50 flex items-center justify-between text-[10.5px] font-black text-slate-700 uppercase">
               <div className="flex items-center gap-1.5">
                 <Film className="w-3.5 h-3.5 text-blue-600" />
-                <span>Contenido de Hoy ({videoBlocks.length} Productos)</span>
+                <span>Modo Dual: {videoBlocks.length} Turnos ({videoBlocks.length * 2} Videos IG+TT)</span>
               </div>
-              <span className="text-[10px] text-blue-700 font-bold">Listado Plegable</span>
+              <span className="text-[9.5px] text-blue-700 font-bold">IG Consola · TT Blanco</span>
             </div>
 
             {/* FILAS PLEGABLES */}
             {videoBlocks.map((block) => {
               const times = getSubproductExactTimes(block.timeSlot);
-              const isVideoDone = !!completedMap[block.mainAction.id];
+              const dual = block.mainAction.dual;
+              const isIgDone = !!completedMap[`${block.id}_ig`];
+              const isTtDone = !!completedMap[`${block.id}_tt`];
+              const isVideoDone = dual
+                ? isIgDone && isTtDone
+                : !!completedMap[block.mainAction.id];
               const isCoverDone = block.mainAction.assetPreview ? !!completedMap[`${block.id}_cover`] : null;
               const isCarouselDone = block.carousel ? !!completedMap[`${block.id}_carousel`] : null;
               const isStoriesDone = block.stories.length > 0 ? !!completedMap[`${block.id}_stories`] : null;
@@ -1168,6 +1216,13 @@ export function GrillaCockpitClient({
               const cleanTitle = block.title
                 .replace(/^Video.*?: /, "")
                 .replace(/^Dato Nocturno.*?: /, "Dato Nocturno: ");
+
+              const igCopyObj =
+                block.mainAction.copies?.find((c) => c.key.endsWith("-ig")) ??
+                block.mainAction.copies?.[0];
+              const tkCopyObj =
+                block.mainAction.copies?.find((c) => c.key.endsWith("-tk")) ??
+                block.mainAction.copies?.[1];
 
               return (
                 <div key={block.id} className="transition-colors">
@@ -1203,15 +1258,38 @@ export function GrillaCockpitClient({
                           {cleanTitle}
                         </div>
                         <div className="flex items-center gap-1 text-[9px] font-mono mt-0.5 flex-wrap">
-                          <span
-                            className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
-                              isVideoDone
-                                ? "bg-emerald-100 text-emerald-800"
-                                : "bg-slate-200 text-slate-700"
-                            }`}
-                          >
-                            🎬 Video {times.video} {isVideoDone ? "✓" : "⏳"}
-                          </span>
+                          {dual ? (
+                            <>
+                              <span
+                                className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold border ${
+                                  isIgDone
+                                    ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                    : "bg-slate-900 text-cyan-300 border-slate-800"
+                                }`}
+                              >
+                                📸 IG Consola {isIgDone ? "✓" : "⏳"}
+                              </span>
+                              <span
+                                className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold border ${
+                                  isTtDone
+                                    ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                    : "bg-white text-slate-900 border-slate-300"
+                                }`}
+                              >
+                                🎵 TT Blanco {isTtDone ? "✓" : "⏳"}
+                              </span>
+                            </>
+                          ) : (
+                            <span
+                              className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
+                                isVideoDone
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-slate-200 text-slate-700"
+                              }`}
+                            >
+                              🎬 Video {times.video} {isVideoDone ? "✓" : "⏳"}
+                            </span>
+                          )}
                           {block.mainAction.assetPreview && (
                             <span
                               className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
@@ -1249,34 +1327,64 @@ export function GrillaCockpitClient({
                       </div>
                     </div>
 
-                    {/* BOTÓN "EN INTERNET / NO EN INTERNET" + CHEVRON */}
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleTask(block.mainAction.id);
-                        }}
-                        className={`cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-xl font-black text-[10.5px] border flex items-center gap-1 shadow-xs transition active:scale-95 ${
-                          isVideoDone
-                            ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
-                            : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
-                        }`}
-                        title={
-                          isVideoDone
-                            ? "Publicado en internet. Toca para desmarcar."
-                            : "Toca para marcar que ya está en internet"
-                        }
-                      >
-                        {isVideoDone ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            <span>En Internet</span>
-                          </>
-                        ) : (
-                          <span>⚪ No en Internet</span>
-                        )}
-                      </button>
+                    {/* CHECKS DUALES INDEPENDIENTES (IG / TT) + CHEVRON */}
+                    <div className="flex items-center gap-1 shrink-0">
+                      {dual ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleTask(`${block.id}_ig`);
+                            }}
+                            className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                              isIgDone
+                                ? "bg-emerald-600 border-emerald-600 text-white"
+                                : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                            }`}
+                            title="Marcar/desmarcar subida en Instagram (Consola)"
+                          >
+                            <span>IG {isIgDone ? "✓" : "⚪"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleTask(`${block.id}_tt`);
+                            }}
+                            className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                              isTtDone
+                                ? "bg-emerald-600 border-emerald-600 text-white"
+                                : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                            }`}
+                            title="Marcar/desmarcar subida en TikTok (Blanco Limpio)"
+                          >
+                            <span>TT {isTtDone ? "✓" : "⚪"}</span>
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleTask(block.mainAction.id);
+                          }}
+                          className={`cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-xl font-black text-[10.5px] border flex items-center gap-1 shadow-xs transition active:scale-95 ${
+                            isVideoDone
+                              ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
+                              : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                          }`}
+                        >
+                          {isVideoDone ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                              <span>En Internet</span>
+                            </>
+                          ) : (
+                            <span>⚪ No en Internet</span>
+                          )}
+                        </button>
+                      )}
 
                       <ChevronDown
                         className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
@@ -1286,7 +1394,7 @@ export function GrillaCockpitClient({
                     </div>
                   </div>
 
-                  {/* BARRA DE ACCIÓN DIRECTA: ENGANCHE DE SUBIDA Y DESCARGA INMEDIATA */}
+                  {/* BARRA DE ACCIÓN DIRECTA: ENGANCHE DE SUBIDA Y DESCARGA DUAL */}
                   <div className="px-2.5 py-1.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-1 flex-wrap">
                     <div className="flex items-center gap-1">
                       <span className="text-[9px] font-mono font-black uppercase text-slate-500">
@@ -1301,7 +1409,7 @@ export function GrillaCockpitClient({
                           handleLaunchSocialUpload("instagram", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:opacity-90 active:scale-95 transition"
-                        title="Copiar Copy y abrir Instagram Creator"
+                        title="Copiar Copy IG y abrir Instagram Creator"
                       >
                         <span>📸 IG</span>
                       </a>
@@ -1314,7 +1422,7 @@ export function GrillaCockpitClient({
                           handleLaunchSocialUpload("tiktok", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-black text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-slate-800 active:scale-95 transition"
-                        title="Copiar Copy y abrir TikTok Upload"
+                        title="Copiar Copy corto TikTok y abrir TikTok Upload"
                       >
                         <span>🎵 TT</span>
                       </a>
@@ -1334,7 +1442,33 @@ export function GrillaCockpitClient({
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
-                      {block.mainAction.videoDownloadUrl && (
+                      {dual?.ig.mp4Url && (
+                        <a
+                          href={dual.ig.mp4Url}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-slate-900 text-cyan-300 font-mono text-[9px] font-black flex items-center gap-0.5 shadow-2xs"
+                          title="Descargar MP4 Instagram (Consola)"
+                        >
+                          <Download className="w-2.5 h-2.5" /> MP4 IG
+                        </a>
+                      )}
+                      {dual?.tiktok.mp4Url && (
+                        <a
+                          href={dual.tiktok.mp4Url}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-black flex items-center gap-0.5 shadow-2xs"
+                          title="Descargar MP4 TikTok (Blanco Limpio)"
+                        >
+                          <Download className="w-2.5 h-2.5" /> MP4 TT
+                        </a>
+                      )}
+                      {!dual && block.mainAction.videoDownloadUrl && (
                         <a
                           href={block.mainAction.videoDownloadUrl}
                           download
@@ -1394,67 +1528,112 @@ export function GrillaCockpitClient({
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[9px] font-bold flex items-center gap-0.5"
                       >
-                        {isExpanded ? "Ocultar" : "Detalle"}
+                        {isExpanded ? "Ocultar" : "Detalle Dual"}
                       </button>
                     </div>
                   </div>
 
-                  {/* CONTENIDO DESPLEGADO: VIDEO ARRIBA + LISTADO CLICKEABLE MINIMALISTA ABAJO */}
+                  {/* CONTENIDO DESPLEGADO: TABLERO DUAL (IG CONSOLA vs TIKTOK BLANCO) + CHECKLIST */}
                   {isExpanded && (() => {
                     const subproductsList = [
-                      {
-                        id: block.mainAction.id,
-                        time: times.video,
-                        name: "1. Video Master (Reels / TikTok)",
-                        detail: "Vertical 9:16 con audio calibrado",
-                        isDone: !!completedMap[block.mainAction.id],
-                        action: (
-                          <div className="flex items-center gap-1 shrink-0">
-                            {block.mainAction.videoDownloadUrl && (
-                              <a
-                                href={block.mainAction.videoDownloadUrl}
-                                download
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-black flex items-center gap-0.5 shadow-xs"
-                                title="Descargar Video MP4"
-                              >
-                                <Download className="w-2.5 h-2.5" /> MP4
-                              </a>
-                            )}
-                            <a
-                              href="https://www.instagram.com/create/select/"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => handleLaunchSocialUpload("instagram", block)}
-                              className="px-1.5 py-0.5 rounded bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-mono text-[9px] font-black shadow-xs"
-                              title="Copiar Copy y subir a Instagram"
-                            >
-                              IG
-                            </a>
-                            <a
-                              href="https://www.tiktok.com/upload"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => handleLaunchSocialUpload("tiktok", block)}
-                              className="px-1.5 py-0.5 rounded bg-black text-white font-mono text-[9px] font-black shadow-xs"
-                              title="Copiar Copy y subir a TikTok"
-                            >
-                              TT
-                            </a>
-                            <a
-                              href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => handleLaunchSocialUpload("facebook", block)}
-                              className="px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[9px] font-black shadow-xs"
-                              title="Copiar Copy con links y subir a Facebook"
-                            >
-                              FB
-                            </a>
-                          </div>
-                        ),
-                      },
+                      ...(dual
+                        ? [
+                            {
+                              id: `${block.id}_ig`,
+                              time: times.video,
+                              name: "1A. Video IG / FB (Consola Profunda)",
+                              detail: `${dual.ig.theme} · ${dual.ig.durationTarget}`,
+                              isDone: isIgDone,
+                              action: (
+                                <div className="flex items-center gap-1 shrink-0">
+                                  {dual.ig.mp4Url && (
+                                    <a
+                                      href={dual.ig.mp4Url}
+                                      download
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 font-mono text-[9px] font-black flex items-center gap-0.5"
+                                    >
+                                      <Download className="w-2.5 h-2.5" /> MP4 IG
+                                    </a>
+                                  )}
+                                  <a
+                                    href="https://www.instagram.com/create/select/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => handleLaunchSocialUpload("instagram", block)}
+                                    className="px-1.5 py-0.5 rounded bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-mono text-[9px] font-black shadow-xs"
+                                  >
+                                    IG
+                                  </a>
+                                  <a
+                                    href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => handleLaunchSocialUpload("facebook", block)}
+                                    className="px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[9px] font-black shadow-xs"
+                                  >
+                                    FB
+                                  </a>
+                                </div>
+                              ),
+                            },
+                            {
+                              id: `${block.id}_tt`,
+                              time: times.video,
+                              name: "1B. Video TikTok (Blanco Limpio 0,5s)",
+                              detail: `${dual.tiktok.theme} · ${dual.tiktok.durationTarget}`,
+                              isDone: isTtDone,
+                              action: (
+                                <div className="flex items-center gap-1 shrink-0">
+                                  {dual.tiktok.mp4Url && (
+                                    <a
+                                      href={dual.tiktok.mp4Url}
+                                      download
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-1.5 py-0.5 rounded bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-black flex items-center gap-0.5"
+                                    >
+                                      <Download className="w-2.5 h-2.5" /> MP4 TT
+                                    </a>
+                                  )}
+                                  <a
+                                    href="https://www.tiktok.com/upload"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => handleLaunchSocialUpload("tiktok", block)}
+                                    className="px-1.5 py-0.5 rounded bg-black text-white font-mono text-[9px] font-black shadow-xs"
+                                  >
+                                    TT
+                                  </a>
+                                </div>
+                              ),
+                            },
+                          ]
+                        : [
+                            {
+                              id: block.mainAction.id,
+                              time: times.video,
+                              name: "1. Video Master (Reels / TikTok)",
+                              detail: "Vertical 9:16 con audio calibrado",
+                              isDone: !!completedMap[block.mainAction.id],
+                              action: (
+                                <div className="flex items-center gap-1 shrink-0">
+                                  {block.mainAction.videoDownloadUrl && (
+                                    <a
+                                      href={block.mainAction.videoDownloadUrl}
+                                      download
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-black flex items-center gap-0.5 shadow-xs"
+                                    >
+                                      <Download className="w-2.5 h-2.5" /> MP4
+                                    </a>
+                                  )}
+                                </div>
+                              ),
+                            },
+                          ]),
                       ...(block.mainAction.assetPreview
                         ? [
                             {
@@ -1483,7 +1662,7 @@ export function GrillaCockpitClient({
                               id: `${block.id}_carousel`,
                               time: times.carousel,
                               name: `3. Carrusel Educativo (${block.carousel.slides.length} láminas)`,
-                              detail: "Secuencia didáctica paso a paso",
+                              detail: "Secuencia didáctica paso a paso (IG/FB)",
                               isDone: !!completedMap[`${block.id}_carousel`],
                               action: (
                                 <div className="flex items-center gap-1 shrink-0">
@@ -1504,7 +1683,6 @@ export function GrillaCockpitClient({
                                     rel="noopener noreferrer"
                                     onClick={() => handleLaunchSocialUpload("instagram", block)}
                                     className="px-1.5 py-0.5 rounded bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-mono text-[9px] font-black shadow-xs"
-                                    title="Subir carrusel a Instagram"
                                   >
                                     IG
                                   </a>
@@ -1514,7 +1692,6 @@ export function GrillaCockpitClient({
                                     rel="noopener noreferrer"
                                     onClick={() => handleLaunchSocialUpload("facebook", block)}
                                     className="px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[9px] font-black shadow-xs"
-                                    title="Subir carrusel a Facebook Fan Page"
                                   >
                                     FB
                                   </a>
@@ -1542,83 +1719,76 @@ export function GrillaCockpitClient({
                                   >
                                     <Download className="w-2.5 h-2.5" /> Bajar
                                   </a>
-                                  <a
-                                    href="https://www.instagram.com/create/select/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => handleLaunchSocialUpload("instagram", block)}
-                                    className="px-1.5 py-0.5 rounded bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-mono text-[9px] font-black shadow-xs"
-                                    title="Subir story a Instagram"
-                                  >
-                                    IG
-                                  </a>
-                                  <a
-                                    href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => handleLaunchSocialUpload("facebook", block)}
-                                    className="px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[9px] font-black shadow-xs"
-                                    title="Subir story a Facebook Fan Page"
-                                  >
-                                    FB
-                                  </a>
                                 </div>
                               ),
                             },
                           ]
                         : []),
-                      ...(block.mainAction.copies && block.mainAction.copies.length > 0
+                      ...(igCopyObj
                         ? [
                             {
                               id: `${block.id}_copy`,
                               time: times.copy,
-                              name: "5. Copy / Texto Publicación",
-                              detail: block.mainAction.copies[0].text.slice(0, 38) + "...",
+                              name: "5A. Copy Largo Instagram / Facebook",
+                              detail: igCopyObj.text.slice(0, 38) + "...",
                               isDone: !!completedMap[`${block.id}_copy`],
+                              action: (
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(igCopyObj.key, igCopyObj.text)}
+                                  className="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-mono text-[9.5px] font-black"
+                                >
+                                  {copiedKey === igCopyObj.key ? "¡COPIADO!" : "COPIAR IG"}
+                                </button>
+                              ),
+                            },
+                          ]
+                        : []),
+                      ...(tkCopyObj
+                        ? [
+                            {
+                              id: `${block.id}_copy_tk`,
+                              time: times.copy,
+                              name: "5B. Copy Corto TikTok (Sin links/WA)",
+                              detail: tkCopyObj.text.slice(0, 38) + "...",
+                              isDone: !!completedMap[`${block.id}_copy_tk`],
+                              action: (
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(tkCopyObj.key, tkCopyObj.text)}
+                                  className="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-mono text-[9.5px] font-black"
+                                >
+                                  {copiedKey === tkCopyObj.key ? "¡COPIADO!" : "COPIAR TT"}
+                                </button>
+                              ),
+                            },
+                          ]
+                        : []),
+                      ...(block.mainAction.copies && block.mainAction.copies.length > 2
+                        ? [
+                            {
+                              id: `${block.id}_comment`,
+                              time: times.comment,
+                              name: "6. Primer Comentario Fijado (DM Tutorías)",
+                              detail: "Captación Tutorías personalizadas",
+                              isDone: !!completedMap[`${block.id}_comment`],
                               action: (
                                 <button
                                   type="button"
                                   onClick={() =>
                                     handleCopy(
-                                      block.mainAction.copies![0].key,
-                                      block.mainAction.copies![0].text
+                                      block.mainAction.copies![2].key,
+                                      block.mainAction.copies![2].text
                                     )
                                   }
-                                  className="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-mono text-[9.5px] font-black"
+                                  className="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono text-[9.5px] font-black"
                                 >
-                                  {copiedKey === block.mainAction.copies[0].key
+                                  {copiedKey === block.mainAction.copies[2].key
                                     ? "¡COPIADO!"
                                     : "COPIAR"}
                                 </button>
                               ),
                             },
-                            ...(block.mainAction.copies.length > 2
-                              ? [
-                                  {
-                                    id: `${block.id}_comment`,
-                                    time: times.comment,
-                                    name: "6. Primer Comentario Fijado",
-                                    detail: "Captación WhatsApp tutorías",
-                                    isDone: !!completedMap[`${block.id}_comment`],
-                                    action: (
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          handleCopy(
-                                            block.mainAction.copies![2].key,
-                                            block.mainAction.copies![2].text
-                                          )
-                                        }
-                                        className="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono text-[9.5px] font-black"
-                                      >
-                                        {copiedKey === block.mainAction.copies[2].key
-                                          ? "¡COPIADO!"
-                                          : "COPIAR"}
-                                      </button>
-                                    ),
-                                  },
-                                ]
-                              : []),
                           ]
                         : []),
                       ...(block.associatedActions.length > 0
@@ -1648,47 +1818,126 @@ export function GrillaCockpitClient({
 
                     const subDoneCount = subproductsList.filter((s) => s.isDone).length;
                     const subTotalCount = subproductsList.length;
-                    const isOnlyVideoDone = isVideoDone && subDoneCount === 1;
+                    const isOnlyVideoDone = isVideoDone && subDoneCount <= 2;
 
                     return (
                       <div className="p-3 bg-slate-50 border-t border-slate-200 space-y-3 text-xs animate-in fade-in duration-200">
-                        {/* 1. REPRODUCTOR DE VIDEO PRINCIPAL */}
-                        <div className="bg-black rounded-xl overflow-hidden shadow-xs relative">
-                          {block.mainAction.videoDownloadUrl ? (
-                            <video
-                              controls
-                              playsInline
-                              preload="metadata"
-                              src={block.mainAction.videoDownloadUrl}
-                              className="w-full max-h-52 object-contain bg-black"
-                            />
-                          ) : (
-                            <div className="p-4 text-center text-slate-300 text-xs font-medium">
-                              ⏳ Pendiente de renderizar (tú decides cuándo crear el video)
-                            </div>
-                          )}
-                          <div className="px-2.5 py-1.5 bg-slate-900 flex items-center justify-between text-white text-xs">
-                            <div className="min-w-0 pr-2">
-                              <div className="font-mono text-[10.5px] font-bold text-slate-200 truncate">
-                                {block.mainAction.videoLabel || "Video Master Vertical (9:16)"}
+                        {/* 1. TABLERO COMPARATIVO DE CANALES DUALES */}
+                        {dual ? (
+                          <div className="grid grid-cols-2 gap-2">
+                            {/* CARRIL A: INSTAGRAM CONSOLA */}
+                            <div className="rounded-xl bg-slate-950 text-white p-2.5 border border-slate-800 flex flex-col justify-between gap-2 shadow-xs">
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="text-[10px] font-black text-pink-400 uppercase tracking-tight">
+                                    📸 IG / FB Consola
+                                  </span>
+                                  <span className="text-[8.5px] font-mono bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30">
+                                    {dual.ig.durationTarget.split("·")[0].trim()}
+                                  </span>
+                                </div>
+                                <div className="text-[10px] font-mono font-bold text-slate-200 leading-tight">
+                                  {dual.ig.theme}
+                                </div>
+                                <p className="text-[9.5px] text-slate-400 leading-snug">
+                                  {dual.ig.visualFocus}
+                                </p>
                               </div>
-                              <span className="text-[9px] text-emerald-400 font-mono">
-                                {isVideoDone ? "🟢 Video subido a internet" : "🟡 Video pendiente"}
-                              </span>
+                              <div className="space-y-1 pt-1 border-t border-slate-800">
+                                {dual.ig.mp4Url ? (
+                                  <a
+                                    href={dual.ig.mp4Url}
+                                    download
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
+                                  >
+                                    <Download className="w-3 h-3" /> Bajar MP4 IG
+                                  </a>
+                                ) : (
+                                  <div className="text-[9px] font-mono text-amber-300 text-center py-0.5 bg-slate-900 rounded">
+                                    ⏳ Render a pedido
+                                  </div>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => toggleTask(`${block.id}_ig`)}
+                                  className={`cursor-pointer w-full py-1 rounded-lg font-black text-[10px] transition ${
+                                    isIgDone
+                                      ? "bg-emerald-600 text-white"
+                                      : "bg-slate-800 hover:bg-slate-700 text-slate-200"
+                                  }`}
+                                >
+                                  {isIgDone ? "✓ Subido en IG" : "Marcar IG Subido"}
+                                </button>
+                              </div>
                             </div>
-                            {block.mainAction.videoDownloadUrl && (
-                              <a
-                                href={block.mainAction.videoDownloadUrl}
-                                download
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 font-black text-[10px] flex items-center gap-1 shrink-0"
-                              >
-                                <Download className="w-3 h-3" /> Bajar MP4
-                              </a>
+
+                            {/* CARRIL B: TIKTOK BLANCO LIMPIO */}
+                            <div className="rounded-xl bg-white text-slate-900 p-2.5 border-2 border-slate-300 flex flex-col justify-between gap-2 shadow-xs">
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="text-[10px] font-black text-slate-900 uppercase tracking-tight">
+                                    🎵 TikTok Blanco
+                                  </span>
+                                  <span className="text-[8.5px] font-mono bg-slate-900 text-amber-300 px-1.5 py-0.5 rounded">
+                                    {dual.tiktok.durationTarget.split("·")[0].trim()}
+                                  </span>
+                                </div>
+                                <div className="text-[10px] font-mono font-bold text-blue-700 leading-tight">
+                                  {dual.tiktok.theme}
+                                </div>
+                                <p className="text-[9.5px] text-slate-600 leading-snug">
+                                  {dual.tiktok.visualFocus}
+                                </p>
+                              </div>
+                              <div className="space-y-1 pt-1 border-t border-slate-200">
+                                {dual.tiktok.mp4Url ? (
+                                  <a
+                                    href={dual.tiktok.mp4Url}
+                                    download
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
+                                  >
+                                    <Download className="w-3 h-3" /> Bajar MP4 TT
+                                  </a>
+                                ) : (
+                                  <div className="text-[9px] font-mono text-slate-600 text-center py-0.5 bg-slate-100 rounded border border-slate-200">
+                                    ⏳ Render a pedido
+                                  </div>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => toggleTask(`${block.id}_tt`)}
+                                  className={`cursor-pointer w-full py-1 rounded-lg font-black text-[10px] border transition ${
+                                    isTtDone
+                                      ? "bg-emerald-600 border-emerald-600 text-white"
+                                      : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"
+                                  }`}
+                                >
+                                  {isTtDone ? "✓ Subido en TT" : "Marcar TT Subido"}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="bg-black rounded-xl overflow-hidden shadow-xs relative">
+                            {block.mainAction.videoDownloadUrl ? (
+                              <video
+                                controls
+                                playsInline
+                                preload="metadata"
+                                src={block.mainAction.videoDownloadUrl}
+                                className="w-full max-h-52 object-contain bg-black"
+                              />
+                            ) : (
+                              <div className="p-4 text-center text-slate-300 text-xs font-medium">
+                                ⏳ Pendiente de renderizar (tú decides cuándo crear el video)
+                              </div>
                             )}
                           </div>
-                        </div>
+                        )}
 
                         {/* 2. CHECKLIST MINIMALISTA CLICKEABLE DE SUBPRODUCTOS */}
                         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">

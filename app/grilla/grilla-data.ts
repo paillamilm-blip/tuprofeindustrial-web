@@ -17,6 +17,21 @@ export interface CopyAction {
   waShare?: boolean;
 }
 
+export interface DualChannelTrack {
+  theme: string;
+  durationTarget: string;
+  visualFocus: string;
+  mp4Url?: string;
+  mp4Label?: string;
+  coverUrl?: string;
+  coverName?: string;
+}
+
+export interface DualChannelSpec {
+  ig: DualChannelTrack;
+  tiktok: DualChannelTrack;
+}
+
 export interface ActionItem {
   id: string;
   time: string;
@@ -25,6 +40,7 @@ export interface ActionItem {
   role: "matias" | "agente";
   title: string;
   detail: string;
+  dual?: DualChannelSpec;
   copies?: CopyAction[];
   openUrl?: { label: string; url: string };
   videoDownloadUrl?: string;
@@ -123,8 +139,20 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         role: "matias",
         title: "Video Funciones #1: Las 2 Prohibiciones del Dominio Real",
         detail:
-          "Conversión · consola_error (Rojo) + Carrusel 8 láminas + PDF. f(x) = √(x - 3) / (x - 5): raíz par ≥ 0 y denominador ≠ 0.",
-        videoLabel: "Pendiente de renderizar · Lunes 13:00 (Dominio Real)",
+          "Dual · IG: consola_error (48s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (24s Blanco Limpio).",
+        videoLabel: "Pendiente de renderizar · Lunes 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_error · Rojo Alerta",
+            durationTarget: "45–55 s · Desarrollo + Resumen",
+            visualFocus: "Marco TPI 7.6 · Cascada algebraica + Recta [3, +∞[ y asíntota x ≠ 5",
+          },
+          tiktok: {
+            theme: "cuaderno_del_profe · Blanco Cuadriculado",
+            durationTarget: "22–28 s · Trampa en 0,5 s",
+            visualFocus: "Fondo blanco limpio · Foco gigante f(x) = √(x−3)/(x−5) en el frame 1",
+          },
+        },
         copies: [
           {
             key: "lun1300-ig",
@@ -187,8 +215,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         role: "matias",
         title: "Dato Nocturno: ¿Por qué dividir por cero rompe cualquier sistema?",
         detail:
-          "Alcance · consola_noche (Ámbar). Qué significa físicamente una asíntota vertical cuando x → 5 en ingeniería.",
-        videoLabel: "Pendiente de renderizar · Lunes 21:00 (Asíntota y Singularidad)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s ¿Sabías que...?).",
+        videoLabel: "Pendiente de renderizar · Lunes 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Simulación profunda",
+            visualFocus: "Terminal oscura · Ramas disparándose a −∞ y +∞ en x = 5",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · Curiosidad rápida",
+            visualFocus: "Pizarra blanca · 1/0 en gigante + cortocircuito / resonancia real",
+          },
+        },
         copies: [
           {
             key: "lun2100-ig",
@@ -241,8 +281,20 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
         role: "matias",
         title: "Video Funciones #2: Cortes con los Ejes, Ceros y Signo de f(x)",
         detail:
-          "Conversión · consola_pasos (Cian) + Carrusel 8 láminas + PDF. f(x) = x² - 4x - 5: raíces, corte Y y zonas f(x) > 0 vs f(x) < 0.",
-        videoLabel: "Pendiente de renderizar · Martes 13:00 (Ceros y Signo)",
+          "Dual · IG: consola_pasos Cian (50s + Carrusel 8 láminas) | TikTok: pizarra_acrilica (25s Blanco).",
+        videoLabel: "Pendiente de renderizar · Martes 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_pasos · Cian Ingeniería",
+            durationTarget: "45–55 s · Cascada + Resumen",
+            visualFocus: "Diagrama superior fijo acumulando raíces (−1, 0), (5, 0) y corte (0, −5)",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "22–28 s · Atajo visual",
+            visualFocus: "Parábola limpia sobre fondo blanco pintando zonas + y − en 3 golpes",
+          },
+        },
         copies: [
           {
             key: "mar1300-ig",
@@ -307,8 +359,20 @@ Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
         role: "matias",
         title: "Dato Nocturno: El Punto de Equilibrio (Ceros de Utilidad en Ingeniería)",
         detail:
-          "Alcance · consola_noche (Ámbar). Cómo un Ingeniero Industrial usa raíces y signo de U(q) para saber desde qué unidad una empresa gana dinero.",
-        videoLabel: "Pendiente de renderizar · Martes 21:00 (Break-Even Industrial)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s Caso Real).",
+        videoLabel: "Pendiente de renderizar · Martes 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Caso Ingeniería",
+            visualFocus: "Curva U(q) en consola oscura cruzando U(q) = 0 de pérdida a ganancia",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–28 s · ¿Sabías que...?",
+            visualFocus: "Gráfico limpio de Break-Even: desde qué unidad vendida ganas plata",
+          },
+        },
         copies: [
           {
             key: "mar2100-ig",
@@ -361,8 +425,20 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
         role: "matias",
         title: "Video Funciones #3: Mito del Recorrido (Imagen) y Proyección al Eje Y",
         detail:
-          "Conversión · consola_mito (Morado) + Carrusel 8 láminas + PDF. Cómo hallar Rec(f) exacto en f(x) = (x - 2)² + 3 sin tantear valores.",
-        videoLabel: "Pendiente de renderizar · Miércoles 13:00 (Recorrido Exacto)",
+          "Dual · IG: consola_mito Morado (48s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (24s Mito).",
+        videoLabel: "Pendiente de renderizar · Miércoles 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_mito · Morado Contraste",
+            durationTarget: "45–55 s · Mito vs Demostración",
+            visualFocus: "Proyección viva de (x−2)² + 3 sobre el eje Y marcando [3, +∞[",
+          },
+          tiktok: {
+            theme: "cuaderno_del_profe · Blanco Cuadriculado",
+            durationTarget: "22–28 s · Desmentido rápido",
+            visualFocus: "Hoja cuadriculada · Tacha roja al tanteo y piso exacto en y = 3",
+          },
+        },
         copies: [
           {
             key: "mie1300-ig",
@@ -423,8 +499,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
         role: "matias",
         title: "Dato Nocturno: ¿Por qué no toda función tiene marcha atrás? (Inyectividad)",
         detail:
-          "Alcance · consola_noche (Ámbar). Prueba de la recta horizontal y por qué hay que restringir el dominio para invertir x² o sen(x).",
-        videoLabel: "Pendiente de renderizar · Miércoles 21:00 (Inyectividad e Inversa)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s Curiosidad).",
+        videoLabel: "Pendiente de renderizar · Miércoles 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Sensores y Control",
+            visualFocus: "Recta horizontal cortando 2 veces y restricción de dominio x ≥ 0",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · Por qué tu calculadora...",
+            visualFocus: "Foco limpio √9 vs x² = 9 y corte horizontal en fondo blanco",
+          },
+        },
         copies: [
           {
             key: "mie2100-ig",
@@ -475,8 +563,20 @@ Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
         role: "matias",
         title: "Video Funciones #4: Simetría y Paridad f(-x) para ahorrar medio examen",
         detail:
-          "Conversión · consola_pasos (Cian) + Carrusel 8 láminas + PDF. Test algebraico y geométrico: Par f(-x)=f(x) vs Impar f(-x)=-f(x).",
-        videoLabel: "Pendiente de renderizar · Jueves 13:00 (Paridad y Simetría)",
+          "Dual · IG: consola_pasos Cian (50s + Carrusel 8 láminas) | TikTok: pizarra_acrilica (25s Atajo).",
+        videoLabel: "Pendiente de renderizar · Jueves 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_pasos · Cian Ingeniería",
+            durationTarget: "45–55 s · Paso a paso + Resumen",
+            visualFocus: "Espejo eje Y vs rotación 180° en el origen + tarjeta Resumen final",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "22–28 s · Test de 10 segundos",
+            visualFocus: "Comparación visual inmediata Par vs Impar en pizarra blanca",
+          },
+        },
         copies: [
           {
             key: "jue1300-ig",
@@ -538,8 +638,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         role: "matias",
         title: "Dato Nocturno: Cancelación de Ruido y Funciones Impares en Acústica",
         detail:
-          "Alcance · consola_noche (Ámbar). Cómo tus audífonos generan -f(t) para sumar f(t) + (-f(t)) = 0 en tiempo real.",
-        videoLabel: "Pendiente de renderizar · Jueves 21:00 (Cancelación de Ondas)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (24s Audífonos).",
+        videoLabel: "Pendiente de renderizar · Jueves 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Acústica y Ondas",
+            visualFocus: "Onda f(t) y onda invertida −f(t) sumando silencio en consola oscura",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · ¿Sabías que...?",
+            visualFocus: "Dos ondas cancelándose en vivo sobre pizarra blanca en 0,5 s",
+          },
+        },
         copies: [
           {
             key: "jue2100-ig",
@@ -593,8 +705,20 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ondas`,
         role: "matias",
         title: "Video Funciones #5: Reto de Monotonía (Crecimiento, Decrecimiento y Extremos)",
         detail:
-          "Conversión · consola_reto (Verde) + Carrusel 8 láminas + PDF. Lectura de intervalos en f(x) = -x³ + 3x con recta tangente viva.",
-        videoLabel: "Pendiente de renderizar · Viernes 13:00 (Monotonía y Extremos)",
+          "Dual · IG: consola_reto Verde (50s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (25s Reto).",
+        videoLabel: "Pendiente de renderizar · Viernes 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_reto · Verde Esmeralda",
+            durationTarget: "45–55 s · Tangente viva + Reto",
+            visualFocus: "Recta tangente deslizándose en −x³ + 3x leyendo pendiente en vivo",
+          },
+          tiktok: {
+            theme: "cuaderno_del_profe · Blanco Cuadriculado",
+            durationTarget: "22–28 s · Reto rápido",
+            visualFocus: "Hoja cuadriculada · Curva grande con signo de interrogación en extremos",
+          },
+        },
         copies: [
           {
             key: "vie1300-ig",
@@ -656,8 +780,20 @@ Creado con IA. #tuprofeindustrial #calculo #funciones #derivadas #universidad`,
         role: "matias",
         title: "Dato Nocturno: La Curva en S (Por qué nada crece al infinito)",
         detail:
-          "Alcance · consola_noche (Ámbar). Función logística: despegue exponencial, punto de inflexión y asíntota de saturación.",
-        videoLabel: "Pendiente de renderizar · Viernes 21:00 (Curva Logística)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s Curva en S).",
+        videoLabel: "Pendiente de renderizar · Viernes 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Sistemas Reales",
+            visualFocus: "Función logística con punto de inflexión y techo asíntota horizontal",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · ¿Sabías que...?",
+            visualFocus: "Exponencial vs Curva en S sobre pizarra blanca en 3 etapas rápidas",
+          },
+        },
         copies: [
           {
             key: "vie2100-ig",
@@ -710,8 +846,20 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #modelosmatema
         role: "matias",
         title: "Video Funciones #6: La Trampa del Logaritmo ln(x - 2) y sus Asíntotas",
         detail:
-          "Conversión · consola_error (Rojo) + Carrusel 8 láminas + PDF. Diferencia crítica entre raíz (≥ 0, cerrado) y logaritmo (> 0, abierto).",
-        videoLabel: "Pendiente de renderizar · Sábado 13:00 (Logaritmo y Asíntota)",
+          "Dual · IG: consola_error Rojo (48s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (24s Trampa).",
+        videoLabel: "Pendiente de renderizar · Sábado 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_error · Rojo Alerta",
+            durationTarget: "45–55 s · Contraste + Resumen",
+            visualFocus: "Recta con punto abierto ]2, +∞[ + curva ln(x−2) con asíntota en x = 2",
+          },
+          tiktok: {
+            theme: "cuaderno_del_profe · Blanco Cuadriculado",
+            durationTarget: "20–26 s · Cazabobos ≥ vs >",
+            visualFocus: "Foco gigante ln(x−2) tachando el ≥ 0 en rojo a los 0,5 segundos",
+          },
+        },
         copies: [
           {
             key: "sab1300-ig",
@@ -772,8 +920,20 @@ Creado con IA. #tuprofeindustrial #logaritmos #funciones #calculo #universidad`,
         role: "matias",
         title: "Dato Nocturno: Escala de Richter y Decibeles (El poder logarítmico)",
         detail:
-          "Alcance · consola_noche (Ámbar). Por qué pasar de grado 7 a 8 no suma 1, sino que multiplica la energía liberada por ~32.",
-        videoLabel: "Pendiente de renderizar · Sábado 21:00 (Escalas Logarítmicas)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (25s Sismos y Sonido).",
+        videoLabel: "Pendiente de renderizar · Sábado 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Ingeniería Sísmica",
+            visualFocus: "Salto ×31,6 de energía entre grado 7 y grado 8 en consola oscura",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · ¿Sabías que...?",
+            visualFocus: "Comparación visual de barras y curva logarítmica sobre fondo blanco",
+          },
+        },
         copies: [
           {
             key: "sab2100-ig",
@@ -827,8 +987,20 @@ Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
         role: "matias",
         title: "Video Funciones #7: El Checklist Maestro de 5 Pasos antes de Derivar",
         detail:
-          "Conversión · consola_pasos (Cian) + Carrusel Resumen Maestro 8 láminas + PDF. Síntesis semanal: Dominio → Cortes → Paridad → Asíntotas → Monotonía/Recorrido.",
-        videoLabel: "Pendiente de renderizar · Domingo 13:00 (Checklist Maestro 5 Pasos)",
+          "Dual · IG: consola_pasos Cian (52s + Carrusel Maestro 8 láminas) | TikTok: pizarra_acrilica (26s).",
+        videoLabel: "Pendiente de renderizar · Domingo 13:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_pasos · Cian Ingeniería",
+            durationTarget: "48–55 s · Protocolo 5 Pasos",
+            visualFocus: "Cascada completa Dominio → Cortes → Paridad → Asíntotas → Monotonía",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "24–28 s · Checklist exprés",
+            visualFocus: "Pizarra blanca numerada 1 al 5 sobre gráfica viva lista para guardar",
+          },
+        },
         copies: [
           {
             key: "dom1300-ig",
@@ -887,8 +1059,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #examenesfinal
         role: "matias",
         title: "Dato Nocturno: Ley de Rendimientos Decrecientes la noche antes del examen",
         detail:
-          "Alcance · consola_noche (Ámbar). Curva cóncava con tangente viva: por qué 2 horas con método rinden más que 8 horas sin dormir.",
-        videoLabel: "Pendiente de renderizar · Domingo 21:00 (Rendimientos Decrecientes)",
+          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (24s Estudio Real).",
+        videoLabel: "Pendiente de renderizar · Domingo 21:00 (Dual IG + TikTok)",
+        dual: {
+          ig: {
+            theme: "consola_noche · Blackprint Ámbar",
+            durationTarget: "42–50 s · Curva + Tangente viva",
+            visualFocus: "Curva cóncava con tangente aplanándose y cayendo tras 8h sin dormir",
+          },
+          tiktok: {
+            theme: "pizarra_acrilica · Blanco Limpio",
+            durationTarget: "20–26 s · ¿Sabías que...?",
+            visualFocus: "Curva rápida 2h con método vs 8h trasnochando sobre fondo blanco",
+          },
+        },
         copies: [
           {
             key: "dom2100-ig",
