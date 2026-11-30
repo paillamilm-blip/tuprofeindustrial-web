@@ -29,7 +29,6 @@ import {
 import type { ActionItem, DayKey, DaySchedule } from "./grilla-data";
 import {
   decodeSyncState,
-  diffDaysFromIso,
   encodeSyncState,
   getSantiagoNow,
   mergeCompletedByDay,
@@ -75,8 +74,16 @@ interface GrillaCockpitClientProps {
   isPinProtected: boolean;
 }
 
-const DAY_KEYS: DayKey[] = ["mie25", "jue26", "vie27", "sab28", "dom29"];
-const SERVER_TIME_KEY = "2026-11-29|0900|15:00";
+const DAY_KEYS: DayKey[] = [
+  "lun30",
+  "mar01",
+  "mie02",
+  "jue03",
+  "vie04",
+  "sab05",
+  "dom06",
+];
+const SERVER_TIME_KEY = "2026-11-30|0780|13:00";
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -173,47 +180,25 @@ export interface VideoBlock {
 }
 
 export const getSubproductExactTimes = (slot: string) => {
-  if (slot === "12:30") {
+  if (slot === "13:00" || slot === "12:30") {
     return {
-      video: "12:30",
-      cover: "12:30",
-      carousel: "12:45",
-      stories: "13:00",
-      copy: "12:30",
-      comment: "12:35",
-      wa: "13:15",
-    };
-  }
-  if (slot === "17:30") {
-    return {
-      video: "17:30",
-      cover: "17:30",
-      carousel: "17:45",
-      stories: "18:00",
-      copy: "17:30",
-      comment: "17:35",
-      wa: "18:30",
-    };
-  }
-  if (slot === "23:59") {
-    return {
-      video: "23:59",
-      cover: "23:59",
-      carousel: "23:59",
-      stories: "23:59",
-      copy: "23:59",
-      comment: "23:59",
-      wa: "07:30",
+      video: "13:00",
+      cover: "13:00",
+      carousel: "13:15",
+      stories: "13:20",
+      copy: "13:00",
+      comment: "13:05",
+      wa: "13:30",
     };
   }
   return {
-    video: "21:15",
-    cover: "21:15",
-    carousel: "21:20",
-    stories: "21:30",
-    copy: "21:15",
-    comment: "21:20",
-    wa: "21:45",
+    video: "21:00",
+    cover: "21:00",
+    carousel: "21:10",
+    stories: "21:15",
+    copy: "21:00",
+    comment: "21:05",
+    wa: "21:30",
   };
 };
 
@@ -249,7 +234,7 @@ export function GrillaCockpitClient({
     return "diario";
   });
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
-  const [expandedWeekDay, setExpandedWeekDay] = useState<string | null>("sab28");
+  const [expandedWeekDay, setExpandedWeekDay] = useState<string | null>("lun30");
   const [inspectBlockId, setInspectBlockId] = useState<string | null>(null);
   const [showQuotesModal, setShowQuotesModal] = useState(false);
   const [showSyncModal, setShowSyncModal] = useState(false);
@@ -298,12 +283,12 @@ export function GrillaCockpitClient({
       const perm = await Notification.requestPermission();
       setPushEnabled(perm === "granted");
       if (perm === "granted") {
-        showToast("🔔 Alertas activadas a las 12:15, 17:15 y 21:00");
+        showToast("🔔 Alertas activadas a las 12:45 y 20:45");
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           navigator.serviceWorker.controller.postMessage({
             type: "SCHEDULE_NOTIFICATION",
-            title: "⏰ Turno 12:30 listo para publicar",
-            body: "Revisa la grilla móvil para copiar el texto y subir tu video.",
+            title: "⏰ Turno 13:00 listo para publicar",
+            body: "Revisa la grilla móvil para copiar el texto y subir tu video de Funciones.",
             delayMs: 1000,
           });
         }
@@ -329,15 +314,19 @@ export function GrillaCockpitClient({
 
   const selectedDay: DayKey =
     dayOverride ??
-    (santiagoNow.isoDate >= "2026-11-29"
-      ? "dom29"
-      : santiagoNow.isoDate === "2026-11-28"
-      ? "sab28"
-      : santiagoNow.isoDate === "2026-11-27"
-      ? "vie27"
-      : santiagoNow.isoDate === "2026-11-26"
-      ? "jue26"
-      : "mie25");
+    (santiagoNow.isoDate >= "2026-12-06"
+      ? "dom06"
+      : santiagoNow.isoDate === "2026-12-05"
+      ? "sab05"
+      : santiagoNow.isoDate === "2026-12-04"
+      ? "vie04"
+      : santiagoNow.isoDate === "2026-12-03"
+      ? "jue03"
+      : santiagoNow.isoDate === "2026-12-02"
+      ? "mie02"
+      : santiagoNow.isoDate === "2026-12-01"
+      ? "mar01"
+      : "lun30");
 
   const baselineJson = useMemo(
     () => JSON.stringify(syncedData.completedBaseline[selectedDay] ?? {}),
@@ -495,37 +484,23 @@ export function GrillaCockpitClient({
     return task.minutesFromMidnight <= santiagoNow.minutes + 45;
   };
 
-  // Agrupación en 3 Bloques Maestros (12:30, 17:30, 21:15)
+  // Agrupación en 2 Bloques Maestros diarios (13:00 Conversión y 21:00 Alcance Nocturno)
   const videoBlocks = useMemo<VideoBlock[]>(() => {
     const videoActions = dayTasks.filter((a) => a.category === "video");
 
     return videoActions.map((vAction) => {
-      let timeSlot = "12:30";
-      if (vAction.time.includes("17") || vAction.time.includes("18")) timeSlot = "17:30";
-      if (vAction.time.includes("20") || vAction.time.includes("21")) timeSlot = "21:15";
-      if (vAction.time.includes("23")) timeSlot = "23:59";
+      const timeSlot = vAction.time.startsWith("21") || vAction.time.startsWith("20") ? "21:00" : "13:00";
+      const slotCode = timeSlot.replace(":", "");
 
       const associated = dayTasks.filter((a) => {
         if (a.id === vAction.id || a.category === "video") return false;
-        if (timeSlot === "12:30") return a.minutesFromMidnight <= 14 * 60;
-        if (timeSlot === "17:30")
-          return a.minutesFromMidnight > 14 * 60 && a.minutesFromMidnight < 20 * 60;
-        if (timeSlot === "21:15")
-          return a.minutesFromMidnight >= 20 * 60 && a.minutesFromMidnight < 23 * 60;
-        return a.minutesFromMidnight >= 23 * 60;
+        if (timeSlot === "13:00") return a.minutesFromMidnight < 19 * 60;
+        return a.minutesFromMidnight >= 19 * 60;
       });
 
-      const carousel = currentDayData.carousels.find(
-        (c) => c.id.includes(timeSlot.replace(":", "")) || (timeSlot === "12:30" && c.id.includes("1230"))
-      );
+      const carousel = currentDayData.carousels.find((c) => c.id.includes(slotCode));
 
-      const stories = currentDayData.stories.filter(
-        (st) =>
-          st.id.includes(timeSlot.replace(":", "")) ||
-          (timeSlot === "12:30" && st.id.includes("1230")) ||
-          (timeSlot === "17:30" && st.id.includes("1730")) ||
-          (timeSlot === "21:15" && st.id.includes("2115"))
-      );
+      const stories = currentDayData.stories.filter((st) => st.id.includes(slotCode));
 
       const videoAsset = currentDayData.videos.find((v) => v.time === vAction.time);
 
@@ -547,7 +522,6 @@ export function GrillaCockpitClient({
   const videosAlertCount = videoBlocks.filter(
     (b) => !completedMap[b.mainAction.id] && isTaskUrgent(b.mainAction)
   ).length;
-  const paesDaysLeft = diffDaysFromIso(santiagoNow.isoDate, "2026-11-30");
 
   // Checklist de todos los subproductos del día
   const allDaySubproducts = useMemo(() => {
@@ -661,7 +635,7 @@ export function GrillaCockpitClient({
       `📑 Carruseles Educativos: ${stats.carousels.done}/${stats.carousels.total}`,
       `📱 Stories 9:16: ${stats.stories.done}/${stats.stories.total}`,
       `📝 Copies, Comentarios & WA: ${stats.copies.done + stats.comments.done + stats.wa.done}/${stats.copies.total + stats.comments.total + stats.wa.total}`,
-      `🎓 Meta PAES M1: Faltan ${paesDaysLeft} días`,
+      `📐 Serie Activa: Funciones y Análisis Preliminar · Tutorías personalizadas`,
       `🔗 Grilla: ${typeof window !== "undefined" ? window.location.href : "https://tuprofeindustrial-web.vercel.app/grilla"}`,
     ].join("\n");
   };
@@ -687,309 +661,234 @@ export function GrillaCockpitClient({
 
   const WEEK_PLAN = [
     {
-      id: "lun23",
-      day: "Lunes 23 Nov",
-      status: "🟢 Listo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-emerald-300 text-emerald-950",
-      topicsSummary: "12:30 Simplificar · 17:30 1m² a cm² · 21:15 i² = -1",
-      key: null as DayKey | null,
-      readiness: {
-        ready: [
-          "3 Videos publicados en redes (Instagram & TikTok)",
-          "Portadas y copies subidos",
-          "Archivado en registro histórico",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "Simplificar Fracciones con Letras",
-          format: "Reel / TikTok + Stories",
-          hook: "El error fatal de tachar términos sumando en vez de factorizar.",
-        },
-        {
-          time: "17:30",
-          title: "Convertir 1m² a cm² sin memorizar",
-          format: "Reel / TikTok + Stories",
-          hook: "El truco visual del cuadrado de 100cm × 100cm = 10.000 cm².",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 03: ¿Por qué i² = -1?",
-          format: "Curiosidad Matemática",
-          hook: "La necesidad de los números complejos y rotación en 90°.",
-        },
-      ],
-    },
-    {
-      id: "mar24",
-      day: "Martes 24 Nov",
-      status: "🟢 Listo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-emerald-300 text-emerald-950",
-      topicsSummary: "12:30 Olvido del ± · 17:30 Vértice parábola · 21:15 Secreto π",
-      key: null as DayKey | null,
-      readiness: {
-        ready: [
-          "3 Videos publicados en redes",
-          "Portadas y copies subidos",
-          "Archivado en registro histórico",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "El olvido del ± al sacar raíz cuadrada",
-          format: "Reel / TikTok + Stories",
-          hook: "x² = 9 tiene dos soluciones: jamás olvides la raíz negativa.",
-        },
-        {
-          time: "17:30",
-          title: "Vértice de una Parábola sin fórmulas",
-          format: "Reel / TikTok + Stories",
-          hook: "El punto medio exacto entre las dos raíces reales.",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 04: El misterio de Pi (π)",
-          format: "Curiosidad Matemática",
-          hook: "La constante universal que une el perímetro y el diámetro.",
-        },
-      ],
-    },
-    {
-      id: "mie25",
-      day: "Miércoles 25 Nov",
-      status: "🟢 Operativo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-emerald-300 text-emerald-950",
-      topicsSummary: "12:30 Discriminante · 17:30 Arista 3D · 21:15 Dividir por 0",
-      key: "mie25" as DayKey,
-      readiness: {
-        ready: [
-          "3 Videos MP4 renderizados y subidos a servidor",
-          "Portadas en alta resolución",
-          "Carrusel de 8 láminas generado",
-          "Historias interactivas listas",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "Discriminante en 1 minuto",
-          format: "Reel + Carrusel 8 láminas + Stories",
-          hook: "¿Corta al eje X en dos puntos, uno o flota en el plano?",
-        },
-        {
-          time: "17:30",
-          title: "Duplicar arista de un cubo y su volumen",
-          format: "Reel + Cover + Stories",
-          hook: "Cuidado: el volumen no se duplica, crece 8 veces (2³).",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 05: No dividir por cero",
-          format: "Reel + Cover + Stories",
-          hook: "La contradicción matemática que destruiría la lógica numérica.",
-        },
-      ],
-    },
-    {
-      id: "jue26",
-      day: "Jueves 26 Nov (Hoy)",
-      status: "🔴 Turno Activo Hoy",
-      badgeColor: "bg-red-600 text-white animate-pulse font-black",
-      cardBg: "bg-red-50 border-red-400 text-red-950 ring-2 ring-red-200",
-      topicsSummary: "12:30 Parábola y Recta · 17:30 Truco Viète · 21:15 Euler + Formulario",
-      key: "jue26" as DayKey,
-      readiness: {
-        ready: [
-          "3 Videos MP4 listos en servidor público",
-          "3 Portadas de alto impacto listas",
-          "Carrusel 8 láminas generado",
-          "Stories con stickers de encuesta",
-          "Formulario Maestro PAES PDF servido",
-        ],
-        pending: [
-          "Subir a Instagram y TikTok en los turnos",
-          "Publicar stories y enviar broadcast a WhatsApp",
-        ],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "¿Parábola y Recta se cortan?",
-          format: "Reel + Carrusel 8 láminas + Stories",
-          hook: "Igualar las ecuaciones y calcular el discriminante en 30 segundos.",
-        },
-        {
-          time: "17:30",
-          title: "Truco de las Raíces de Viète",
-          format: "Reel + Carrusel 8 láminas + Stories",
-          hook: "Suma (-b/a) y producto (c/a) para resolver en 15 seg sin la cuadrática.",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 06: Identidad de Euler",
-          format: "Reel + Cover + Stories + PDF Formulario",
-          hook: "e^(iπ) + 1 = 0 y descarga exclusiva del Formulario PAES M1.",
-        },
-      ],
-    },
-    {
-      id: "vie27",
-      day: "Viernes 27 Nov",
-      status: "🟢 Listo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-emerald-300 text-emerald-950",
-      topicsSummary: "12:30 Inecuaciones · 17:30 Máxima Ganancia · 21:15 Copo de Koch",
-      key: "vie27" as DayKey,
-      readiness: {
-        ready: [
-          "3 Videos MP4 con copys A/B oficiales",
-          "Carrusel 8 láminas con Formulario de Bolsillo",
-          "Historias interactivas y encuesta listas",
-          "5 hashtags de nicho validados",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "Inecuaciones: trampa del signo",
-          format: "Reel / TikTok + Carrusel 8 láminas",
-          hook: "El 85% se equivoca al dividir por negativo: el signo se invierte.",
-        },
-        {
-          time: "17:30",
-          title: "Máxima Ganancia sin derivar (Vértice)",
-          format: "Reel / TikTok + Carrusel 8 láminas + Stories",
-          hook: "Precio óptimo en 15 segundos con el vértice de la parábola.",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 07: Fractales (Copo de Koch)",
-          format: "Dato Nocturno + Stories",
-          hook: "¿Puede una figura tener área finita y perímetro infinito?",
-        },
-      ],
-    },
-    {
-      id: "sab28",
-      day: "Sábado 28 Nov",
-      status: "🟢 Listo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-emerald-300 text-emerald-950",
-      topicsSummary: "12:30 Función Inversa · 17:30 Intersección Ejes · 21:15 Identidad Euler",
-      key: "sab28" as DayKey,
-      readiness: {
-        ready: [
-          "3 Videos MP4 con copys A/B oficiales",
-          "Carrusel 8 láminas con Formulario de Bolsillo",
-          "Historias interactivas listas",
-          "5 hashtags de nicho validados",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "3 Errores en Función Inversa f⁻¹(x)",
-          format: "Reel / TikTok + Carrusel 8 láminas + Stories",
-          hook: "¡No confundas f⁻¹(x) con 1/f(x)! Despeje e intercambio de variables.",
-        },
-        {
-          time: "17:30",
-          title: "Intersección con los ejes en 10s",
-          format: "Reel / TikTok + Carrusel 8 láminas + Stories",
-          hook: "Corte eje Y es x=0; corte eje X es y=0. Pregunta fija DEMRE.",
-        },
-        {
-          time: "21:15",
-          title: "Dato Nocturno 08: Identidad de Euler",
-          format: "Dato Nocturno + Póster PDF",
-          hook: "Los 5 números clave de las matemáticas en una sola ecuación: e^(iπ) + 1 = 0.",
-        },
-      ],
-    },
-    {
-      id: "dom29",
-      day: "Domingo 29 Nov",
-      status: "🟢 Listo (3/3)",
-      badgeColor: "bg-emerald-600 text-white font-black",
-      cardBg: "bg-emerald-50 border-purple-300 text-purple-950",
-      topicsSummary: "12:30 5 Trampas DEMRE · 17:30 Tiempos 45s · 21:15 Mensaje Confianza",
-      key: "dom29" as DayKey,
-      readiness: {
-        ready: [
-          "3 Videos MP4 con copys A/B oficiales",
-          "Carrusel 8 láminas: Formulario Maestro de Bolsillo",
-          "Historias interactivas de víspera listas",
-          "5 hashtags de nicho validados",
-        ],
-        pending: [],
-      },
-      slots: [
-        {
-          time: "12:30",
-          title: "5 Trampas DEMRE que más se repiten",
-          format: "Reel / TikTok + Carrusel 8 láminas + Stories",
-          hook: "Las 5 trampas clásicas antes de guardar los cuadernos.",
-        },
-        {
-          time: "17:30",
-          title: "Gestión de Tiempos: Regla de los 45s",
-          format: "Reel / TikTok + Stories",
-          hook: "No gana quien calcula más, sino quien gestiona el tiempo: 45s o marca y sigue.",
-        },
-        {
-          time: "21:15",
-          title: "Mensaje de Confianza del Profe",
-          format: "Cierre Cercano + Story de Apoyo",
-          hook: "El estudio está hecho: cierra los cuadernos, descansa y confía.",
-        },
-      ],
-    },
-    {
       id: "lun30",
       day: "Lunes 30 Nov",
-      status: "🎓 ¡DÍA 1 PAES M1!",
+      status: "⏳ Pauta Lista (0/2)",
       badgeColor: "bg-blue-600 text-white font-black",
       cardBg: "bg-blue-50 border-blue-300 text-blue-950",
-      topicsSummary: "08:00 Desayuno y Calma · 14:00 Impresiones M1 · 18:00 Feedback e Intensivos",
-      key: null as DayKey | null,
+      topicsSummary: "13:00 Dominio Real (2 prohibiciones) · 21:00 Asíntota Vertical",
+      key: "lun30" as DayKey,
       readiness: {
         ready: [
-          "Estrategia de cobertura en vivo de la jornada",
-          "Pauta de captación para cursos universitarios y reforzamiento",
+          "Eje temático #1: Dominio Real de una función f(x) = √(x-3)/(x-5)",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+          "Posicionamiento 100% Tutorías personalizadas ($20.000/h)",
         ],
         pending: [
-          "Historias en tiempo real desde el local de rendición",
-          "Live de feedback tras la prueba",
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
         ],
       },
       slots: [
         {
-          time: "08:00",
-          title: "Último Aliento: Cédula, Lápiz N°2 y Calma",
-          format: "Story Matutina + Video Ánimo",
-          hook: "¡Respira hondo, ya estás listo para dar lo mejor de ti!",
+          time: "13:00",
+          title: "Las 2 Prohibiciones del Dominio Real",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Raíz par ≥ 0 y denominador ≠ 0: el error del paso 1 que anula todo el examen.",
         },
         {
-          time: "14:00",
-          title: "Primeras Impresiones tras la PAES M1",
-          format: "Reel / Story de Reacción",
-          hook: "Cómo estuvo la dificultad y cómo sacudirse los nervios para la siguiente.",
+          time: "21:00",
+          title: "Dato Nocturno: ¿Por qué dividir por cero rompe un sistema?",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Qué ocurre físicamente cuando x → 5 por izquierda (-∞) y derecha (+∞).",
+        },
+      ],
+    },
+    {
+      id: "mar01",
+      day: "Martes 01 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-slate-800 text-white font-black",
+      cardBg: "bg-white border-slate-300 text-slate-900",
+      topicsSummary: "13:00 Cortes con Ejes y Signo · 21:00 Punto de Equilibrio",
+      key: "mar01" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #2: Intersecciones con los ejes, ceros y tabla de signos",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "Cortes con los Ejes, Ceros y Signo de f(x)",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Corte Y con f(0), raíces con f(x)=0 y zonas f(x)>0 vs f(x)<0 en 45s.",
         },
         {
-          time: "18:00",
-          title: "Feedback General y Apertura Cursos Universidad",
-          format: "Post / Story de Convocatoria",
-          hook: "Para quienes entran a Ingeniería: nivelación de Cálculo y Álgebra.",
+          time: "21:00",
+          title: "Dato Nocturno: El Punto de Equilibrio (Break-Even)",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Cómo un Ingeniero Industrial lee raíces y signo de U(q) para decidir rentabilidad.",
+        },
+      ],
+    },
+    {
+      id: "mie02",
+      day: "Miércoles 02 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-slate-800 text-white font-black",
+      cardBg: "bg-white border-slate-300 text-slate-900",
+      topicsSummary: "13:00 Mito del Recorrido · 21:00 Inyectividad e Inversa",
+      key: "mie02" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #3: Recorrido (Imagen) exacto e Inyectividad",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "Mito: «El Recorrido se saca probando números»",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Proyección al eje Y y acotación algebraica exacta en f(x) = (x - 2)² + 3.",
+        },
+        {
+          time: "21:00",
+          title: "Dato Nocturno: ¿Por qué no toda función tiene marcha atrás?",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Prueba de la recta horizontal y restricción de dominio en sensores y control.",
+        },
+      ],
+    },
+    {
+      id: "jue03",
+      day: "Jueves 03 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-slate-800 text-white font-black",
+      cardBg: "bg-white border-slate-300 text-slate-900",
+      topicsSummary: "13:00 Simetría y Paridad f(-x) · 21:00 Cancelación de Ruido",
+      key: "jue03" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #4: Funciones Pares vs Impares y simetría gráfica",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "El atajo f(-x): Función Par vs Impar",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Espejo en el eje Y vs giro de 180° en el origen para ahorrar medio examen.",
+        },
+        {
+          time: "21:00",
+          title: "Dato Nocturno: Cancelación Activa de Ruido f(t) + (-f(t)) = 0",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Álgebra de ondas opuestas creando silencio en tiempo real en tus audífonos.",
+        },
+      ],
+    },
+    {
+      id: "vie04",
+      day: "Viernes 04 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-slate-800 text-white font-black",
+      cardBg: "bg-white border-slate-300 text-slate-900",
+      topicsSummary: "13:00 Monotonía y Extremos · 21:00 La Curva en S Logística",
+      key: "vie04" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #5: Intervalos de crecimiento, decrecimiento y extremos",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "Reto: ¿Dónde crece, decrece y alcanza su máximo?",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Lectura en vivo con recta tangente deslizándose sobre f(x) = -x³ + 3x.",
+        },
+        {
+          time: "21:00",
+          title: "Dato Nocturno: La Curva en S (Función Logística)",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Punto de inflexión y asíntota horizontal: por qué nada crece al infinito.",
+        },
+      ],
+    },
+    {
+      id: "sab05",
+      day: "Sábado 05 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-slate-800 text-white font-black",
+      cardBg: "bg-white border-slate-300 text-slate-900",
+      topicsSummary: "13:00 Trampa Logaritmo ln(x-2) · 21:00 Richter y Decibeles",
+      key: "sab05" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #6: Dominio abierto en logaritmos y asíntotas",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "La trampa silenciosa de ln(x - 2) frente a √(x - 2)",
+          format: "Reel / TikTok + Carrusel 8 láminas + PDF + Stories",
+          hook: "Intervalo abierto ]2, +∞[ y asíntota vertical en x = 2.",
+        },
+        {
+          time: "21:00",
+          title: "Dato Nocturno: Escala Sísmica y Decibeles",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "Por qué subir 1 grado logarítmico multiplica casi por 32 la energía.",
+        },
+      ],
+    },
+    {
+      id: "dom06",
+      day: "Domingo 06 Dic",
+      status: "⏳ Pauta Lista (0/2)",
+      badgeColor: "bg-purple-700 text-white font-black",
+      cardBg: "bg-purple-50 border-purple-300 text-purple-950",
+      topicsSummary: "13:00 Checklist Maestro 5 Pasos · 21:00 Rendimientos Decrecientes",
+      key: "dom06" as DayKey,
+      readiness: {
+        ready: [
+          "Eje temático #7: Síntesis completa de Análisis Preliminar de una Función",
+          "Copies para Instagram, TikTok, Comentario Fijado y WhatsApp listos",
+        ],
+        pending: [
+          "Crear guiones YAML nuevos y renderizar videos HD cuando indiques",
+          "Generar carrusel maestro de 8 láminas + PDF e historias 9:16",
+        ],
+      },
+      slots: [
+        {
+          time: "13:00",
+          title: "Checklist de 5 Pasos antes de Derivar cualquier Función",
+          format: "Reel / TikTok + Carrusel Maestro 8 láminas + PDF",
+          hook: "Dominio → Cortes → Paridad → Asíntotas → Monotonía y Recorrido.",
+        },
+        {
+          time: "21:00",
+          title: "Dato Nocturno: Ley de Rendimientos Decrecientes al estudiar",
+          format: "Dato Nocturno Ingeniería + Stories",
+          hook: "La curva cóncava que demuestra por qué trasnochar hunde tu nota final.",
         },
       ],
     },
@@ -1033,7 +932,7 @@ export function GrillaCockpitClient({
                 Mando de Operaciones · @tuprofeindustrial
               </h1>
               <span className="text-[10px] font-mono font-bold text-slate-500 leading-none">
-                {santiagoNow.timeStr} CLT · PAES: {paesDaysLeft}d
+                {santiagoNow.timeStr} CLT · Semana Funciones (Lun 30 – Dom 6)
               </span>
             </div>
           </div>
@@ -1129,8 +1028,8 @@ export function GrillaCockpitClient({
               <span>Reporte</span>
             </button>
 
-            {/* SELECTOR RÁPIDO DE DÍA (MIÉ / JUE) */}
-            <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+            {/* SELECTOR RÁPIDO DE DÍA (LUN A DOM) */}
+            <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto max-w-[235px]">
               {DAY_KEYS.map((key) => {
                 const active = selectedDay === key;
                 return (
@@ -1141,7 +1040,7 @@ export function GrillaCockpitClient({
                       setDayOverride(key);
                       setViewMode("diario");
                     }}
-                    className={`cursor-pointer touch-manipulation px-2 py-0.5 rounded-md text-[10.5px] font-black transition ${
+                    className={`cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md text-[10px] font-black transition shrink-0 ${
                       active
                         ? "bg-blue-600 text-white shadow-xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -1172,7 +1071,7 @@ export function GrillaCockpitClient({
                 ? "🟢 ¡DÍA CUMPLIDO! Checklist 100% en internet"
                 : timeDiffMins !== null && timeDiffMins <= 0
                 ? `🚨 TURNO ${nextPendingBlock?.timeSlot} ATRASADO (+${Math.abs(timeDiffMins)}m)`
-                : `⏳ PRÓXIMO: ${nextPendingBlock?.timeSlot ?? "12:30"} (en ${Math.floor((timeDiffMins ?? 0) / 60)}h ${(timeDiffMins ?? 0) % 60}m)`}
+                : `⏳ PRÓXIMO: ${nextPendingBlock?.timeSlot ?? "13:00"} (en ${Math.floor(Math.max(0, timeDiffMins ?? 0) / 60)}h ${Math.max(0, timeDiffMins ?? 0) % 60}m)`}
             </span>
           </div>
           <span className="text-[10px] font-mono uppercase tracking-wider opacity-90 shrink-0 bg-white/20 px-1.5 py-0.5 rounded ml-1">
@@ -1225,7 +1124,7 @@ export function GrillaCockpitClient({
               {checklistPercent === 100 ? "🟢 100% LISTO" : videosAlertCount > 0 ? "🔴 ATRASO" : "⚪ AL DÍA"}
             </span>
             <span className="text-[8px] font-mono opacity-80 mt-0.5 leading-none truncate">
-              Meta PAES: {paesDaysLeft}d
+              13:00 · 21:00
             </span>
           </div>
         </div>
@@ -1764,8 +1663,8 @@ export function GrillaCockpitClient({
                               className="w-full max-h-52 object-contain bg-black"
                             />
                           ) : (
-                            <div className="p-4 text-center text-slate-400 text-xs">
-                              Video no disponible
+                            <div className="p-4 text-center text-slate-300 text-xs font-medium">
+                              ⏳ Pendiente de renderizar (tú decides cuándo crear el video)
                             </div>
                           )}
                           <div className="px-2.5 py-1.5 bg-slate-900 flex items-center justify-between text-white text-xs">
@@ -1919,8 +1818,8 @@ export function GrillaCockpitClient({
         /* 4. VISTA SEMANAL: MATRIZ DE TODA LA SEMANA INTERACTIVA */
         <section className="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-2">
           <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
-            <span>Planificación Semanal (23–30 Nov)</span>
-            <span className="text-blue-700 font-bold">Toca un día para ver qué hay listo</span>
+            <span>Semana Funciones y Análisis (30 Nov – 6 Dic)</span>
+            <span className="text-blue-700 font-bold">Toca un día para ver detalle</span>
           </div>
 
           <div className="space-y-2">
@@ -2014,7 +1913,7 @@ export function GrillaCockpitClient({
                       {/* CONTENIDOS Y TURNOS DEL DÍA */}
                       <div className="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-2xs space-y-2">
                         <div className="text-[10.5px] font-black uppercase text-slate-800 tracking-wide">
-                          🎬 Turnos Planificados (3 Productos)
+                          🎬 Turnos Planificados ({row.slots.length} Productos)
                         </div>
                         <div className="space-y-1.5">
                           {row.slots.map((slot, sIdx) => (

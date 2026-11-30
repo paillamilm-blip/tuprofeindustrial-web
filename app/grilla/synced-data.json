@@ -1,65 +1,48 @@
 {
-  "syncedAt": "2026-11-29T15:38:00-03:00",
-  "syncSource": "publicar-scan",
+  "syncedAt": "2026-11-29T22:22:00-03:00",
+  "syncSource": "semana-funciones-plan",
   "registroEntries": 0,
   "completedBaseline": {
-    "mie25": {
-      "mie-1230-video": true,
-      "mie-1300-story": true
-    },
-    "jue26": {
-      "jue-1230-video": true,
-      "jue-1730-video": true,
-      "jue-2115-video": true
-    },
-    "vie27": {
-      "vie-1230-video": true,
-      "vie-1730-video": true,
-      "vie-2115-video": true
-    },
-    "sab28": {
-      "sab-1230-video": true,
-      "sab-1730-video": true,
-      "sab-2115-video": true
-    },
-    "dom29": {
-      "dom-1230-video": true
-    }
+    "lun30": {},
+    "mar01": {},
+    "mie02": {},
+    "jue03": {},
+    "vie04": {},
+    "sab05": {},
+    "dom06": {}
   },
   "prunedPastVideos": [
-    "VIERNES-1230-video-inecuaciones-signo.mp4",
-    "VIERNES-1730-video-maxima-ganancia-vertice.mp4",
-    "VIERNES-2115-noche07-copo-koch.mp4",
-    "SABADO-1230-video-funcion-inversa.mp4",
-    "SABADO-1730-video-interseccion-ejes.mp4",
-    "SABADO-2115-noche08-identidad-euler.mp4"
+    "DOMINGO-1230-video-5-trampas-demre.mp4",
+    "DOMINGO-1730-video-ingenieria-de-tiempos.mp4",
+    "DOMINGO-2115-noche09-ritual-confianza.mp4",
+    "DOMINGO-2359-motivacional-paes.mp4"
   ],
-  "activeVideoCount": 4,
-  "activeVideoSizeMb": 39.2,
+  "activeVideoCount": 0,
+  "activeVideoSizeMb": 0,
   "weekendReadiness": [
     {
-      "iso": "2026-11-27",
-      "label": "Viernes 27 Noviembre",
-      "status": "calibrado",
-      "summary": "Inecuaciones trampa · Máxima Ganancia · Fractales",
-      "assetCount": 32,
-      "notes": "Completado"
+      "iso": "2026-11-30",
+      "label": "Lunes 30 Noviembre",
+      "status": "pendiente_render",
+      "summary": "13:00 Dominio Real (2 prohibiciones) · 21:00 Asíntota Vertical",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-11-28",
-      "label": "Sábado 28 Noviembre",
-      "status": "calibrado",
-      "summary": "Función Inversa · Intersección Ejes · Identidad de Euler",
-      "assetCount": 35,
-      "notes": "Completado"
+      "iso": "2026-12-01",
+      "label": "Martes 1 Diciembre",
+      "status": "pendiente_render",
+      "summary": "13:00 Cortes y Signo de f(x) · 21:00 Punto de Equilibrio",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-11-29",
-      "label": "Domingo 29 Noviembre",
-      "status": "calibrado",
-      "summary": "5 Trampas DEMRE · Regla de los 45s · Ritual de Calma PAES 2027",
-      "assetCount": 38,
-      "notes": "Renderizado HD Gemini Charon 17:30 y 21:15 listo"
+      "iso": "2026-12-02",
+      "label": "Miércoles 2 Diciembre",
+      "status": "pendiente_render",
+      "summary": "13:00 Recorrido Exacto · 21:00 Inyectividad e Inversa",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     }
   ]
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Cockpit Operativo · @tuprofeindustrial",
-  description: "Panel interno de programación, seguimiento y recursos PAES M1.",
+  description:
+    "Panel interno de programación semanal, seguimiento y Tutorías personalizadas de Matemática, Física e Ingeniería.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
