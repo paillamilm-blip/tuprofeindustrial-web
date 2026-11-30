@@ -139,9 +139,9 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         role: "matias",
         title: "Video Funciones #1: Las 2 Prohibiciones del Dominio Real",
         detail:
-          "Dual · IG: consola_error (48.9s + Carrusel 8 láminas) | TikTok: pizarra_acrilica (22.2s Blanco Limpio).",
+          "Dual · IG: consola_error (44.9s Escena Fija + Carrusel 8 láminas) | TikTok: pizarra_acrilica (22.0s Portada 0,5s).",
         videoDownloadUrl: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (6.7 MB) + TikTok (3.3 MB)",
+        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB) + TikTok (2.0 MB)",
         assetPreview: {
           url: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
           downloadUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
@@ -150,19 +150,19 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         dual: {
           ig: {
             theme: "consola_error · Rojo Alerta",
-            durationTarget: "48.9 s · Desarrollo + Resumen",
-            visualFocus: "Marco TPI 7.6 · Cascada algebraica + Recta [3, +∞[ y asíntota x ≠ 5",
+            durationTarget: "44.9 s · Escena fija + Resumen",
+            visualFocus: "Marco TPI 7.6 fijo · Micro-pulso suave en componentes + Asíntota x ≠ 5",
             mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-            mp4Label: "LUNES-1300-ig-dominio-real.mp4 (6.7 MB)",
+            mp4Label: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
             coverName: "Portada IG Dominio Real",
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "22.2 s · Trampa en 0,5 s",
-            visualFocus: "Fondo blanco limpio · Foco gigante √(x−3)/(x−5) en el frame 1",
+            durationTarget: "22.0 s · Portada 0,5 s limpia",
+            visualFocus: "Portada blanca minimalista sin cajas · 1 foco gigante f(x) = √(x−3)/(x−5)",
             mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
-            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (3.3 MB)",
+            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (2.0 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
             coverName: "Portada TikTok Dominio Real",
           },
