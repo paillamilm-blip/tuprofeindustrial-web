@@ -525,7 +525,23 @@ export function GrillaCockpitClient({
         return;
       }
     } catch {
-      // Fallback a copiar ruta
+      // Siguiente intento: puente local en Mac
+    }
+    try {
+      const r = await fetch("http://127.0.0.1:3000/api/open-finder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: finderPath }),
+      });
+      if (r.ok) {
+        const data = (await r.json()) as { opened?: boolean };
+        if (data.opened) {
+          showToast("📂 Abierto directo en Finder");
+          return;
+        }
+      }
+    } catch {
+      // Fallback a copiar ruta (ej. desde el celular)
     }
     await copyTextSafe(finderPath);
     showToast("📂 Ruta copiada (⌘⇧G en Finder para abrir)");
@@ -583,6 +599,43 @@ export function GrillaCockpitClient({
       finderPath: b.finderPath,
     })),
   ];
+
+  const handleCopyPlatformText = async (
+    platform: "instagram" | "tiktok" | "facebook" | "pinned",
+    block: VideoBlock
+  ) => {
+    const copies = block.mainAction.copies ?? [];
+    if (copies.length === 0) {
+      showToast("⚠️ Este turno aún no tiene copy");
+      return;
+    }
+    const igCopy = copies.find((c) => c.key.endsWith("-ig")) ?? copies[0];
+    const tkCopy = copies.find((c) => c.key.endsWith("-tk")) ?? copies[1] ?? igCopy;
+    const pinCopy = copies[2];
+
+    let text = igCopy.text;
+    let label = "Copy IG";
+    if (platform === "tiktok") {
+      text = tkCopy.text;
+      label = "Copy TikTok";
+    } else if (platform === "facebook") {
+      text = `${igCopy.text}\n\n🔗 Web oficial: https://tuprofeindustrial-web.vercel.app\n💬 WhatsApp tutorías: https://wa.me/56957936649`;
+      label = "Copy Facebook";
+    } else if (platform === "pinned") {
+      if (!pinCopy) {
+        showToast("⚠️ Sin comentario fijado");
+        return;
+      }
+      text = pinCopy.text;
+      label = "1er Comentario";
+    }
+
+    const key = `${block.id}_quickcopy_${platform}`;
+    const ok = await copyTextSafe(text);
+    setCopiedKey(key);
+    showToast(ok ? `📋 ¡${label} copiado en 1 clic!` : "⚠️ No se pudo copiar");
+    setTimeout(() => setCopiedKey(null), 2000);
+  };
 
   const handleLaunchSocialUpload = async (
     platform: "instagram" | "tiktok" | "facebook",
@@ -1422,51 +1475,123 @@ export function GrillaCockpitClient({
                     </div>
                   </div>
 
-                  {/* BARRA DE ACCIÓN DIRECTA: ENGANCHE DE SUBIDA Y DESCARGA DUAL */}
+                  {/* BARRA DE ACCIÓN DIRECTA: SUBIR (ABRIR FINDER) + COPIAR EN 1 CLIC (IG / TT / FB) */}
                   <div className="px-2.5 py-1.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-1 flex-wrap">
-                    <div className="flex items-center gap-1">
-                      <span className="text-[9px] font-mono font-black uppercase text-slate-500">
-                        Subir:
-                      </span>
-                      <a
-                        href="https://www.instagram.com/create/select/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <div className="flex items-center gap-1 flex-wrap">
+                      {(() => {
+                        const igPend = !!(
+                          dual?.ig?.mp4Url &&
+                          isVideoQcPending(`${block.mainAction.id}_ig`, dual.ig.qcDefaultPending)
+                        );
+                        const ttPend = !!(
+                          dual?.tiktok?.mp4Url &&
+                          isVideoQcPending(
+                            `${block.mainAction.id}_tt`,
+                            dual.tiktok.qcDefaultPending
+                          )
+                        );
+                        const folderTarget =
+                          dual?.ig?.finderPath ??
+                          dual?.tiktok?.finderPath ??
+                          block.mainAction.finderPath;
+                        const anyReady = !!(
+                          (dual?.ig?.mp4Url && !igPend) ||
+                          (dual?.tiktok?.mp4Url && !ttPend) ||
+                          (!dual && block.mainAction.videoDownloadUrl)
+                        );
+                        const anyPendingQc = igPend || ttPend;
+
+                        if (anyReady && folderTarget) {
+                          return (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleOpenFinder(folderTarget);
+                              }}
+                              className="cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9.5px] flex items-center gap-1 shadow-2xs active:scale-95 transition"
+                              title="Abrir carpeta/archivo directo en Finder para subir"
+                            >
+                              <span>📂 Subir</span>
+                            </button>
+                          );
+                        }
+                        if (anyPendingQc) {
+                          return (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setShowQcPanel(true);
+                              }}
+                              className="cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[9.5px] flex items-center gap-1 transition"
+                              title="Aprobar primero en Control de Calidad"
+                            >
+                              <span>🔍 En QC</span>
+                            </button>
+                          );
+                        }
+                        return (
+                          <span className="text-[9px] font-mono font-black uppercase text-slate-400">
+                            Pendiente:
+                          </span>
+                        );
+                      })()}
+
+                      <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleLaunchSocialUpload("instagram", block);
+                          handleCopyPlatformText("instagram", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:opacity-90 active:scale-95 transition"
-                        title="Copiar Copy IG y abrir Instagram Creator"
+                        title="Copiar en 1 clic el texto de Instagram"
                       >
-                        <span>📸 IG</span>
-                      </a>
-                      <a
-                        href="https://www.tiktok.com/upload"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        <span>
+                          {copiedKey === `${block.id}_quickcopy_instagram` ? "📸 IG ✓" : "📸 IG"}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleLaunchSocialUpload("tiktok", block);
+                          handleCopyPlatformText("tiktok", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-black text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-slate-800 active:scale-95 transition"
-                        title="Copiar Copy corto TikTok y abrir TikTok Upload"
+                        title="Copiar en 1 clic el texto de TikTok"
                       >
-                        <span>🎵 TT</span>
-                      </a>
-                      <a
-                        href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        <span>
+                          {copiedKey === `${block.id}_quickcopy_tiktok` ? "🎵 TT ✓" : "🎵 TT"}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleLaunchSocialUpload("facebook", block);
+                          handleCopyPlatformText("facebook", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-blue-700 active:scale-95 transition"
-                        title="Copiar Copy con links y abrir Facebook Fan Page"
+                        title="Copiar en 1 clic el texto de Facebook (con links)"
                       >
-                        <span>📘 FB</span>
-                      </a>
+                        <span>
+                          {copiedKey === `${block.id}_quickcopy_facebook` ? "📘 FB ✓" : "📘 FB"}
+                        </span>
+                      </button>
+                      {block.mainAction.copies && block.mainAction.copies[2] && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyPlatformText("pinned", block);
+                          }}
+                          className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-emerald-100 active:scale-95 transition"
+                          title="Copiar en 1 clic el 1er Comentario Fijado"
+                        >
+                          <span>
+                            {copiedKey === `${block.id}_quickcopy_pinned` ? "📌 Pin ✓" : "📌 Pin"}
+                          </span>
+                        </button>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
