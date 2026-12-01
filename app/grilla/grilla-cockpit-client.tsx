@@ -221,6 +221,7 @@ export function GrillaCockpitClient({
     return null;
   });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showExtras, setShowExtras] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Modales ligeros y pestañas operativas de mando
@@ -1046,140 +1047,40 @@ export function GrillaCockpitClient({
         </div>
       </header>
 
-      {/* 2. PANEL DE MÉTRICAS OPERATIVAS Y CONTROL DE TIEMPO */}
-      <section className="bg-white rounded-2xl p-2.5 border-2 border-slate-200 shadow-xs shrink-0 space-y-2">
-        {/* CABECERA SEMÁFORO CON SELECTOR DE DÍA Y BOTÓN REPORTE */}
-        <div className="flex items-center justify-between gap-1 text-xs font-black">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="text-slate-700 uppercase tracking-wide text-[10.5px]">
-              Semáforo de Hoy
-            </span>
-            <span className="font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded text-[10px]">
-              {checklistPercent}%
-            </span>
+      {/* 2. SELECTOR DE DÍA Y PROGRESO MINIMALISTA */}
+      <section className="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-xs shrink-0 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto">
+            {DAY_KEYS.map((key) => {
+              const active = selectedDay === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setDayOverride(key);
+                    setViewMode("diario");
+                  }}
+                  className={`cursor-pointer touch-manipulation px-2 py-1 rounded-md text-[10px] font-black transition shrink-0 ${
+                    active
+                      ? "bg-slate-900 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {daysData[key].shortLabel}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
-            {/* BOTÓN GUARDAR / PANTALLAZO DEL DÍA */}
-            <button
-              type="button"
-              onClick={() => setShowDailyReportModal(true)}
-              className="cursor-pointer touch-manipulation px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-[10px] flex items-center gap-1 shadow-xs transition active:scale-95"
-              title="Guardar o sacar pantallazo del día"
-            >
-              <Camera className="w-3 h-3" />
-              <span>Reporte</span>
-            </button>
-
-            {/* SELECTOR RÁPIDO DE DÍA (LUN A DOM) */}
-            <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto max-w-[235px]">
-              {DAY_KEYS.map((key) => {
-                const active = selectedDay === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => {
-                      setDayOverride(key);
-                      setViewMode("diario");
-                    }}
-                    className={`cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md text-[10px] font-black transition shrink-0 ${
-                      active
-                        ? "bg-blue-600 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {daysData[key].shortLabel}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* BARRA COCKPIT FULL-WIDTH DE CUENTA REGRESIVA */}
-        <div
-          className={`w-full px-3 py-1.5 rounded-xl border flex items-center justify-between font-black text-xs shadow-xs transition ${
-            checklistPercent === 100
-              ? "bg-emerald-600 text-white border-emerald-700"
-              : timeDiffMins !== null && timeDiffMins <= 0
-              ? "bg-red-600 text-white border-red-700 animate-pulse"
-              : "bg-slate-950 text-amber-300 border-slate-800"
-          }`}
-        >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <Clock className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate tracking-tight text-[11px]">
-              {checklistPercent === 100
-                ? "🟢 ¡DÍA CUMPLIDO! Checklist 100% en internet"
-                : timeDiffMins !== null && timeDiffMins <= 0
-                ? `🚨 TURNO ${nextPendingBlock?.timeSlot} ATRASADO (+${Math.abs(timeDiffMins)}m)`
-                : `⏳ PRÓXIMO: ${nextPendingBlock?.timeSlot ?? "13:00"} (en ${Math.floor(Math.max(0, timeDiffMins ?? 0) / 60)}h ${Math.max(0, timeDiffMins ?? 0) % 60}m)`}
-            </span>
-          </div>
-          <span className="text-[10px] font-mono uppercase tracking-wider opacity-90 shrink-0 bg-white/20 px-1.5 py-0.5 rounded ml-1">
-            {completedSubproductsCount}/{totalSubproducts} ({checklistPercent}%)
+          <span className="font-mono text-[11px] font-black text-emerald-700 shrink-0">
+            {checklistPercent}% · {completedSubproductsCount}/{totalSubproducts}
           </span>
         </div>
 
-        {/* SEMÁFORO UNIFICADO EN UN SOLO BLOQUE INTEGRADO */}
-        <div className="grid grid-cols-3 rounded-xl overflow-hidden border border-slate-200 divide-x divide-slate-200 text-center bg-slate-50 shadow-xs">
-          {/* VERDE: EN INTERNET (CHECKLIST) */}
-          <div className={`p-2 transition ${checklistPercent > 0 ? "bg-emerald-50 text-emerald-950" : "bg-white text-slate-700"}`}>
-            <div className="flex items-baseline justify-center gap-0.5">
-              <span className="text-base font-black leading-none">{checklistPercent}%</span>
-            </div>
-            <span className="text-[9px] font-black uppercase tracking-wider block mt-0.5 text-emerald-700 leading-none">
-              🟢 EN INTERNET
-            </span>
-            <span className="text-[8px] font-mono text-slate-500 block mt-0.5 leading-none truncate">
-              {completedSubproductsCount}/{totalSubproducts} subprod.
-            </span>
-          </div>
-
-          {/* AMARILLO: POR SUBIR (CHECKLIST) */}
-          <div className={`p-2 transition ${pendingSubproductsCount > 0 ? "bg-amber-50 text-amber-950" : "bg-white text-slate-700"}`}>
-            <div className="flex items-baseline justify-center gap-0.5">
-              <span className="text-base font-black leading-none">{100 - checklistPercent}%</span>
-            </div>
-            <span className="text-[9px] font-black uppercase tracking-wider block mt-0.5 text-amber-700 leading-none">
-              🟡 POR SUBIR
-            </span>
-            <span className="text-[8px] font-mono text-slate-500 block mt-0.5 leading-none truncate">
-              {pendingSubproductsCount} pendientes
-            </span>
-          </div>
-
-          {/* ESTADO / AL DÍA */}
+        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
           <div
-            className={`p-2 transition ${
-              videosAlertCount > 0
-                ? "bg-red-50 text-red-950 animate-pulse"
-                : "bg-white text-slate-700"
-            }`}
-          >
-            <div className="flex items-baseline justify-center gap-0.5">
-              <span className="text-base font-black leading-none">
-                {stats.videos.done}/{stats.videos.total} Vid
-              </span>
-            </div>
-            <span className="text-[9px] font-black uppercase tracking-wider block mt-0.5 text-slate-700 leading-none">
-              {checklistPercent === 100 ? "🟢 100% LISTO" : videosAlertCount > 0 ? "🔴 ATRASO" : "⚪ AL DÍA"}
-            </span>
-            <span className="text-[8px] font-mono opacity-80 mt-0.5 leading-none truncate">
-              13:00 · 21:00
-            </span>
-          </div>
-        </div>
-
-        {/* BARRA DE AVANCE GRÁFICA TIPO BATERÍA */}
-        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden border border-slate-200">
-          <div
-            className={`h-full rounded-full transition-all duration-500 ${
-              checklistPercent === 100
-                ? "bg-emerald-500"
-                : "bg-gradient-to-r from-amber-400 via-emerald-400 to-emerald-500"
-            }`}
+            className="h-full rounded-full transition-all duration-500 bg-emerald-500"
             style={{ width: `${Math.max(4, checklistPercent)}%` }}
           />
         </div>
@@ -1256,73 +1157,6 @@ export function GrillaCockpitClient({
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-black truncate leading-tight text-slate-900">
                           {cleanTitle}
-                        </div>
-                        <div className="flex items-center gap-1 text-[9px] font-mono mt-0.5 flex-wrap">
-                          {dual ? (
-                            <>
-                              <span
-                                className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold border ${
-                                  isIgDone
-                                    ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                                    : "bg-slate-900 text-cyan-300 border-slate-800"
-                                }`}
-                              >
-                                📸 IG Consola {isIgDone ? "✓" : "⏳"}
-                              </span>
-                              <span
-                                className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold border ${
-                                  isTtDone
-                                    ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                                    : "bg-white text-slate-900 border-slate-300"
-                                }`}
-                              >
-                                🎵 TT Blanco {isTtDone ? "✓" : "⏳"}
-                              </span>
-                            </>
-                          ) : (
-                            <span
-                              className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
-                                isVideoDone
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
-                            >
-                              🎬 Video {times.video} {isVideoDone ? "✓" : "⏳"}
-                            </span>
-                          )}
-                          {block.mainAction.assetPreview && (
-                            <span
-                              className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
-                                isCoverDone
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
-                            >
-                              🖼️ Cover {times.cover} {isCoverDone ? "✓" : "⏳"}
-                            </span>
-                          )}
-                          {block.carousel && (
-                            <span
-                              className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
-                                isCarouselDone
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-amber-100 text-amber-900"
-                              }`}
-                            >
-                              📑 Carrusel {times.carousel} {isCarouselDone ? "✓" : "⏳"}
-                            </span>
-                          )}
-                          {block.stories.length > 0 && (
-                            <span
-                              className={`inline-flex items-center gap-0.5 px-1 py-0.2 rounded font-bold ${
-                                isStoriesDone
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-purple-100 text-purple-900"
-                              }`}
-                            >
-                              📱 Story {times.stories} {isStoriesDone ? "✓" : "⏳"}
-                            </span>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -1939,122 +1773,6 @@ export function GrillaCockpitClient({
                           </div>
                         )}
 
-                        {/* 2. CHECKLIST MINIMALISTA CLICKEABLE DE SUBPRODUCTOS */}
-                        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-                          {/* CABECERA DEL CHECKLIST CON DIAGNÓSTICO */}
-                          <div className="px-3 py-2 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-xs">
-                            <span className="font-mono font-black text-[10.5px] text-slate-700 uppercase">
-                              Checklist: {subDoneCount} de {subTotalCount} subidos
-                            </span>
-                            <span
-                              className={`font-mono text-[9.5px] font-black px-2 py-0.5 rounded ${
-                                subDoneCount === subTotalCount
-                                  ? "bg-emerald-600 text-white"
-                                  : isOnlyVideoDone
-                                  ? "bg-amber-500 text-slate-950"
-                                  : "bg-slate-200 text-slate-700"
-                              }`}
-                            >
-                              {subDoneCount === subTotalCount
-                                ? "🟢 100% SUBIDO"
-                                : isOnlyVideoDone
-                                ? "🟡 SOLO EL VIDEO"
-                                : `${Math.round((subDoneCount / subTotalCount) * 100)}%`}
-                            </span>
-                          </div>
-
-                          {/* FILAS CLICKEABLES DE CADA SUBPRODUCTO */}
-                          <div className="divide-y divide-slate-100">
-                            {subproductsList.map((item) => (
-                              <div
-                                key={item.id}
-                                onClick={() => toggleTask(item.id)}
-                                className={`px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition select-none ${
-                                  item.isDone
-                                    ? "bg-emerald-50/50 hover:bg-emerald-50/80"
-                                    : "hover:bg-slate-50"
-                                }`}
-                              >
-                                {/* Checkbox táctil minimalista y nombre con hora */}
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <div
-                                    className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition ${
-                                      item.isDone
-                                        ? "bg-emerald-600 border-emerald-600 text-white"
-                                        : "bg-white border-slate-300 text-transparent"
-                                    }`}
-                                  >
-                                    <Check className="w-3 h-3 stroke-[3]" />
-                                  </div>
-
-                                  <span
-                                    className={`font-mono text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ${
-                                      item.isDone
-                                        ? "bg-emerald-100 text-emerald-800"
-                                        : "bg-slate-900 text-amber-300"
-                                    }`}
-                                  >
-                                    {item.time}
-                                  </span>
-
-                                  <div className="min-w-0">
-                                    <div
-                                      className={`text-xs font-black truncate leading-tight ${
-                                        item.isDone
-                                          ? "line-through text-slate-400"
-                                          : "text-slate-900"
-                                      }`}
-                                    >
-                                      {item.name}
-                                    </div>
-                                    <div className="text-[10px] text-slate-500 truncate leading-none mt-0.5">
-                                      {item.detail}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                {/* Botón de acción directo (bajar / copiar) */}
-                                <div
-                                  className="shrink-0 flex items-center"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  {item.action}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* 3. ATAJOS RÁPIDOS PARA PUBLICAR DIRECTO EN REDES */}
-                        <div className="grid grid-cols-3 gap-1 pt-0.5">
-                          <a
-                            href="https://www.instagram.com/create/select/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => handleLaunchSocialUpload("instagram", block)}
-                            className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:opacity-90 active:scale-95 transition"
-                          >
-                            <span>📸 Instagram</span>
-                          </a>
-                          <a
-                            href="https://www.tiktok.com/upload"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => handleLaunchSocialUpload("tiktok", block)}
-                            className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-black text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:bg-slate-800 active:scale-95 transition"
-                          >
-                            <span>🎵 TikTok</span>
-                          </a>
-                          <a
-                            href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => handleLaunchSocialUpload("facebook", block)}
-                            className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-blue-600 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:bg-blue-700 active:scale-95 transition"
-                          >
-                            <span>📘 Facebook</span>
-                          </a>
-                        </div>
                       </div>
                     );
                   })()}
@@ -2225,179 +1943,155 @@ export function GrillaCockpitClient({
         </section>
       )}
 
-      {/* 4. ENGANCHE DIRECTO DE SUBIDA A REDES (INSTAGRAM, TIKTOK Y FACEBOOK) */}
-      <div className="bg-white rounded-2xl p-2 border-2 border-slate-200 shadow-xs space-y-1.5 shrink-0">
-        <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-700">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Enganche Directo de Subida</span>
-          </div>
-          <span className="text-[10px] font-mono text-emerald-700 font-black">
-            {checklistPercent}% completado
-          </span>
-        </div>
+      {/* 4. COMODINES Y ACCESOS SECUNDARIOS PLEGABLES */}
+      <div className="shrink-0 space-y-2">
+        <button
+          type="button"
+          onClick={() => setShowExtras((v) => !v)}
+          className="cursor-pointer touch-manipulation w-full py-2 px-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-700 flex items-center justify-between shadow-2xs transition"
+        >
+          <span>📦 Comodines ({BACKUP_VIDEOS.length}) y Accesos rápidos</span>
+          <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${showExtras ? "rotate-180" : ""}`} />
+        </button>
 
-        <div className="grid grid-cols-3 gap-1">
-          <a
-            href="https://www.instagram.com/create/select/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => handleLaunchSocialUpload("instagram")}
-            className="cursor-pointer touch-manipulation min-h-[36px] px-1 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:opacity-95 active:scale-95 transition"
-            title="Abrir Instagram Creator para subir"
-          >
-            <span>📸 Instagram</span>
-          </a>
-          <a
-            href="https://www.tiktok.com/upload"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => handleLaunchSocialUpload("tiktok")}
-            className="cursor-pointer touch-manipulation min-h-[36px] px-1 rounded-xl bg-black text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:bg-slate-800 active:scale-95 transition"
-            title="Abrir TikTok Upload para subir"
-          >
-            <span>🎵 TikTok</span>
-          </a>
-          <a
-            href="https://www.facebook.com/people/Tuprofeindustrial/61596403543170/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => handleLaunchSocialUpload("facebook")}
-            className="cursor-pointer touch-manipulation min-h-[36px] px-1 rounded-xl bg-blue-600 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-xs hover:bg-blue-700 active:scale-95 transition"
-            title="Abrir Fan Page de Facebook para subir"
-          >
-            <span>📘 Facebook</span>
-          </a>
-        </div>
-      </div>
-
-      {/* 4B. BAÚL DE VIDEOS SIN SUBIR (COMODINES) */}
-      <div className="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-3 space-y-2.5 shrink-0 shadow-xs">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h3 className="text-xs font-black text-amber-950 flex items-center gap-1.5">
-              <span>📦 Videos sin subir (Comodines)</span>
-            </h3>
-            <p className="text-[10px] text-amber-800 leading-snug">
-              Material listo en tu disco que aún no publicas en una o ambas redes.
-            </p>
-          </div>
-          <span className="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-mono font-black text-[10px] shrink-0">
-            {BACKUP_VIDEOS.length}
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          {BACKUP_VIDEOS.map((item) => {
-            const igDone = !!completedMap[`${item.id}-ig`];
-            const ttDone = !!completedMap[`${item.id}-tt`];
-            return (
-              <div
-                key={item.id}
-                className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-black text-slate-900 leading-tight">
-                      {item.title}
-                    </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
-                      {item.theme} · {item.duration}
-                    </div>
-                  </div>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
-                      item.statusTone === "inedito"
-                        ? "bg-emerald-100 text-emerald-900"
-                        : "bg-amber-100 text-amber-900"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
-                </div>
-
-                <p className="text-[10px] text-slate-600 leading-snug">{item.note}</p>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <a
-                    href={item.mp4Url}
-                    download={item.mp4Name}
-                    className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1 hover:bg-slate-800"
-                  >
-                    <Download className="w-3 h-3" />
-                    <span>MP4</span>
-                  </a>
-                  {item.coverUrl && (
-                    <a
-                      href={item.coverUrl}
-                      download={item.coverName}
-                      className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1 hover:bg-slate-200"
-                    >
-                      <Download className="w-3 h-3" />
-                      <span>Portada</span>
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.id, item.copyText)}
-                    className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-black text-[10px] flex items-center gap-1 hover:bg-amber-200"
-                  >
-                    <Copy className="w-3 h-3" />
-                    <span>{copiedKey === item.id ? "Copiado ✓" : "Copy"}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleTask(`${item.id}-ig`)}
-                    className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
-                      igDone
-                        ? "bg-emerald-600 border-emerald-700 text-white"
-                        : "bg-white border-slate-300 text-slate-700"
-                    }`}
-                  >
-                    {igDone ? "IG ✓" : "IG ⚪"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleTask(`${item.id}-tt`)}
-                    className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
-                      ttDone
-                        ? "bg-emerald-600 border-emerald-700 text-white"
-                        : "bg-white border-slate-300 text-slate-700"
-                    }`}
-                  >
-                    {ttDone ? "TT ✓" : "TT ⚪"}
-                  </button>
-                </div>
+        {showExtras && (
+          <div className="space-y-2">
+            <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs">
+              <div className="grid grid-cols-3 gap-1">
+                <a
+                  href="https://business.facebook.com/latest/reels_composer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleLaunchSocialUpload("instagram")}
+                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
+                >
+                  <span>📸 Meta Reels</span>
+                </a>
+                <a
+                  href="https://www.tiktok.com/upload"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleLaunchSocialUpload("tiktok")}
+                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-black text-white font-black text-[11px] flex items-center justify-center gap-1"
+                >
+                  <span>🎵 TikTok</span>
+                </a>
+                <a
+                  href="https://business.facebook.com/latest/story_composer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleLaunchSocialUpload("facebook")}
+                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-blue-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
+                >
+                  <span>📘 Historias</span>
+                </a>
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </div>
 
-      {/* 5. ACCESOS DIRECTOS EXTERNOS: MI PÁGINA WEB & SUPERPROF */}
-      <div className="grid grid-cols-2 gap-1.5 pt-1 shrink-0">
-        <Link
-          href="/"
-          className="cursor-pointer touch-manipulation min-h-[36px] px-2.5 bg-white hover:bg-slate-50 border-2 border-slate-300 rounded-xl text-xs font-black text-slate-800 flex items-center justify-center gap-1.5 shadow-xs transition active:scale-95"
-          title="Abrir landing page pública de tuprofeindustrial"
-        >
-          <Globe className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-          <span className="truncate">Mi Página Web</span>
-        </Link>
-        <a
-          href={
-            superprofUrl ||
-            "https://www.superprof.cl/ingeniero-industrial-diplomado-docencia-innovacion-educacion-superior-clases-calculo-algebra-fisica.html"
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cursor-pointer touch-manipulation min-h-[36px] px-2.5 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-xl text-xs font-black text-amber-950 flex items-center justify-center gap-1.5 shadow-xs transition active:scale-95"
-          title="Abrir perfil verificado en Superprof Chile"
-        >
-          <span className="text-amber-500 shrink-0">⭐</span>
-          <span className="truncate">Superprof (5.0)</span>
-          <ExternalLink className="w-3 h-3 text-amber-700 shrink-0" />
-        </a>
+            <div className="bg-amber-50/90 border border-amber-300 rounded-2xl p-3 space-y-2 shadow-xs">
+              <div className="space-y-2">
+                {BACKUP_VIDEOS.map((item) => {
+                  const igDone = !!completedMap[`${item.id}-ig`];
+                  const ttDone = !!completedMap[`${item.id}-tt`];
+                  return (
+                    <div
+                      key={item.id}
+                      className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-black text-slate-900 leading-tight">{item.title}</div>
+                          <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
+                            {item.theme} · {item.duration}
+                          </div>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
+                            item.statusTone === "inedito"
+                              ? "bg-emerald-100 text-emerald-900"
+                              : "bg-amber-100 text-amber-900"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-slate-600 leading-snug">{item.note}</p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <a
+                          href={item.mp4Url}
+                          download={item.mp4Name}
+                          className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
+                        >
+                          <Download className="w-3 h-3" />
+                          <span>MP4</span>
+                        </a>
+                        {item.coverUrl && (
+                          <a
+                            href={item.coverUrl}
+                            download={item.coverName}
+                            className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>Portada</span>
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(item.id, item.copyText)}
+                          className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-black text-[10px] flex items-center gap-1"
+                        >
+                          <Copy className="w-3 h-3" />
+                          <span>{copiedKey === item.id ? "Copiado ✓" : "Copy"}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleTask(`${item.id}-ig`)}
+                          className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
+                            igDone ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white border-slate-300 text-slate-700"
+                          }`}
+                        >
+                          {igDone ? "IG ✓" : "IG ⚪"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleTask(`${item.id}-tt`)}
+                          className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
+                            ttDone ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white border-slate-300 text-slate-700"
+                          }`}
+                        >
+                          {ttDone ? "TT ✓" : "TT ⚪"}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <Link
+                href="/"
+                className="cursor-pointer touch-manipulation min-h-[34px] px-2.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-black text-slate-800 flex items-center justify-center gap-1.5"
+              >
+                <Globe className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <span className="truncate">Mi Página Web</span>
+              </Link>
+              <a
+                href={
+                  superprofUrl ||
+                  "https://www.superprof.cl/ingeniero-industrial-diplomado-docencia-innovacion-educacion-superior-clases-calculo-algebra-fisica.html"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer touch-manipulation min-h-[34px] px-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-xl text-xs font-black text-amber-950 flex items-center justify-center gap-1.5"
+              >
+                <span className="text-amber-500 shrink-0">⭐</span>
+                <span className="truncate">Superprof (5.0)</span>
+                <ExternalLink className="w-3 h-3 text-amber-700 shrink-0" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 6. BARRA INFERIOR DE ACCESO RÁPIDO CON CONTADOR DE LEADS */}
