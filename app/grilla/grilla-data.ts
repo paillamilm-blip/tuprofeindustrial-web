@@ -1315,13 +1315,15 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calcu
   {
     id: "backup-nocturno-02",
     title: "Dato Nocturno: ¿Por qué 2⁻³ = 1/8? (Exp. Negativos)",
-    duration: "56.0 s",
+    duration: "59.0 s",
     theme: "consola_noche",
     status: "Ya en IG · Falta TikTok",
     statusTone: "parcial",
-    note: "Subido en IG Reels (~658 vistas). Falta en TikTok (portada antigua tenía símbolo roto 2☐³).",
-    mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4",
+    note: "v2 con Paso 4 animado (área positiva x < 0), portada limpia sin 2☐³ + Analytical Mind + Outro 2 s.",
+    mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4?v=2",
     mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
+    coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg?v=2",
+    coverName: "NOCTURNO-02-exponente-negativo.jpg",
     finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/nocturno-02-por-que-exponente-negativo-invierte/nocturno-02-por-que-exponente-negativo-invierte.mp4",
     copyText: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
 
