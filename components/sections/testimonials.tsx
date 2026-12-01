@@ -65,18 +65,38 @@ export function Testimonials() {
       className="scroll-mt-24 border-y border-border/60 bg-muted/30 px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <Reveal className="max-w-2xl">
-          <p className="font-mono text-xs tracking-widest text-primary uppercase">
-            Resultados
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Lo que dicen mis alumnos
-          </h2>
-          <p className="mt-3 text-muted-foreground text-pretty">
-            Resultados reales en admisión a la Escuela Naval, nivelación
-            universitaria, preparación PAES y enseñanza media: alumnos que
-            pasaron de la inseguridad a lograr su objetivo.
-          </p>
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs tracking-widest text-primary uppercase">
+              Resultados
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              Lo que dicen mis alumnos
+            </h2>
+            <p className="mt-3 text-muted-foreground text-pretty">
+              Resultados reales en admisión a la Escuela Naval, nivelación
+              universitaria, preparación PAES y enseñanza media: alumnos que
+              pasaron de la inseguridad a lograr su objetivo.
+            </p>
+          </div>
+          <a
+            href="https://www.superprof.cl/ingeniero-industrial-diplomado-docencia-innovacion-educacion-superior-clases-calculo-algebra-fisica.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm shadow-sm transition-colors hover:border-primary/50"
+          >
+            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-accent/15 font-bold text-foreground">
+              5.0★
+            </span>
+            <span>
+              <span className="block font-semibold text-foreground">
+                Perfil verificado en Superprof ↗
+              </span>
+              <span className="block text-xs text-muted-foreground">
+                Reseñas reales y comprobables
+              </span>
+            </span>
+          </a>
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
