@@ -44,10 +44,11 @@ export function About() {
              * minúscula para que la frase sea gramaticalmente correcta.
              */}
             <p>
-              Soy Ingeniero Industrial y Docente diplomado en docencia e
-              innovación en educación superior. Esa combinación es clave: domino
-              la materia a nivel profesional y también sé <em>cómo</em>{" "}
-              enseñarla para que de verdad se entienda.
+              Soy Ingeniero Industrial, Docente diplomado en docencia e
+              innovación en educación superior y cuento con experiencia real en
+              aula. Esa combinación es clave: domino la materia a nivel
+              profesional y también sé <em>cómo</em> enseñarla para que de
+              verdad se entienda.
             </p>
             <p>
               Vengo de dar tutorías en{" "}
@@ -68,7 +69,7 @@ export function About() {
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             <Highlight
               icon={<BadgeCheck className="size-5" aria-hidden="true" />}
-              text="Ingeniero Industrial + Docente diplomado"
+              text="Ingeniero Industrial + Experiencia real en aula"
             />
             <Highlight
               icon={<Sparkles className="size-5" aria-hidden="true" />}

@@ -58,10 +58,10 @@ export function Hero() {
           </p>
 
           <p className="max-w-xl text-lg text-muted-foreground text-pretty">
-            Soy Ingeniero Industrial y Docente diplomado en docencia e
-            innovación en educación superior. Preparo alumnos desde 1° medio
-            hasta el último año de Ingeniería con un método claro y herramientas
-            de IA que aceleran tu aprendizaje.
+            Soy Ingeniero Industrial, Docente diplomado en docencia e
+            innovación y con experiencia real en aula. Preparo alumnos desde
+            1° medio hasta el último año de Ingeniería con un método claro y
+            herramientas de IA que aceleran tu aprendizaje.
           </p>
 
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
@@ -103,7 +103,7 @@ export function Hero() {
               />
               <Credential
                 icon={<Cpu className="size-5" aria-hidden="true" />}
-                term="Herramientas de IA en cada clase"
+                term="Herramientas de IA en cada tutoría"
                 detail="Las uso para detectar tus vacíos más rápido y personalizar tu plan de estudio."
               />
             </dl>

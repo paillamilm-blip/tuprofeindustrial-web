@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-29T22:22:00-03:00",
+  "syncedAt": "2026-11-30T12:09:02-03:00",
   "syncSource": "semana-funciones-plan",
   "registroEntries": 0,
   "completedBaseline": {
@@ -17,16 +17,16 @@
     "DOMINGO-2115-noche09-ritual-confianza.mp4",
     "DOMINGO-2359-motivacional-paes.mp4"
   ],
-  "activeVideoCount": 0,
-  "activeVideoSizeMb": 0,
+  "activeVideoCount": 2,
+  "activeVideoSizeMb": 9.7,
   "weekendReadiness": [
     {
       "iso": "2026-11-30",
       "label": "Lunes 30 Noviembre",
-      "status": "pendiente_render",
+      "status": "calibrado",
       "summary": "13:00 Dominio Real (2 prohibiciones) · 21:00 Asíntota Vertical",
-      "assetCount": 0,
-      "notes": "Pauta y copies listos · Render a decisión de Matías"
+      "assetCount": 8,
+      "notes": "Detectados 8 archivos calibrados en Publicar/"
     },
     {
       "iso": "2026-12-01",
