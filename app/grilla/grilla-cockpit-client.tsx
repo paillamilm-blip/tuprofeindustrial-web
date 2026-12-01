@@ -35,7 +35,7 @@ import {
   type CompletedByDayMap,
   type SyncedGrillaData,
 } from "@/lib/grilla-sync";
-import { lockGrillaAction } from "./actions";
+import { lockGrillaAction, openInFinderAction } from "./actions";
 
 export interface QuoteItem {
   readonly key: string;
@@ -221,7 +221,30 @@ export function GrillaCockpitClient({
     return null;
   });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showQcPanel, setShowQcPanel] = useState(true);
   const [showExtras, setShowExtras] = useState(false);
+  const [qcStatusMap, setQcStatusMap] = useState<Record<string, "pending" | "approved">>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const raw = window.localStorage.getItem("tpi_grilla_qc_status_v1");
+        if (raw) return JSON.parse(raw);
+      } catch {
+        // Ignorar
+      }
+    }
+    return {};
+  });
+  const [qcNotesMap, setQcNotesMap] = useState<Record<string, string>>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const raw = window.localStorage.getItem("tpi_grilla_qc_notes_v1");
+        if (raw) return JSON.parse(raw);
+      } catch {
+        // Ignorar
+      }
+    }
+    return {};
+  });
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Modales ligeros y pestañas operativas de mando
@@ -426,6 +449,140 @@ export function GrillaCockpitClient({
     showToast(ok ? "📋 ¡Copiado!" : "⚠️ Selecciona el texto");
     setTimeout(() => setCopiedKey(null), 2000);
   };
+
+  const isVideoQcPending = (qcKey: string, defaultPending?: boolean): boolean => {
+    const saved = qcStatusMap[qcKey];
+    if (saved) return saved === "pending";
+    return !!defaultPending;
+  };
+
+  const setVideoQcState = (qcKey: string, status: "pending" | "approved") => {
+    setQcStatusMap((prev) => {
+      const next = { ...prev, [qcKey]: status };
+      try {
+        window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(next));
+      } catch {
+        // Ignorar
+      }
+      return next;
+    });
+    showToast(
+      status === "approved"
+        ? "✅ ¡Listo! Video aprobado en la Grilla"
+        : "🔍 Video en Control de Calidad"
+    );
+  };
+
+  const updateQcNote = (qcKey: string, value: string) => {
+    setQcNotesMap((prev) => {
+      const next = { ...prev, [qcKey]: value };
+      try {
+        window.localStorage.setItem("tpi_grilla_qc_notes_v1", JSON.stringify(next));
+      } catch {
+        // Ignorar
+      }
+      return next;
+    });
+    if (value.trim().length > 0 && qcStatusMap[qcKey] !== "pending") {
+      setQcStatusMap((prev) => {
+        const next: Record<string, "pending" | "approved"> = { ...prev, [qcKey]: "pending" };
+        try {
+          window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(next));
+        } catch {
+          // Ignorar
+        }
+        return next;
+      });
+    }
+  };
+
+  const handleCopyQcNote = async (qcKey: string, label: string, finderPath?: string) => {
+    const note = (qcNotesMap[qcKey] ?? "").trim();
+    if (!note) {
+      showToast("✏️ Escribe primero tus comentarios abajo del video");
+      return;
+    }
+    const payload = [
+      `🎬 CORRECCIÓN DE VIDEO: ${label}`,
+      finderPath ? `📂 Archivo: ${finderPath}` : null,
+      `✏️ Correcciones:`,
+      note,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    await handleCopy(`qcnote_${qcKey}`, payload);
+  };
+
+  const handleOpenFinder = async (finderPath?: string) => {
+    if (!finderPath) {
+      showToast("⚠️ Sin ruta local asignada");
+      return;
+    }
+    try {
+      const res = await openInFinderAction(finderPath);
+      if (res.opened) {
+        showToast("📂 Abierto directo en Finder");
+        return;
+      }
+    } catch {
+      // Fallback a copiar ruta
+    }
+    await copyTextSafe(finderPath);
+    showToast("📂 Ruta copiada (⌘⇧G en Finder para abrir)");
+  };
+
+  const pendingQcVideos = [
+    ...DAY_KEYS.flatMap((dKey) => {
+      const day = daysData[dKey];
+      return day.actions.flatMap((act) => {
+        if (act.category !== "video") return [];
+        const items: Array<{
+          qcKey: string;
+          dayKey: DayKey;
+          title: string;
+          subtitle: string;
+          mp4Url: string;
+          coverUrl?: string;
+          finderPath?: string;
+        }> = [];
+        if (act.dual?.ig?.mp4Url && isVideoQcPending(`${act.id}_ig`, act.dual.ig.qcDefaultPending)) {
+          items.push({
+            qcKey: `${act.id}_ig`,
+            dayKey: dKey,
+            title: `${day.shortLabel} ${act.time} · 📸 IG`,
+            subtitle: act.title,
+            mp4Url: act.dual.ig.mp4Url,
+            coverUrl: act.dual.ig.coverUrl,
+            finderPath: act.dual.ig.finderPath,
+          });
+        }
+        if (
+          act.dual?.tiktok?.mp4Url &&
+          isVideoQcPending(`${act.id}_tt`, act.dual.tiktok.qcDefaultPending)
+        ) {
+          items.push({
+            qcKey: `${act.id}_tt`,
+            dayKey: dKey,
+            title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
+            subtitle: act.title,
+            mp4Url: act.dual.tiktok.mp4Url,
+            coverUrl: act.dual.tiktok.coverUrl,
+            finderPath: act.dual.tiktok.finderPath,
+          });
+        }
+        return items;
+      });
+    }),
+    ...BACKUP_VIDEOS.filter((b) => isVideoQcPending(b.id, true)).map((b) => ({
+      qcKey: b.id,
+      dayKey: null as DayKey | null,
+      title: `Comodín · ${b.status}`,
+      subtitle: b.title,
+      mp4Url: b.mp4Url,
+      coverUrl: b.coverUrl,
+      finderPath: b.finderPath,
+    })),
+  ];
 
   const handleLaunchSocialUpload = async (
     platform: "instagram" | "tiktok" | "facebook",
@@ -1165,36 +1322,73 @@ export function GrillaCockpitClient({
                     <div className="flex items-center gap-1 shrink-0">
                       {dual ? (
                         <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleTask(`${block.id}_ig`);
-                            }}
-                            className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
-                              isIgDone
-                                ? "bg-emerald-600 border-emerald-600 text-white"
-                                : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
-                            }`}
-                            title="Marcar/desmarcar subida en Instagram (Consola)"
-                          >
-                            <span>IG {isIgDone ? "✓" : "⚪"}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleTask(`${block.id}_tt`);
-                            }}
-                            className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
-                              isTtDone
-                                ? "bg-emerald-600 border-emerald-600 text-white"
-                                : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
-                            }`}
-                            title="Marcar/desmarcar subida en TikTok (Blanco Limpio)"
-                          >
-                            <span>TT {isTtDone ? "✓" : "⚪"}</span>
-                          </button>
+                          {(() => {
+                            const igPend = !!(
+                              dual.ig.mp4Url &&
+                              isVideoQcPending(`${block.mainAction.id}_ig`, dual.ig.qcDefaultPending)
+                            );
+                            const ttPend = !!(
+                              dual.tiktok.mp4Url &&
+                              isVideoQcPending(
+                                `${block.mainAction.id}_tt`,
+                                dual.tiktok.qcDefaultPending
+                              )
+                            );
+                            return (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (igPend) {
+                                      setShowQcPanel(true);
+                                    } else {
+                                      toggleTask(`${block.id}_ig`);
+                                    }
+                                  }}
+                                  className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                                    igPend
+                                      ? "bg-amber-100 border-amber-300 text-amber-900"
+                                      : isIgDone
+                                      ? "bg-emerald-600 border-emerald-600 text-white"
+                                      : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                                  }`}
+                                  title={
+                                    igPend
+                                      ? "En Control de Calidad"
+                                      : "Marcar/desmarcar subida en Instagram"
+                                  }
+                                >
+                                  <span>IG {igPend ? "🔍" : isIgDone ? "✓" : "⚪"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (ttPend) {
+                                      setShowQcPanel(true);
+                                    } else {
+                                      toggleTask(`${block.id}_tt`);
+                                    }
+                                  }}
+                                  className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                                    ttPend
+                                      ? "bg-amber-100 border-amber-300 text-amber-900"
+                                      : isTtDone
+                                      ? "bg-emerald-600 border-emerald-600 text-white"
+                                      : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                                  }`}
+                                  title={
+                                    ttPend
+                                      ? "En Control de Calidad"
+                                      : "Marcar/desmarcar subida en TikTok"
+                                  }
+                                >
+                                  <span>TT {ttPend ? "🔍" : isTtDone ? "✓" : "⚪"}</span>
+                                </button>
+                              </>
+                            );
+                          })()}
                         </>
                       ) : (
                         <button
@@ -1650,18 +1844,21 @@ export function GrillaCockpitClient({
                         : []),
                     ];
 
-                    const subDoneCount = subproductsList.filter((s) => s.isDone).length;
-                    const subTotalCount = subproductsList.length;
-                    const isOnlyVideoDone = isVideoDone && subDoneCount <= 2;
+                    const igQcKey = `${block.mainAction.id}_ig`;
+                    const ttQcKey = `${block.mainAction.id}_tt`;
+                    const igInQc = !!(dual?.ig?.mp4Url && isVideoQcPending(igQcKey, dual.ig.qcDefaultPending));
+                    const ttInQc = !!(
+                      dual?.tiktok?.mp4Url && isVideoQcPending(ttQcKey, dual.tiktok.qcDefaultPending)
+                    );
 
                     return (
                       <div className="p-3 bg-slate-50 border-t border-slate-200 space-y-3 text-xs animate-in fade-in duration-200">
-                        {/* 1. TABLERO COMPARATIVO DE CANALES DUALES */}
+                        {/* 1. REPRODUCTORES DUALES + FINDER + CASILLA DE CORRECCIONES */}
                         {dual ? (
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             {/* CARRIL A: INSTAGRAM CONSOLA */}
                             <div className="rounded-xl bg-slate-950 text-white p-2.5 border border-slate-800 flex flex-col justify-between gap-2 shadow-xs">
-                              <div className="space-y-1">
+                              <div className="space-y-1.5">
                                 <div className="flex items-center justify-between gap-1">
                                   <span className="text-[10px] font-black text-pink-400 uppercase tracking-tight">
                                     📸 IG / FB Consola
@@ -1670,46 +1867,101 @@ export function GrillaCockpitClient({
                                     {dual.ig.durationTarget.split("·")[0].trim()}
                                   </span>
                                 </div>
-                                <div className="text-[10px] font-mono font-bold text-slate-200 leading-tight">
-                                  {dual.ig.theme}
-                                </div>
-                                <p className="text-[9.5px] text-slate-400 leading-snug">
-                                  {dual.ig.visualFocus}
-                                </p>
-                              </div>
-                              <div className="space-y-1 pt-1 border-t border-slate-800">
+
                                 {dual.ig.mp4Url ? (
-                                  <a
-                                    href={dual.ig.mp4Url}
-                                    download
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
-                                  >
-                                    <Download className="w-3 h-3" /> Bajar MP4 IG
-                                  </a>
+                                  <video
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    poster={dual.ig.coverUrl}
+                                    src={dual.ig.mp4Url}
+                                    className="w-full max-h-60 rounded-lg bg-black object-contain border border-slate-800"
+                                  />
                                 ) : (
-                                  <div className="text-[9px] font-mono text-amber-300 text-center py-0.5 bg-slate-900 rounded">
+                                  <div className="text-[9.5px] font-mono text-amber-300 text-center py-6 bg-slate-900 rounded-lg border border-slate-800">
                                     ⏳ Render a pedido
                                   </div>
                                 )}
-                                <button
-                                  type="button"
-                                  onClick={() => toggleTask(`${block.id}_ig`)}
-                                  className={`cursor-pointer w-full py-1 rounded-lg font-black text-[10px] transition ${
-                                    isIgDone
-                                      ? "bg-emerald-600 text-white"
-                                      : "bg-slate-800 hover:bg-slate-700 text-slate-200"
-                                  }`}
-                                >
-                                  {isIgDone ? "✓ Subido en IG" : "Marcar IG Subido"}
-                                </button>
+                              </div>
+
+                              <div className="space-y-1.5 pt-1 border-t border-slate-800">
+                                {dual.ig.mp4Url && (
+                                  <div className="grid grid-cols-2 gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleOpenFinder(dual.ig.finderPath)}
+                                      className="cursor-pointer py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-[10px] flex items-center justify-center gap-1"
+                                    >
+                                      <span>📂 Finder</span>
+                                    </button>
+                                    <a
+                                      href={dual.ig.mp4Url}
+                                      download
+                                      className="py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
+                                    >
+                                      <Download className="w-3 h-3" /> MP4
+                                    </a>
+                                  </div>
+                                )}
+
+                                {dual.ig.mp4Url && (
+                                  <div className="space-y-1">
+                                    <textarea
+                                      rows={2}
+                                      value={qcNotesMap[igQcKey] ?? ""}
+                                      onChange={(e) => updateQcNote(igQcKey, e.target.value)}
+                                      placeholder="Comentarios o correcciones de IG..."
+                                      className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-[10px] text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 resize-y"
+                                    />
+                                    <div className="flex items-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleCopyQcNote(
+                                            igQcKey,
+                                            `${cleanTitle} (IG)`,
+                                            dual.ig.finderPath
+                                          )
+                                        }
+                                        className="cursor-pointer flex-1 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 font-black text-[9.5px] flex items-center justify-center gap-1"
+                                      >
+                                        <Copy className="w-2.5 h-2.5" />
+                                        <span>
+                                          {copiedKey === `qcnote_${igQcKey}`
+                                            ? "Copiado ✓"
+                                            : "Copiar corrección"}
+                                        </span>
+                                      </button>
+                                      {igInQc ? (
+                                        <button
+                                          type="button"
+                                          onClick={() => setVideoQcState(igQcKey, "approved")}
+                                          className="cursor-pointer flex-1 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-[9.5px]"
+                                        >
+                                          ✅ Está listo
+                                        </button>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          onClick={() => toggleTask(`${block.id}_ig`)}
+                                          className={`cursor-pointer flex-1 py-1 rounded-lg font-black text-[9.5px] transition ${
+                                            isIgDone
+                                              ? "bg-emerald-600 text-white"
+                                              : "bg-slate-800 hover:bg-slate-700 text-slate-200"
+                                          }`}
+                                        >
+                                          {isIgDone ? "✓ Subido IG" : "Marcar subido"}
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             </div>
 
                             {/* CARRIL B: TIKTOK BLANCO LIMPIO */}
-                            <div className="rounded-xl bg-white text-slate-900 p-2.5 border-2 border-slate-300 flex flex-col justify-between gap-2 shadow-xs">
-                              <div className="space-y-1">
+                            <div className="rounded-xl bg-white text-slate-900 p-2.5 border border-slate-300 flex flex-col justify-between gap-2 shadow-xs">
+                              <div className="space-y-1.5">
                                 <div className="flex items-center justify-between gap-1">
                                   <span className="text-[10px] font-black text-slate-900 uppercase tracking-tight">
                                     🎵 TikTok Blanco
@@ -1718,40 +1970,95 @@ export function GrillaCockpitClient({
                                     {dual.tiktok.durationTarget.split("·")[0].trim()}
                                   </span>
                                 </div>
-                                <div className="text-[10px] font-mono font-bold text-blue-700 leading-tight">
-                                  {dual.tiktok.theme}
-                                </div>
-                                <p className="text-[9.5px] text-slate-600 leading-snug">
-                                  {dual.tiktok.visualFocus}
-                                </p>
-                              </div>
-                              <div className="space-y-1 pt-1 border-t border-slate-200">
+
                                 {dual.tiktok.mp4Url ? (
-                                  <a
-                                    href={dual.tiktok.mp4Url}
-                                    download
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
-                                  >
-                                    <Download className="w-3 h-3" /> Bajar MP4 TT
-                                  </a>
+                                  <video
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    poster={dual.tiktok.coverUrl}
+                                    src={dual.tiktok.mp4Url}
+                                    className="w-full max-h-60 rounded-lg bg-slate-100 object-contain border border-slate-200"
+                                  />
                                 ) : (
-                                  <div className="text-[9px] font-mono text-slate-600 text-center py-0.5 bg-slate-100 rounded border border-slate-200">
+                                  <div className="text-[9.5px] font-mono text-slate-600 text-center py-6 bg-slate-100 rounded-lg border border-slate-200">
                                     ⏳ Render a pedido
                                   </div>
                                 )}
-                                <button
-                                  type="button"
-                                  onClick={() => toggleTask(`${block.id}_tt`)}
-                                  className={`cursor-pointer w-full py-1 rounded-lg font-black text-[10px] border transition ${
-                                    isTtDone
-                                      ? "bg-emerald-600 border-emerald-600 text-white"
-                                      : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"
-                                  }`}
-                                >
-                                  {isTtDone ? "✓ Subido en TT" : "Marcar TT Subido"}
-                                </button>
+                              </div>
+
+                              <div className="space-y-1.5 pt-1 border-t border-slate-200">
+                                {dual.tiktok.mp4Url && (
+                                  <div className="grid grid-cols-2 gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleOpenFinder(dual.tiktok.finderPath)}
+                                      className="cursor-pointer py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center justify-center gap-1"
+                                    >
+                                      <span>📂 Finder</span>
+                                    </button>
+                                    <a
+                                      href={dual.tiktok.mp4Url}
+                                      download
+                                      className="py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
+                                    >
+                                      <Download className="w-3 h-3" /> MP4
+                                    </a>
+                                  </div>
+                                )}
+
+                                {dual.tiktok.mp4Url && (
+                                  <div className="space-y-1">
+                                    <textarea
+                                      rows={2}
+                                      value={qcNotesMap[ttQcKey] ?? ""}
+                                      onChange={(e) => updateQcNote(ttQcKey, e.target.value)}
+                                      placeholder="Comentarios o correcciones de TikTok..."
+                                      className="w-full rounded-lg bg-slate-50 border border-slate-300 px-2 py-1 text-[10px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 resize-y"
+                                    />
+                                    <div className="flex items-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleCopyQcNote(
+                                            ttQcKey,
+                                            `${cleanTitle} (TikTok)`,
+                                            dual.tiktok.finderPath
+                                          )
+                                        }
+                                        className="cursor-pointer flex-1 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[9.5px] flex items-center justify-center gap-1"
+                                      >
+                                        <Copy className="w-2.5 h-2.5" />
+                                        <span>
+                                          {copiedKey === `qcnote_${ttQcKey}`
+                                            ? "Copiado ✓"
+                                            : "Copiar corrección"}
+                                        </span>
+                                      </button>
+                                      {ttInQc ? (
+                                        <button
+                                          type="button"
+                                          onClick={() => setVideoQcState(ttQcKey, "approved")}
+                                          className="cursor-pointer flex-1 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9.5px]"
+                                        >
+                                          ✅ Está listo
+                                        </button>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          onClick={() => toggleTask(`${block.id}_tt`)}
+                                          className={`cursor-pointer flex-1 py-1 rounded-lg font-black text-[9.5px] border transition ${
+                                            isTtDone
+                                              ? "bg-emerald-600 border-emerald-600 text-white"
+                                              : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"
+                                          }`}
+                                        >
+                                          {isTtDone ? "✓ Subido TT" : "Marcar subido"}
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -1773,6 +2080,76 @@ export function GrillaCockpitClient({
                           </div>
                         )}
 
+                        {/* 2. FILA COMPACTA DE COPIES Y COMPLEMENTOS */}
+                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                          {igCopyObj && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(igCopyObj.key, igCopyObj.text)}
+                              className="cursor-pointer px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Copy className="w-3 h-3" />
+                              <span>{copiedKey === igCopyObj.key ? "IG ✓" : "Copy IG"}</span>
+                            </button>
+                          )}
+                          {tkCopyObj && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(tkCopyObj.key, tkCopyObj.text)}
+                              className="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Copy className="w-3 h-3" />
+                              <span>{copiedKey === tkCopyObj.key ? "TT ✓" : "Copy TT"}</span>
+                            </button>
+                          )}
+                          {block.mainAction.copies && block.mainAction.copies[2] && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCopy(
+                                  block.mainAction.copies![2].key,
+                                  block.mainAction.copies![2].text
+                                )
+                              }
+                              className="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Copy className="w-3 h-3" />
+                              <span>
+                                {copiedKey === block.mainAction.copies[2].key
+                                  ? "Fijado ✓"
+                                  : "1er Comentario"}
+                              </span>
+                            </button>
+                          )}
+                          {block.mainAction.assetPreview && (
+                            <a
+                              href={block.mainAction.assetPreview.downloadUrl}
+                              download={block.mainAction.assetPreview.name}
+                              className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Download className="w-3 h-3" /> Portada
+                            </a>
+                          )}
+                          {block.carousel?.sheetUrl && (
+                            <a
+                              href={block.carousel.sheetUrl}
+                              download
+                              className="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Download className="w-3 h-3" /> Carrusel
+                            </a>
+                          )}
+                          {block.stories.map((st, idx) => (
+                            <a
+                              key={st.id}
+                              href={st.url}
+                              download={st.downloadName}
+                              className="px-2.5 py-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-900 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Download className="w-3 h-3" /> Story {idx + 1}
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     );
                   })()}
@@ -1943,129 +2320,176 @@ export function GrillaCockpitClient({
         </section>
       )}
 
-      {/* 4. COMODINES Y ACCESOS SECUNDARIOS PLEGABLES */}
+      {/* 4. VENTANA DE CONTROL DE CALIDAD (REEMPLAZA COMODINES) */}
       <div className="shrink-0 space-y-2">
         <button
           type="button"
-          onClick={() => setShowExtras((v) => !v)}
-          className="cursor-pointer touch-manipulation w-full py-2 px-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-700 flex items-center justify-between shadow-2xs transition"
+          onClick={() => setShowQcPanel((v) => !v)}
+          className={`cursor-pointer touch-manipulation w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-between shadow-2xs transition border ${
+            pendingQcVideos.length > 0
+              ? "bg-amber-50 border-amber-300 text-amber-950"
+              : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+          }`}
         >
-          <span>📦 Comodines ({BACKUP_VIDEOS.length}) y Accesos rápidos</span>
-          <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${showExtras ? "rotate-180" : ""}`} />
+          <span>🔍 Control de Calidad ({pendingQcVideos.length} por revisar)</span>
+          <ChevronDown
+            className={`w-4 h-4 text-slate-500 transition-transform ${showQcPanel ? "rotate-180" : ""}`}
+          />
         </button>
 
-        {showExtras && (
-          <div className="space-y-2">
-            <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs">
-              <div className="grid grid-cols-3 gap-1">
-                <a
-                  href="https://business.facebook.com/latest/reels_composer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleLaunchSocialUpload("instagram")}
-                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
-                >
-                  <span>📸 Meta Reels</span>
-                </a>
-                <a
-                  href="https://www.tiktok.com/upload"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleLaunchSocialUpload("tiktok")}
-                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-black text-white font-black text-[11px] flex items-center justify-center gap-1"
-                >
-                  <span>🎵 TikTok</span>
-                </a>
-                <a
-                  href="https://business.facebook.com/latest/story_composer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleLaunchSocialUpload("facebook")}
-                  className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-blue-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
-                >
-                  <span>📘 Historias</span>
-                </a>
+        {showQcPanel && (
+          <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-2.5 space-y-2.5 shadow-xs">
+            {pendingQcVideos.length === 0 ? (
+              <div className="text-center py-3 text-xs font-bold text-emerald-800 bg-white rounded-xl border border-emerald-200">
+                ✅ Todos los videos creados están aprobados en la Grilla.
               </div>
-            </div>
-
-            <div className="bg-amber-50/90 border border-amber-300 rounded-2xl p-3 space-y-2 shadow-xs">
-              <div className="space-y-2">
-                {BACKUP_VIDEOS.map((item) => {
-                  const igDone = !!completedMap[`${item.id}-ig`];
-                  const ttDone = !!completedMap[`${item.id}-tt`];
+            ) : (
+              <div className="space-y-2.5">
+                {pendingQcVideos.map((item) => {
+                  const hasNotes = (qcNotesMap[item.qcKey] ?? "").trim().length > 0;
                   return (
                     <div
-                      key={item.id}
-                      className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs"
+                      key={item.qcKey}
+                      className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-black text-slate-900 leading-tight">{item.title}</div>
-                          <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
-                            {item.theme} · {item.duration}
+                          <div className="text-[10px] font-mono font-black text-amber-800">
+                            {item.title}
+                          </div>
+                          <div className="font-black text-slate-900 leading-tight">
+                            {item.subtitle}
                           </div>
                         </div>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
-                            item.statusTone === "inedito"
-                              ? "bg-emerald-100 text-emerald-900"
+                            hasNotes
+                              ? "bg-rose-100 text-rose-900"
                               : "bg-amber-100 text-amber-900"
                           }`}
                         >
-                          {item.status}
+                          {hasNotes ? "✏️ Con correcciones" : "🔍 Por revisar"}
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-600 leading-snug">{item.note}</p>
+
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster={item.coverUrl}
+                        src={item.mp4Url}
+                        className="w-full max-h-64 rounded-lg bg-black object-contain border border-slate-200"
+                      />
+
                       <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenFinder(item.finderPath)}
+                          className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                        >
+                          <span>📂 Abrir en Finder</span>
+                        </button>
                         <a
                           href={item.mp4Url}
-                          download={item.mp4Name}
+                          download
                           className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
                         >
                           <Download className="w-3 h-3" />
                           <span>MP4</span>
                         </a>
-                        {item.coverUrl && (
-                          <a
-                            href={item.coverUrl}
-                            download={item.coverName}
-                            className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
-                          >
-                            <Download className="w-3 h-3" />
-                            <span>Portada</span>
-                          </a>
-                        )}
                         <button
                           type="button"
-                          onClick={() => handleCopy(item.id, item.copyText)}
-                          className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-black text-[10px] flex items-center gap-1"
+                          onClick={() => {
+                            setVideoQcState(item.qcKey, "approved");
+                            if (item.dayKey) {
+                              setDayOverride(item.dayKey);
+                              setViewMode("diario");
+                            }
+                          }}
+                          className="cursor-pointer touch-manipulation ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10.5px] flex items-center gap-1 shadow-xs"
+                        >
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          <span>Está listo</span>
+                        </button>
+                      </div>
+
+                      <div className="space-y-1.5 pt-1 border-t border-slate-100">
+                        <textarea
+                          rows={2}
+                          value={qcNotesMap[item.qcKey] ?? ""}
+                          onChange={(e) => updateQcNote(item.qcKey, e.target.value)}
+                          placeholder="Escribe aquí las correcciones mientras ves el video..."
+                          className="w-full rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 resize-y"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyQcNote(
+                              item.qcKey,
+                              `${item.title} — ${item.subtitle}`,
+                              item.finderPath
+                            )
+                          }
+                          className="cursor-pointer touch-manipulation w-full py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1.5"
                         >
                           <Copy className="w-3 h-3" />
-                          <span>{copiedKey === item.id ? "Copiado ✓" : "Copy"}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleTask(`${item.id}-ig`)}
-                          className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
-                            igDone ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white border-slate-300 text-slate-700"
-                          }`}
-                        >
-                          {igDone ? "IG ✓" : "IG ⚪"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleTask(`${item.id}-tt`)}
-                          className={`cursor-pointer touch-manipulation px-2 py-1.5 rounded-lg font-black text-[10px] border ${
-                            ttDone ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white border-slate-300 text-slate-700"
-                          }`}
-                        >
-                          {ttDone ? "TT ✓" : "TT ⚪"}
+                          <span>
+                            {copiedKey === `qcnote_${item.qcKey}`
+                              ? "¡Correcciones copiadas! Pégalas en el chat ✓"
+                              : "Copiar comentarios para corregir"}
+                          </span>
                         </button>
                       </div>
                     </div>
                   );
                 })}
               </div>
+            )}
+          </div>
+        )}
+
+        {/* ACCESOS RÁPIDOS PLEGADOS */}
+        <button
+          type="button"
+          onClick={() => setShowExtras((v) => !v)}
+          className="cursor-pointer touch-manipulation w-full py-1.5 px-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-600 flex items-center justify-between transition"
+        >
+          <span>🔗 Accesos rápidos (Meta, TikTok, Web, Superprof)</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 text-slate-400 transition-transform ${showExtras ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        {showExtras && (
+          <div className="space-y-1.5">
+            <div className="grid grid-cols-3 gap-1">
+              <a
+                href="https://business.facebook.com/latest/reels_composer"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleLaunchSocialUpload("instagram")}
+                className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
+              >
+                <span>📸 Meta Reels</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/upload"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleLaunchSocialUpload("tiktok")}
+                className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-black text-white font-black text-[11px] flex items-center justify-center gap-1"
+              >
+                <span>🎵 TikTok</span>
+              </a>
+              <a
+                href="https://business.facebook.com/latest/story_composer"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleLaunchSocialUpload("facebook")}
+                className="cursor-pointer touch-manipulation min-h-[34px] px-1 rounded-xl bg-blue-600 text-white font-black text-[11px] flex items-center justify-center gap-1"
+              >
+                <span>📘 Historias</span>
+              </a>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5">

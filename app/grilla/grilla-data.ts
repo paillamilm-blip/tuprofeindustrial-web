@@ -25,6 +25,8 @@ export interface DualChannelTrack {
   mp4Label?: string;
   coverUrl?: string;
   coverName?: string;
+  finderPath?: string;
+  qcDefaultPending?: boolean;
 }
 
 export interface DualChannelSpec {
@@ -45,6 +47,8 @@ export interface ActionItem {
   openUrl?: { label: string; url: string };
   videoDownloadUrl?: string;
   videoLabel?: string;
+  finderPath?: string;
+  qcDefaultPending?: boolean;
   assetPreview?: {
     url: string;
     downloadUrl: string;
@@ -104,6 +108,7 @@ export interface BackupVideoItem {
   mp4Name: string;
   coverUrl?: string;
   coverName?: string;
+  finderPath?: string;
   copyText: string;
 }
 
@@ -171,6 +176,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Label: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
             coverName: "Portada IG Dominio Real",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES/1300_ig_dominio_real/lunes-1300-ig-dominio-real.mp4",
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
@@ -178,6 +184,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             visualFocus: "Portada blanca minimalista sin cajas · 1 foco gigante f(x) = √(x−3)/(x−5)",
             mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
             mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (2.5 MB)",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES/1300_tiktok_dominio_real/lunes-1300-tiktok-dominio-real.mp4",
             coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
             coverName: "Portada TikTok Dominio Real",
           },
@@ -260,6 +267,7 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             mp4Url: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
             mp4Label: "LUNES-2100-ig-dividir-por-cero.mp4 (4.4 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES/2100_dato_nocturno/LUNES-2100-dato-nocturno.mp4",
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
@@ -268,6 +276,7 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             mp4Url: "/motor-assets/videos/LUNES-2100-tiktok-dividir-por-cero.mp4",
             mp4Label: "LUNES-2100-tiktok-dividir-por-cero.mp4 (2.4 MB)",
             coverUrl: "/motor-assets/portadas/LUNES-2100-tiktok-dividir-por-cero.jpg",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES/2100_dato_nocturno/LUNES-2100-tiktok-dividir-por-cero.mp4",
           },
         },
         copies: [
@@ -491,6 +500,8 @@ Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
             mp4Url: "/motor-assets/videos/MARTES-2100-ig-punto-equilibrio.mp4",
             mp4Label: "MARTES-2100-ig-punto-equilibrio.mp4 (3.6 MB)",
             coverUrl: "/motor-assets/portadas/MARTES-2100-ig-punto-equilibrio.jpg",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MARTES/2100_dato_nocturno/MARTES-2100-ig-punto-equilibrio.mp4",
+            qcDefaultPending: true,
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
@@ -499,6 +510,8 @@ Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
             mp4Url: "/motor-assets/videos/MARTES-2100-tiktok-punto-equilibrio.mp4",
             mp4Label: "MARTES-2100-tiktok-punto-equilibrio.mp4 (2.3 MB)",
             coverUrl: "/motor-assets/portadas/MARTES-2100-tiktok-punto-equilibrio.jpg",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MARTES/2100_dato_nocturno/MARTES-2100-tiktok-punto-equilibrio.mp4",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -1289,6 +1302,7 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
     mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
     coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
     coverName: "NOCTURNO-01-elevado-a-cero.jpg",
+    finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/nocturno-01-por-que-elevado-a-cero-da-uno/nocturno-01-por-que-elevado-a-cero-da-uno.mp4",
     copyText: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
 
 En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
@@ -1308,6 +1322,7 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calcu
     note: "Subido en IG Reels (~658 vistas). Falta en TikTok (portada antigua tenía símbolo roto 2☐³).",
     mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4",
     mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
+    finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/nocturno-02-por-que-exponente-negativo-invierte/nocturno-02-por-que-exponente-negativo-invierte.mp4",
     copyText: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
 
 2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
