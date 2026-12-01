@@ -1577,32 +1577,23 @@ export function GrillaCockpitClient({
                             dual.tiktok.qcDefaultPending
                           )
                         );
+                        const dayFolderMap: Record<DayKey, string> = {
+                          lun30: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES",
+                          mar01: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MARTES",
+                          mie02: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MIERCOLES",
+                          jue03: "/Users/documentos/Documents/tuprofeindustrial/Publicar/JUEVES",
+                          vie04: "/Users/documentos/Documents/tuprofeindustrial/Publicar/VIERNES",
+                          sab05: "/Users/documentos/Documents/tuprofeindustrial/Publicar/SABADO",
+                          dom06: "/Users/documentos/Documents/tuprofeindustrial/Publicar/DOMINGO",
+                        };
                         const folderTarget =
                           dual?.ig?.finderPath ??
                           dual?.tiktok?.finderPath ??
-                          block.mainAction.finderPath;
-                        const anyReady = !!(
-                          (dual?.ig?.mp4Url && !igPend) ||
-                          (dual?.tiktok?.mp4Url && !ttPend) ||
-                          (!dual && block.mainAction.videoDownloadUrl)
-                        );
+                          block.mainAction.finderPath ??
+                          dayFolderMap[selectedDay] ??
+                          "/Users/documentos/Documents/tuprofeindustrial/Publicar";
                         const anyPendingQc = igPend || ttPend;
 
-                        if (anyReady && folderTarget) {
-                          return (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenFinder(folderTarget);
-                              }}
-                              className="cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9.5px] flex items-center gap-1 shadow-2xs active:scale-95 transition"
-                              title="Abrir carpeta/archivo directo en Finder para subir"
-                            >
-                              <span>📂 Subir</span>
-                            </button>
-                          );
-                        }
                         if (anyPendingQc) {
                           return (
                             <button
@@ -1619,9 +1610,17 @@ export function GrillaCockpitClient({
                           );
                         }
                         return (
-                          <span className="text-[9px] font-mono font-black uppercase text-slate-400">
-                            Pendiente:
-                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOpenFinder(folderTarget);
+                            }}
+                            className="cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9.5px] flex items-center gap-1 shadow-2xs active:scale-95 transition"
+                            title="Abrir carpeta/archivo directo en Finder para subir"
+                          >
+                            <span>📂 Subir</span>
+                          </button>
                         );
                       })()}
 
