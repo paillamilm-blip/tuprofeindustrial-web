@@ -104,6 +104,32 @@ function getDayStorageSnapshot(day: DayKey, baselineJson: string): string {
   return baselineJson;
 }
 
+function getQcStatusSnapshot(): string {
+  try {
+    return localStorage.getItem("tpi_grilla_qc_status_v1") ?? "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+function getQcNotesSnapshot(): string {
+  try {
+    return localStorage.getItem("tpi_grilla_qc_notes_v1") ?? "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+function syncStateToLocalBridge(payload: Record<string, unknown>): void {
+  if (typeof window === "undefined") return;
+  const body = JSON.stringify(payload);
+  fetch("http://127.0.0.1:3000/api/qc-state", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+  }).catch(() => {});
+}
+
 function subscribeClock(callback: () => void) {
   const id = setInterval(callback, 30000);
   return () => clearInterval(id);
@@ -221,30 +247,34 @@ export function GrillaCockpitClient({
     return null;
   });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [showQcPanel, setShowQcPanel] = useState(true);
+  const [qcPanelManual, setQcPanelManual] = useState<boolean | null>(null);
   const [showExtras, setShowExtras] = useState(false);
-  const [qcStatusMap, setQcStatusMap] = useState<Record<string, "pending" | "approved">>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const raw = window.localStorage.getItem("tpi_grilla_qc_status_v1");
-        if (raw) return JSON.parse(raw);
-      } catch {
-        // Ignorar
-      }
+
+  const rawQcStatusJson = useSyncExternalStore(
+    subscribeStorage,
+    getQcStatusSnapshot,
+    () => "{}"
+  );
+  const qcStatusMap = useMemo<Record<string, "pending" | "approved">>(() => {
+    try {
+      return JSON.parse(rawQcStatusJson) as Record<string, "pending" | "approved">;
+    } catch {
+      return {};
     }
-    return {};
-  });
-  const [qcNotesMap, setQcNotesMap] = useState<Record<string, string>>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const raw = window.localStorage.getItem("tpi_grilla_qc_notes_v1");
-        if (raw) return JSON.parse(raw);
-      } catch {
-        // Ignorar
-      }
+  }, [rawQcStatusJson]);
+
+  const rawQcNotesJson = useSyncExternalStore(
+    subscribeStorage,
+    getQcNotesSnapshot,
+    () => "{}"
+  );
+  const qcNotesMap = useMemo<Record<string, string>>(() => {
+    try {
+      return JSON.parse(rawQcNotesJson) as Record<string, string>;
+    } catch {
+      return {};
     }
-    return {};
-  });
+  }, [rawQcNotesJson]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Modales ligeros y pestañas operativas de mando
@@ -437,11 +467,64 @@ export function GrillaCockpitClient({
     try {
       localStorage.setItem(`tpi_tracking_${selectedDay}`, JSON.stringify(nextMap));
       window.dispatchEvent(new Event("tpi-tracking-update"));
+      syncStateToLocalBridge({ completedByDay: { [selectedDay]: nextMap } });
       showToast(nextState ? "🟢 Marcado como LISTO" : "↺ Devuelto a pendiente");
     } catch {
       // Ignorar
     }
   };
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("http://127.0.0.1:3000/api/qc-state")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((disk) => {
+        if (cancelled || !disk) return;
+        let changed = false;
+        if (disk.qcStatus && Object.keys(disk.qcStatus).length > 0) {
+          const localRaw = getQcStatusSnapshot();
+          const localObj = JSON.parse(localRaw) as Record<string, "pending" | "approved">;
+          const merged = { ...disk.qcStatus, ...localObj };
+          const mergedStr = JSON.stringify(merged);
+          if (mergedStr !== localRaw) {
+            localStorage.setItem("tpi_grilla_qc_status_v1", mergedStr);
+            changed = true;
+          }
+        }
+        if (disk.qcNotes && Object.keys(disk.qcNotes).length > 0) {
+          const localRaw = getQcNotesSnapshot();
+          const localObj = JSON.parse(localRaw) as Record<string, string>;
+          const merged = { ...disk.qcNotes, ...localObj };
+          const mergedStr = JSON.stringify(merged);
+          if (mergedStr !== localRaw) {
+            localStorage.setItem("tpi_grilla_qc_notes_v1", mergedStr);
+            changed = true;
+          }
+        }
+        if (disk.completedByDay) {
+          for (const [dKey, dTasks] of Object.entries(
+            disk.completedByDay as Record<string, Record<string, boolean>>
+          )) {
+            const k = `tpi_tracking_${dKey}`;
+            const curRaw = localStorage.getItem(k);
+            const curObj = curRaw ? (JSON.parse(curRaw) as Record<string, boolean>) : {};
+            const merged = { ...dTasks, ...curObj };
+            const mergedStr = JSON.stringify(merged);
+            if (mergedStr !== curRaw) {
+              localStorage.setItem(k, mergedStr);
+              changed = true;
+            }
+          }
+        }
+        if (changed) {
+          window.dispatchEvent(new Event("tpi-tracking-update"));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleCopy = async (key: string, text: string) => {
     const ok = await copyTextSafe(text);
@@ -457,42 +540,38 @@ export function GrillaCockpitClient({
   };
 
   const setVideoQcState = (qcKey: string, status: "pending" | "approved") => {
-    setQcStatusMap((prev) => {
-      const next = { ...prev, [qcKey]: status };
-      try {
-        window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(next));
-      } catch {
-        // Ignorar
-      }
-      return next;
-    });
+    try {
+      const next = { ...qcStatusMap, [qcKey]: status };
+      window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(next));
+      window.dispatchEvent(new Event("tpi-tracking-update"));
+      syncStateToLocalBridge({ qcStatus: next });
+    } catch {
+      // Ignorar
+    }
     showToast(
       status === "approved"
-        ? "✅ ¡Listo! Video aprobado en la Grilla"
+        ? "✅ ¡Listo! Guardado permanente en la Grilla"
         : "🔍 Video en Control de Calidad"
     );
   };
 
   const updateQcNote = (qcKey: string, value: string) => {
-    setQcNotesMap((prev) => {
-      const next = { ...prev, [qcKey]: value };
-      try {
-        window.localStorage.setItem("tpi_grilla_qc_notes_v1", JSON.stringify(next));
-      } catch {
-        // Ignorar
+    try {
+      const nextNotes = { ...qcNotesMap, [qcKey]: value };
+      window.localStorage.setItem("tpi_grilla_qc_notes_v1", JSON.stringify(nextNotes));
+      const patch: Record<string, unknown> = { qcNotes: nextNotes };
+      if (value.trim().length > 0 && qcStatusMap[qcKey] !== "pending") {
+        const nextStatus: Record<string, "pending" | "approved"> = {
+          ...qcStatusMap,
+          [qcKey]: "pending",
+        };
+        window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(nextStatus));
+        patch.qcStatus = nextStatus;
       }
-      return next;
-    });
-    if (value.trim().length > 0 && qcStatusMap[qcKey] !== "pending") {
-      setQcStatusMap((prev) => {
-        const next: Record<string, "pending" | "approved"> = { ...prev, [qcKey]: "pending" };
-        try {
-          window.localStorage.setItem("tpi_grilla_qc_status_v1", JSON.stringify(next));
-        } catch {
-          // Ignorar
-        }
-        return next;
-      });
+      window.dispatchEvent(new Event("tpi-tracking-update"));
+      syncStateToLocalBridge(patch);
+    } catch {
+      // Ignorar
     }
   };
 
@@ -599,6 +678,14 @@ export function GrillaCockpitClient({
       finderPath: b.finderPath,
     })),
   ];
+
+  const showQcPanel = qcPanelManual ?? pendingQcVideos.length > 0;
+  const setShowQcPanel = (val: boolean | ((prev: boolean) => boolean)) => {
+    setQcPanelManual((prev) => {
+      const current = prev ?? pendingQcVideos.length > 0;
+      return typeof val === "function" ? val(current) : val;
+    });
+  };
 
   const handleCopyPlatformText = async (
     platform: "instagram" | "tiktok" | "facebook" | "pinned",
