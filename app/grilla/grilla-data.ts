@@ -1293,14 +1293,14 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
   {
     id: "backup-nocturno-01",
     title: "Dato Nocturno: ¿Por qué a⁰ = 1 y no da cero?",
-    duration: "51.6 s",
+    duration: "55.5 s",
     theme: "consola_noche",
     status: "Inédito · Falta IG y TikTok",
     statusTone: "inedito",
-    note: "Video y portada limpios (Charon). Falta versión TikTok blanca (30 s) y música Flow.",
-    mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4",
+    note: "v2 con Paso 4 vivo en el plano (0, 1) + Pulse Groove + Outro 2 s.",
+    mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4?v=2",
     mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
-    coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
+    coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg?v=2",
     coverName: "NOCTURNO-01-elevado-a-cero.jpg",
     finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/nocturno-01-por-que-elevado-a-cero-da-uno/nocturno-01-por-que-elevado-a-cero-da-uno.mp4",
     copyText: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
