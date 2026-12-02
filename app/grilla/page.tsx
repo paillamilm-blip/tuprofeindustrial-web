@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import {
+  BACKUP_VIDEOS,
   DAYS_DATA,
   QUICK_APPS,
   QUOTES_WA,
@@ -39,6 +40,7 @@ async function GrillaServerGate() {
   return (
     <GrillaCockpitClient
       daysData={DAYS_DATA}
+      backupVideos={BACKUP_VIDEOS}
       quickApps={QUICK_APPS}
       quotesWa={QUOTES_WA}
       convocatoriasBase={CONVOCATORIAS_BASE}

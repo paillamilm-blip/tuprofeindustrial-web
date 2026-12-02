@@ -190,5 +190,5 @@ cp .env.example .env.local
 # Configura en .env.local: NEXT_PUBLIC_WHATSAPP_PHONE, GRILLA_PIN y GRILLA_SESSION_SECRET
 npm test
 npm run build
-npm run dev   # Inicia la web local (y el puente de archivos/QC en el puerto 3000)
+npm run dev -- -H 127.0.0.1 --port 3000   # Puente local seguro (solo localhost, no expone la red Wi-Fi)
 ```

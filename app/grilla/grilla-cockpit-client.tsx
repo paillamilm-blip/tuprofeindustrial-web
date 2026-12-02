@@ -26,7 +26,7 @@ import {
   Globe,
   ExternalLink,
 } from "lucide-react";
-import { BACKUP_VIDEOS, type ActionItem, type DayKey, type DaySchedule } from "./grilla-data";
+import type { ActionItem, BackupVideoItem, DayKey, DaySchedule } from "./grilla-data";
 import {
   decodeSyncState,
   encodeSyncState,
@@ -64,6 +64,7 @@ export interface QuickAppItem {
 
 interface GrillaCockpitClientProps {
   daysData: Record<DayKey, DaySchedule>;
+  backupVideos: readonly BackupVideoItem[];
   quickApps: readonly QuickAppItem[];
   quotesWa: readonly QuoteItem[];
   convocatoriasBase: readonly ConvocatoriaItem[];
@@ -230,6 +231,7 @@ export const getSubproductExactTimes = (slot: string) => {
 
 export function GrillaCockpitClient({
   daysData,
+  backupVideos,
   quotesWa,
   formularioMaestroPdf,
   superprofUrl,
@@ -668,7 +670,7 @@ export function GrillaCockpitClient({
         return items;
       });
     }),
-    ...BACKUP_VIDEOS.filter((b) => isVideoQcPending(b.id, true)).map((b) => ({
+    ...backupVideos.filter((b) => isVideoQcPending(b.id, true)).map((b) => ({
       qcKey: b.id,
       dayKey: null as DayKey | null,
       title: `Comodín · ${b.status}`,

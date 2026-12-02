@@ -118,7 +118,7 @@ export const SUPERPROF_URL =
 export const WEB_URL = "https://tuprofeindustrial-web.vercel.app/";
 export const WHATSAPP_URL = "https://wa.me/56957936649";
 export const FORMULARIO_MAESTRO_PDF = "/formulario_maestro_ingenieria.pdf";
-export const SIMULACRO_M1_PDF = "/formulario_maestro_ingenieria.pdf";
+export const SIMULACRO_M1_PDF = "/simulacro-paes-m1.pdf";
 
 export const QUICK_APPS = [
   { label: "📱 TikTok", url: "https://www.tiktok.com/@tuprofeindustrial" },
@@ -1302,7 +1302,7 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
     mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
     coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg?v=2",
     coverName: "NOCTURNO-01-elevado-a-cero.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/nocturno-01-por-que-elevado-a-cero-da-uno/nocturno-01-por-que-elevado-a-cero-da-uno.mp4",
+    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/nocturno-01-por-que-elevado-a-cero-da-uno.mp4",
     copyText: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
 
 En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
@@ -1324,7 +1324,7 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calcu
     mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
     coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg?v=2",
     coverName: "NOCTURNO-02-exponente-negativo.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/nocturno-02-por-que-exponente-negativo-invierte/nocturno-02-por-que-exponente-negativo-invierte.mp4",
+    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/nocturno-02-por-que-exponente-negativo-invierte.mp4",
     copyText: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
 
 2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
