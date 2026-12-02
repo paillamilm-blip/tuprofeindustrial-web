@@ -192,3 +192,6 @@ npm test
 npm run build
 npm run dev -- -H 127.0.0.1 --port 3000   # Puente local seguro (solo localhost, no expone la red Wi-Fi)
 ```
+
+### Sincronización automática de Control de Calidad
+Antes de hacer `git push` o correr `npm test`, el script `scripts/sync-qc-defaults.mjs` verifica `.qc-local-state.json` para que ningún video aprobado con `✅ Está listo` conserve `qcDefaultPending: true` en `app/grilla/grilla-data.ts`. Si alguno quedó pendiente, ejecuta `npm run sync-qc`.
