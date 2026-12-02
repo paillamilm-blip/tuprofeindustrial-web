@@ -261,6 +261,7 @@ export function GrillaCockpitClient({
   const [inventoryFilter, setInventoryFilter] = useState<
     "all" | "waiting" | "qc" | "uploaded"
   >("all");
+  const [showDmFunnelPanel, setShowDmFunnelPanel] = useState(false);
   const [showExtras, setShowExtras] = useState(false);
 
   const rawQcStatusJson = useSyncExternalStore(
@@ -3004,6 +3005,82 @@ export function GrillaCockpitClient({
             )}
           </div>
         )}
+
+        {/* EMBUDO DM GRATIS E ILIMITADO («FORMULARIO» / «TUTORÍA» · 1 CLIC) */}
+        <div className="shrink-0 space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowDmFunnelPanel((v) => !v)}
+            className={`cursor-pointer touch-manipulation w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-between shadow-2xs transition border ${
+              showDmFunnelPanel
+                ? "bg-violet-50 border-violet-300 text-violet-950"
+                : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <span>⚡ Embudo DM Gratis («FORMULARIO» / «TUTORÍA» · 1 clic)</span>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-500 transition-transform ${showDmFunnelPanel ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {showDmFunnelPanel && (
+            <div className="bg-violet-50/70 border border-violet-200 rounded-2xl p-2.5 space-y-2 text-xs shadow-xs">
+              <div className="text-[10.5px] text-violet-950 leading-snug bg-white rounded-xl p-2 border border-violet-200">
+                <strong>Sin límite de contactos ni cobros:</strong> En Instagram Profesional{" "}
+                <span className="font-mono font-bold">➔ Bandeja DM ➔ «+» ➔ Respuestas guardadas</span>, guarda los
+                atajos <code className="font-mono font-black bg-violet-100 px-1 rounded">form</code> y{" "}
+                <code className="font-mono font-black bg-violet-100 px-1 rounded">tuto</code> una sola vez.
+              </div>
+
+              {(
+                [
+                  {
+                    key: "dm_public_reply",
+                    btnLabel: "💬 Respuesta pública al comentario (duplica alcance)",
+                    toastLabel: "Respuesta al comentario",
+                    text: "¡Hola! 📐🚀 Te acabo de enviar toda la info directo por mensaje interno (revisa solicitudes de mensajes si aún no nos seguimos) 📩",
+                  },
+                  {
+                    key: "dm_formulario",
+                    btnLabel: "📄 DM «FORMULARIO» (Atajo IG: form · 1 clic)",
+                    toastLabel: "DM Formulario PDF",
+                    text: "¡Hola! 👋 Soy Matías (@tuprofeindustrial), Ingeniero Industrial.\n\nAquí tienes el acceso directo al PDF gratuito del Formulario Maestro de Ingeniería y Funciones:\n📄 https://tuprofeindustrial-web.vercel.app/formulario_maestro_ingenieria.pdf\n\nCuéntame: ¿qué ramo o examen estás preparando ahora (Cálculo, Álgebra, Física o PAES)?",
+                  },
+                  {
+                    key: "dm_tutoria",
+                    btnLabel: "🎓 DM «TUTORÍA» (Atajo IG: tuto · 1 clic)",
+                    toastLabel: "DM Tutorías + WhatsApp",
+                    text: "¡Hola! 👋 Soy Matías (@tuprofeindustrial), Ingeniero Industrial.\n\nCuento con cupos para Tutorías personalizadas (online en todo Chile y presencial en Santiago), Programa de Nivelación de Contenidos y Programa Intensivo de Ingeniería.\n\nCuéntame qué ramo estás cursando o escríbeme directo a WhatsApp para enviarte valores y coordinar horario:\n📲 https://wa.me/56957936649",
+                  },
+                ] as const
+              ).map((tpl) => (
+                <div
+                  key={tpl.key}
+                  className="bg-white border border-violet-200 rounded-xl p-2 space-y-1.5 shadow-2xs"
+                >
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const ok = await copyTextSafe(tpl.text);
+                      setCopiedKey(tpl.key);
+                      showToast(ok ? `📋 ¡${tpl.toastLabel} copiado en 1 clic!` : "⚠️ No se pudo copiar");
+                      setTimeout(() => setCopiedKey(null), 2000);
+                    }}
+                    className="cursor-pointer touch-manipulation w-full py-1.5 px-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-black text-[10.5px] flex items-center justify-between gap-1.5 transition active:scale-[0.99]"
+                  >
+                    <span>{tpl.btnLabel}</span>
+                    <span className="font-mono text-[9.5px] bg-white/20 px-1.5 py-0.5 rounded">
+                      {copiedKey === tpl.key ? "Copiado ✓" : "Copiar"}
+                    </span>
+                  </button>
+                  <p className="text-[10px] text-slate-600 whitespace-pre-line leading-snug">
+                    {tpl.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* ACCESOS RÁPIDOS PLEGADOS */}
         <button
