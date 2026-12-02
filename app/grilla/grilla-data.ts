@@ -151,10 +151,10 @@ export const SLIDE_NAMES_8 = [
 ];
 
 const PINNED_COMMENT_TUTORIAS =
-  "📌 ¿Necesitas reforzar Funciones, Cálculo o preparar exámenes? Cupos abiertos para Tutorías personalizadas, Programa de Nivelación de Contenidos y Programa Intensivo de Ingeniería. Escríbeme «TUTORÍA» por mensaje interno (DM) para evaluar tu caso y coordinar 📩";
+  "📌 ¿Quieres el PDF gratuito del Formulario Maestro o preparar tus exámenes? Comenta «FORMULARIO» y te envío el resumen al DM, o comenta «TUTORÍA» para evaluar tu caso (Tutorías personalizadas, Nivelación de Contenidos e Intensivo de Ingeniería) 📩📲";
 
 const PINNED_COMMENT_NOCHE =
-  "📌 ¿Quieres dominar Funciones, Cálculo y Física con método de Ingeniero Industrial? Cupos abiertos para Tutorías personalizadas (online en todo Chile y presencial en Santiago). Envíame «TUTORÍA» por DM 📲";
+  "📌 ¿Quieres dominar Funciones, Cálculo y Física con método de Ingeniero Industrial? Comenta «TUTORÍA» aquí abajo y te envío por DM la info de cupos (online en todo Chile y presencial en Santiago), o comenta «FORMULARIO» por el PDF gratuito 📲";
 
 export const DAYS_DATA: Record<DayKey, DaySchedule> = {
   lun30: {
@@ -220,14 +220,15 @@ Antes de graficar o derivar f(x) = √(x - 3) / (x - 5), el análisis preliminar
 Si olvidas excluir el 5, pierdes puntaje completo en el examen final.
 
 ✍️ RETO DE ANÁLISIS: ¿Cuál es el dominio de g(x) = √(x + 2) / (x - 4)? Te leo abajo 👇
-💾 Guárdalo para tu certamen de Cálculo y envíame «TUTORÍA» por DM si necesitas apoyo personalizado.
+📲 Envíale este Reel por DM a ese compañero que siempre olvida revisar el dominio (y guárdalo para tu certamen).
+💬 Comenta «FORMULARIO» para enviarte el PDF de resumen al DM o «TUTORÍA» si buscas apoyo personalizado.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "lun1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Las 2 prohibiciones sagradas del Dominio en Funciones ⚠️ En f(x) = √(x - 3)/(x - 5): raíz ≥ 0 (x ≥ 3) y denominador ≠ 0 (x ≠ 5). ¿Cuál es el dominio de √(x + 2)/(x - 4)? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #matematicas`,
+            text: `Las 2 prohibiciones sagradas del Dominio en Funciones ⚠️ En f(x) = √(x - 3)/(x - 5): raíz ≥ 0 (x ≥ 3) y denominador ≠ 0 (x ≠ 5). ¿Cuál es el dominio de √(x + 2)/(x - 4)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #matematicas`,
           },
           {
             key: "lun1300-pin",
@@ -303,14 +304,15 @@ Si 1/0 fuera un número c, entonces 0 · c tendría que dar 1. Imposible: cero p
 En la curva y = 1/x se ve el corte: por la derecha sube a +∞ y por la izquierda cae a −∞. En x = 0 no hay valor que leer, y un controlador que divide por el sensor se cae justo ahí.
 
 👉 ¿Y (−1)/0? ¿Se va a −∞ o tampoco existe? Te leo en comentarios.
-💾 Guárdalo para tu certamen de Cálculo y escríbeme «TUTORÍA» por DM si estás preparando finales.
+📲 Mándaselo por DM a ese amigo que jura que 1/0 es infinito (y guárdalo para Cálculo).
+💬 Comenta «TUTORÍA» y te escribo por DM para preparar tus finales, o «FORMULARIO» por el PDF gratis.
 
 Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
           },
           {
             key: "lun2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Por qué 1/0 no da infinito? 🌙 Si 1/0 fuera un número, cero por ese número daría 1. Imposible. ¿Y (−1)/0? Te leo 👇 Creado con IA. #tuprofeindustrial #calculo #ingenieria #matematicas`,
+            text: `¿Por qué 1/0 no da infinito? 🌙 Si 1/0 fuera un número, cero por ese número daría 1. Imposible. ¿Y (−1)/0? 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #calculo #ingenieria #matematicas`,
           },
           {
             key: "lun2100-pin",
@@ -453,14 +455,15 @@ En el análisis preliminar de f(x) = x² - 4x - 5:
 Con esos 3 datos ya tienes el esqueleto completo de la curva antes de tocar una sola derivada.
 
 ✍️ RETO: En f(x) = x² - 9, ¿en qué intervalo la función es negativa f(x) < 0? 👇
-💾 Guarda este paso a paso para tus exámenes de diciembre.
+📲 Mándaselo por DM a tu compañero de Cálculo antes del certamen y guárdalo en tu carpeta de estudio.
+💬 Comenta «FORMULARIO» para recibir el PDF gratuito por DM o «TUTORÍA» para preparar tus exámenes.
 
 Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
           },
           {
             key: "mar1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Cortes con los ejes y signo de f(x) en 45 segundos ⚡ Raíces (f(x)=0), corte Y (x=0) y dónde es positiva o negativa sin adivinar. ¿Dónde es negativa x² - 9? 👇 Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #ingenieria`,
+            text: `Cortes con los ejes y signo de f(x) en 45 segundos ⚡ Raíces (f(x)=0), corte Y (x=0) y dónde es positiva o negativa sin adivinar. ¿Dónde es negativa x² - 9? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #ingenieria`,
           },
           {
             key: "mar1300-pin",
@@ -539,14 +542,15 @@ Como Ingeniero Industrial, cada vez que evalúas un negocio analizas la función
 Analizar el signo de una función no es rellenar una tabla en la pizarra: es decidir si un proyecto vive o quiebra.
 
 💬 ¿Conocías esta conexión directa entre Cálculo y gestión industrial?
-📩 Escríbeme «TUTORÍA» por DM para preparar tus ramos de Matemática e Ingeniería.
+📲 Envíale este Dato Nocturno por DM a un compañero de Ingeniería o negocios.
+💬 Comenta «TUTORÍA» para coordinar tus clases de Matemática e Ingeniería por DM (o «FORMULARIO» por el PDF).
 
 Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #negocios`,
           },
           {
             key: "mar2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Para esto sirven las raíces y el signo de una función en Ingeniería Industrial 🏭📈 Cuando U(q) = 0 cruzas el Punto de Equilibrio y pasas de perder a ganar 👇 Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #matematicas`,
+            text: `Para esto sirven las raíces y el signo de una función en Ingeniería Industrial 🏭📈 Cuando U(q) = 0 cruzas el Punto de Equilibrio y pasas de perder a ganar. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #matematicas`,
           },
           {
             key: "mar2100-pin",
@@ -657,14 +661,15 @@ Mira qué pasa con f(x) = (x − 2)² + 3 aunque no tenga raíz ni fracción:
 ✅ Recorrido exacto: Rec(f) = [3, +∞[.
 
 🧠 ACERTIJO (Lámina 8 del carrusel): ¿Cuál es el recorrido exacto de g(x) = −(x − 1)² + 4? 👇
-💾 Guárdalo para tu certamen y envíame «TUTORÍA» por DM si quieres reforzar funciones.
+📲 Envíale este video por DM a tu grupo de estudio para que nadie caiga en este mito (y guárdalo para tu certamen).
+💬 Comenta «FORMULARIO» y te mando el resumen en PDF al DM, o «TUTORÍA» para reforzar funciones paso a paso.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
           },
           {
             key: "mie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Sabías que f(x) = (x − 2)² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Rebota en V(2; 3): su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −(x − 1)² + 4? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
+            text: `¿Sabías que f(x) = (x − 2)² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Rebota en V(2; 3): su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −(x − 1)² + 4? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
           },
           {
             key: "mie1300-pin",
@@ -727,14 +732,15 @@ Como dos entradas distintas producen la misma salida, la recta horizontal corta 
 En ingeniería de control y sensores, un sistema ambiguo no se puede invertir sin antes RESTRINGIR SU DOMINIO a una sola rama monótona (por ejemplo, x ≥ 0).
 
 💬 ¿Te habían explicado así por qué se restringe el dominio antes de calcular f⁻¹(x)?
-📩 Envíame «TUTORÍA» por interno si necesitas preparar Cálculo o Álgebra.
+📲 Compártelo por DM con ese compañero que sufre sacando funciones inversas.
+💬 Comenta «TUTORÍA» y te contacto por DM para preparar Cálculo o Álgebra (o «FORMULARIO» por el PDF gratis).
 
 Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
           },
           {
             key: "mie2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Por qué una función pierde su marcha atrás si falla la prueba de la recta horizontal? ⚡ Así funciona la inyectividad y la restricción de dominio en ingeniería 👇 Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
+            text: `¿Por qué una función pierde su marcha atrás si falla la prueba de la recta horizontal? ⚡ Así funciona la inyectividad y la restricción de dominio en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
           },
           {
             key: "mie2100-pin",
@@ -841,14 +847,15 @@ Antes de tabular o integrar en [-a, a], haz el test preliminar evaluando f(-x):
 ⚠️ Si no cumple ninguna (ej. x² + x), no es ni par ni impar.
 
 ✍️ RETO: ¿La función f(x) = x³ / (x² + 1) es Par, Impar o ninguna? Coméntalo 👇
-💾 Guárdalo para tu formulario de examen.
+📲 Compártelo por DM con ese compañero que hace integrales largas de más y guárdalo para tu examen.
+💬 Comenta «FORMULARIO» para enviarte el PDF maestro al DM o «TUTORÍA» si quieres entrenar tus ramos.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "jue1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `El test de 10 segundos f(-x) que te ahorra medio examen de Cálculo ⚡ Par = espejo en Y; Impar = giro en el origen. ¿Qué es f(x) = x³/(x² + 1)? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+            text: `El test de 10 segundos f(-x) que te ahorra medio examen de Cálculo ⚡ Par = espejo en Y; Impar = giro en el origen. ¿Qué es f(x) = x³/(x² + 1)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "jue1300-pin",
@@ -914,14 +921,15 @@ f(t) + (-f(t)) = 0  ➔  Silencio por interferencia destructiva.
 Matemática pura trabajando en tiempo real dentro de tu bolsillo.
 
 💬 ¿Sabías que el silencio activo se fabrica sumando dos ondas reales?
-📩 Escríbeme «TUTORÍA» por DM para entrenar Matemática, Física e Ingeniería.
+📲 Mándaselo por DM a ese amigo fanático del audio o la ingeniería.
+💬 Comenta «TUTORÍA» para entrenar Matemática, Física e Ingeniería conmigo (o «FORMULARIO» por el PDF al DM).
 
 Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ondas`,
           },
           {
             key: "jue2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Cómo tus audífonos fabrican silencio usando f(t) + (-f(t)) = 0 🎧🌊 Álgebra de funciones e interferencia destructiva en tiempo real 👇 Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ciencia`,
+            text: `Cómo tus audífonos fabrican silencio usando f(t) + (-f(t)) = 0 🎧🌊 Álgebra de funciones e interferencia destructiva en tiempo real. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ciencia`,
           },
           {
             key: "jue2100-pin",
@@ -984,13 +992,15 @@ En el análisis preliminar siempre se lee de IZQUIERDA A DERECHA siguiendo la pe
 ⚠️ Ojo: los intervalos de monotonía SIEMPRE se escriben mirando el eje X, nunca el eje Y.
 
 ✍️ RETO: En f(x) = x² - 6x + 8, ¿a partir de qué valor de x empieza a crecer? 👇
+📲 Mándaselo por DM a un compañero de carrera para ver si acierta el reto (y guárdalo para repasar).
+💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» para asegurar tu nota final.
 
 Creado con IA. #tuprofeindustrial #calculo #funciones #derivadas #universidad`,
           },
           {
             key: "vie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `No confundas f(x) > 0 con «f(x) crece» ⚠️📈 Mira cómo la tangente revela dónde crece, decrece y alcanza su máximo -x³ + 3x. ¿Desde qué x crece x² - 6x + 8? 👇 Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #universidad`,
+            text: `No confundas f(x) > 0 con «f(x) crece» ⚠️📈 Mira cómo la tangente revela dónde crece, decrece y alcanza su máximo -x³ + 3x. ¿Desde qué x crece x² - 6x + 8? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #universidad`,
           },
           {
             key: "vie1300-pin",
@@ -1055,14 +1065,15 @@ Al inicio todo parece una exponencial pura. Pero en el mundo físico los recurso
 Saber detectar ese punto de inflexión separa a quien proyecta en papel de quien modela sistemas reales en ingeniería.
 
 💬 ¿En qué industria has visto esta Curva en S en acción?
-📩 Escríbeme «TUTORÍA» por DM para tus tutorías personalizadas de Cálculo e Ingeniería.
+📲 Envíale esta Curva en S por DM a un compañero de carrera.
+💬 Comenta «TUTORÍA» y te envío info al DM sobre tutorías personalizadas (o «FORMULARIO» por el PDF gratuito).
 
 Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #modelosmatematicos`,
           },
           {
             key: "vie2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Nada crece al infinito en el mundo real ⚡📈 Así funciona la Curva en S (función logística), su punto de inflexión y su techo horizontal en ingeniería 👇 Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
+            text: `Nada crece al infinito en el mundo real ⚡📈 Así funciona la Curva en S (función logística), su punto de inflexión y su techo horizontal en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
           },
           {
             key: "vie2100-pin",
@@ -1123,14 +1134,15 @@ Regla exacta en análisis preliminar:
 Un solo corchete mal puesto cambia toda la geometría de la función.
 
 ✍️ RETO: ¿Cuál es el dominio exacto de h(x) = ln(6 - 2x)? ¡Ojo al despejar! 👇
-💾 Guárdalo antes de tu certamen final.
+📲 Envíale esta trampa por DM a tu compañero antes del examen final y guárdalo como recordatorio.
+💬 Comenta «FORMULARIO» para recibir el PDF de funciones al DM o «TUTORÍA» si necesitas apoyo personalizado.
 
 Creado con IA. #tuprofeindustrial #logaritmos #funciones #calculo #universidad`,
           },
           {
             key: "sab1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¡No pongas ≥ 0 dentro de un logaritmo! 🚨 En ln(x - 2) el argumento es estrictamente > 0 ➔ ]2, +∞[ con asíntota en x = 2. ¿Cuál es el dominio de ln(6 - 2x)? 👇 Creado con IA. #tuprofeindustrial #funciones #logaritmos #calculo #universidad`,
+            text: `¡No pongas ≥ 0 dentro de un logaritmo! 🚨 En ln(x - 2) el argumento es estrictamente > 0 ➔ ]2, +∞[ con asíntota en x = 2. ¿Cuál es el dominio de ln(6 - 2x)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #logaritmos #calculo #universidad`,
           },
           {
             key: "sab1300-pin",
@@ -1196,14 +1208,15 @@ Por eso:
 Cuando la realidad se multiplica por 10, el logaritmo avanza apenas +1 paso.
 
 💬 ¿Dónde más te has topado con escalas logarítmicas (pH, sonido, finanzas)?
-📩 Escríbeme «TUTORÍA» por DM si quieres dominar Cálculo, Física e Ingeniería.
+📲 Mándaselo por DM a alguien en Chile que siempre pregunta cómo funciona la escala sísmica.
+💬 Comenta «TUTORÍA» para dominar Cálculo, Física e Ingeniería (o «FORMULARIO» para recibir el PDF al DM).
 
 Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
           },
           {
             key: "sab2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Por qué pasar de un sismo 7 a un 8 libera casi 32 veces más energía 🌍⚡ Así comprime la realidad una función logarítmica en ingeniería 👇 Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
+            text: `Por qué pasar de un sismo 7 a un 8 libera casi 32 veces más energía 🌍⚡ Así comprime la realidad una función logarítmica en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
           },
           {
             key: "sab2100-pin",
@@ -1261,15 +1274,15 @@ Antes de calcular una sola derivada en tu examen final, pasa tu función por est
 4️⃣ ASÍNTOTAS: revisa bordes del dominio (verticales) y tendencia a ±∞ (horizontales).
 5️⃣ MONOTONÍA Y RECORRIDO: traza dónde sube, dónde baja y proyecta la imagen al eje Y.
 
-💾 GUARDA este resumen de oro para tus finales de diciembre y para tu primer día de Cálculo en la U.
-📩 ¿Quieres preparar tu examen o entrar blindado a Ingeniería? Escríbeme «TUTORÍA» por DM.
+📲 Envíale este checklist de 5 pasos por DM a tu compañero de Ingeniería y guárdalo para tus finales y primer día en la U.
+💬 Comenta «FORMULARIO» para mandarte el PDF completo al DM o «TUTORÍA» si quieres entrar blindado a tus exámenes.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #examenesfinales`,
           },
           {
             key: "dom1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `El Checklist de 5 pasos para analizar CUALQUIER función antes de derivar 🏆📐 1) Dominio 2) Cortes 3) Paridad 4) Asíntotas 5) Monotonía y Recorrido. ¡Guárdalo! 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+            text: `El Checklist de 5 pasos para analizar CUALQUIER función antes de derivar 🏆📐 1) Dominio 2) Cortes 3) Paridad 4) Asíntotas 5) Monotonía y Recorrido. ¡Guárdalo! 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "dom1300-pin",
@@ -1334,14 +1347,15 @@ En economía e ingeniería existe la LEY DE RENDIMIENTOS MARGINALES DECRECIENTES
 Estudiar como ingeniero no es meter horas brutas: es optimizar la pendiente con método, ejercicios clave y descanso.
 
 💬 ¿Eres de estudiar con bloques enfocados o todavía peleas contra el trasnoche?
-📩 Escríbeme «TUTORÍA» por DM para armar tu plan con Tutorías personalizadas.
+📲 Envíale esto por DM a ese compañero que planea pasar de largo antes del certamen.
+💬 Comenta «TUTORÍA» y armamos tu plan de estudio por DM (o «FORMULARIO» para enviarte el PDF gratuito).
 
 Creado con IA. #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
           },
           {
             key: "dom2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Por qué trasnochar antes de un examen hunde tu rendimiento según el Cálculo 🧠📉 Mira cómo cae la pendiente en la curva de rendimientos decrecientes 👇 Creado con IA. #tuprofeindustrial #ingenieria #universidad #calculo #estudio`,
+            text: `Por qué trasnochar antes de un examen hunde tu rendimiento según el Cálculo 🧠📉 Mira cómo cae la pendiente en la curva de rendimientos decrecientes. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #universidad #calculo #estudio`,
           },
           {
             key: "dom2100-pin",
@@ -1377,9 +1391,10 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
 En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
 
 👉 Ahora tú: ¿Cuánto da (-3)⁰ y cuánto da -3⁰? Te leo en comentarios.
-📩 Si estás preparando certámenes o nivelación, escríbeme «TUTORÍA» por DM.
+📲 Envíale esta demostración por DM a un compañero y guárdala.
+💬 Comenta «TUTORÍA» para preparar certámenes o nivelación (o «FORMULARIO» por el PDF al DM).
 
-Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calculo #chile`,
+Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
   },
   {
     id: "backup-nocturno-02",
@@ -1399,7 +1414,8 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #matematica #calcu
 2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
 
 👉 ¿Cuánto es (-2)⁻³ y cuánto es -(2)⁻³? Te leo en comentarios.
-📩 Escríbeme «TUTORÍA» por DM si quieres reforzar tus ramos.
+📲 Mándaselo por DM a ese compañero que aún duda con los exponentes negativos.
+💬 Comenta «TUTORÍA» y te escribo al DM para reforzar tus ramos (o «FORMULARIO» por el PDF gratis).
 
 Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
   },

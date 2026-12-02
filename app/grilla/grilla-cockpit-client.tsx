@@ -845,6 +845,12 @@ export function GrillaCockpitClient({
     const waActionCopy = block.associatedActions[0]?.copies?.[0]?.text;
     const cleanTopic = block.title.replace(/^Video\s+/i, "").trim();
 
+    const cleanTkForGroup = tkCopy.text
+      .replace(/\s*📲[^]*$/u, "")
+      .replace(/Creado con IA\..*$/i, "")
+      .replace(/#\S+/g, "")
+      .trim();
+
     let text = igCopy.text;
     let label = "Copy IG";
     if (platform === "tiktok") {
@@ -854,7 +860,7 @@ export function GrillaCockpitClient({
       text = [
         `👋 ¡Hola grupo! Les comparto este material corto sobre ${cleanTopic} para que no pierdan puntos en pruebas o certámenes:`,
         "",
-        tkCopy.text.replace(/Creado con IA\..*$/i, "").trim(),
+        cleanTkForGroup,
         "",
         "📌 Más guías y ejercicios paso a paso en: https://tuprofeindustrial-web.vercel.app",
         "💬 Consultas o tutorías personalizadas por WhatsApp: https://wa.me/56957936649",
@@ -865,7 +871,7 @@ export function GrillaCockpitClient({
         waActionCopy ??
         [
           `📐 *${cleanTopic}*`,
-          tkCopy.text.replace(/Creado con IA\..*$/i, "").replace(/#\S+/g, "").trim(),
+          cleanTkForGroup,
           "",
           "🌐 Web: https://tuprofeindustrial-web.vercel.app",
           "💬 Consultas / Tutorías: https://wa.me/56957936649",
