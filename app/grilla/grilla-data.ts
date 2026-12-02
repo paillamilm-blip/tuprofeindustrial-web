@@ -127,6 +127,18 @@ export const QUICK_APPS = [
   { label: "🚀 Metricool", url: "https://app.metricool.com" },
 ] as const;
 
+export const SLIDE_NAMES_9 = [
+  { num: "01", name: "Portada", file: "slide_01_portada.png" },
+  { num: "02", name: "2do Gancho", file: "slide_02_segundo_gancho.png" },
+  { num: "03", name: "Enunciado", file: "slide_03_enunciado.png" },
+  { num: "04", name: "Paso 1", file: "slide_04_paso_1.png" },
+  { num: "05", name: "Desarrollo", file: "slide_05_desarrollo_final.png" },
+  { num: "06", name: "Descarte", file: "slide_06_descarte.png" },
+  { num: "07", name: "Formulario", file: "slide_07_formulario.png" },
+  { num: "08", name: "Acertijo", file: "slide_08_acertijo.png" },
+  { num: "09", name: "Cierre DM", file: "slide_09_cta_dm.png" },
+];
+
 export const SLIDE_NAMES_8 = [
   { num: "01", name: "Portada", file: "slide_01_portada.png" },
   { num: "02", name: "2do Gancho", file: "slide_02_segundo_gancho.png" },
@@ -602,18 +614,34 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
         role: "matias",
         title: "Video Funciones #3: Mito del Recorrido (Imagen) y Proyección al Eje Y",
         detail:
-          "Dual · IG: consola_mito Morado (48s + Carrusel 8 láminas) | TikTok: cuaderno_del_profe (24s Mito).",
-        videoLabel: "Pendiente de renderizar · Miércoles 13:00 (Dual IG + TikTok)",
+          "Dual · IG: consola_mito (49.8s + Carrusel 9 láminas con Acertijo) | TikTok: pizarra_acrilica morado (33.6s ¿Sabías que...?).",
+        videoDownloadUrl: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4",
+        videoLabel: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.1 MB) + TikTok (2.7 MB)",
+        assetPreview: {
+          url: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+          downloadUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+          name: "Portada Miércoles 13:00 IG",
+        },
         dual: {
           ig: {
             theme: "consola_mito · Morado Contraste",
-            durationTarget: "45–55 s · Mito vs Demostración",
-            visualFocus: "Proyección viva de (x−2)² + 3 sobre el eje Y marcando [3, +∞[",
+            durationTarget: "49.8 s · Curious Circuitry + Outro 2 s",
+            visualFocus: "f(x) = x² + 3 con barrido vivo y proyección al eje Y [3, +∞[",
+            mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4",
+            mp4Label: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.1 MB)",
+            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-ig-mito-recorrido.mp4",
+            qcDefaultPending: true,
           },
           tiktok: {
-            theme: "cuaderno_del_profe · Blanco Cuadriculado",
-            durationTarget: "22–28 s · Desmentido rápido",
-            visualFocus: "Hoja cuadriculada · Tacha roja al tanteo y piso exacto en y = 3",
+            theme: "pizarra_acrilica · Morado Alto Impacto",
+            durationTarget: "33.6 s · ¿Sabías que...? + Outro 1 s",
+            visualFocus: "Portada ¿SABÍAS QUE...? morada + x² + 3 sin negativos",
+            mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4",
+            mp4Label: "MIERCOLES-1300-tiktok-recorrido.mp4 (2.7 MB)",
+            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg",
+            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-tiktok-recorrido.mp4",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -621,26 +649,24 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
             key: "mie1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `MITO: «El Recorrido de una función se saca probando números al azar» ❌🟣
+            text: `MITO: «Si el dominio es todo ℝ, entonces el recorrido también es todo ℝ» ❌🟣
 
-Si reemplazas solo x = 0, 1, 2 te puedes saltar el mínimo real y fallar todo el análisis preliminar.
-Mira el método exacto en f(x) = (x - 2)² + 3:
-
-1️⃣ Todo cuadrado real cumple: (x - 2)² ≥ 0.
-2️⃣ Sumamos 3 en ambos lados: (x - 2)² + 3 ≥ 3  ➔  y ≥ 3.
-3️⃣ Proyectando la gráfica contra el eje Y, el piso exacto es el vértice V(2; 3).
+Mira qué pasa con f(x) = x² + 3 aunque no tenga raíz ni fracción:
+1️⃣ Todo cuadrado real cumple x² ≥ 0.
+2️⃣ Sumamos 3: x² + 3 ≥ 3  ➔  y ≥ 3.
+3️⃣ Al proyectar la parábola contra el eje Y, solo cubre desde 3 cerrado al infinito.
 
 ✅ Recorrido exacto: Rec(f) = [3, +∞[.
 
-✍️ RETO: ¿Cuál es el recorrido exacto de g(x) = -(x - 1)² + 4? ¡Cuidado con el signo menos! 👇
-💾 Guárdalo para tu examen y envíame «TUTORÍA» por DM si quieres entrenar funciones paso a paso.
+🧠 ACERTIJO (Lámina 8 del carrusel): ¿Cuál es el recorrido exacto de g(x) = −x² + 4? 👇
+💾 Guárdalo para tu certamen y envíame «TUTORÍA» por DM si quieres reforzar funciones.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
           },
           {
             key: "mie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¡No saques el Recorrido probando números! ❌ En f(x) = (x - 2)² + 3, como (x - 2)² ≥ 0 entonces y ≥ 3 ➔ Rec(f) = [3, +∞[. ¿Cuál es el recorrido de -(x - 1)² + 4? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
+            text: `¿Sabías que f(x) = x² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Como x² ≥ 0, su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −x² + 4? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
           },
           {
             key: "mie1300-pin",
@@ -721,9 +747,54 @@ Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
         ],
       },
     ],
-    videos: [],
-    carousels: [],
-    stories: [],
+    videos: [
+      {
+        id: "vid-mie-1300-ig",
+        time: "13:00",
+        title: "IG Consola Mito: El Mito del Recorrido",
+        duration: "49.8s",
+        mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4",
+        mp4Name: "MIERCOLES-1300-ig-mito-recorrido.mp4",
+        coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+        coverName: "MIERCOLES-1300-ig-mito-recorrido.jpg",
+      },
+      {
+        id: "vid-mie-1300-tt",
+        time: "13:00",
+        title: "TikTok Blanco: ¿Sabías que x² + 3 prohíbe infinitos números?",
+        duration: "33.6s",
+        mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4",
+        mp4Name: "MIERCOLES-1300-tiktok-recorrido.mp4",
+        coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg",
+        coverName: "MIERCOLES-1300-tiktok-recorrido.jpg",
+      },
+    ],
+    carousels: [
+      {
+        id: "car-mie-1300",
+        title: "Carrusel 9 Láminas: Mito del Recorrido + Acertijo",
+        subtitle: "Incluye Slide 7 Formulario + Slide 8 Acertijo",
+        folderPath: "/motor-assets/carruseles/miercoles-1300-mito-recorrido",
+        slides: SLIDE_NAMES_9,
+        sheetUrl: "/motor-assets/carruseles/miercoles-1300-mito-recorrido/carrusel_hoja_completa.jpg",
+      },
+    ],
+    stories: [
+      {
+        id: "st-mie-1300-1",
+        title: "13:00 Encuesta Mito del Recorrido",
+        tag: "Encuesta 9:16",
+        url: "/motor-assets/historias/miercoles-1300-historia-01-encuesta.png",
+        downloadName: "miercoles-1300-historia-01-encuesta.png",
+      },
+      {
+        id: "st-mie-1300-2",
+        title: "13:00 Tutorías Exámenes",
+        tag: "DM «TUTORÍA» 9:16",
+        url: "/motor-assets/historias/miercoles-1300-historia-02-clases.png",
+        downloadName: "miercoles-1300-historia-02-clases.png",
+      },
+    ],
   },
 
   jue03: {
