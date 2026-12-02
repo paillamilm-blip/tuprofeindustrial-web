@@ -257,6 +257,10 @@ export function GrillaCockpitClient({
   });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [qcPanelManual, setQcPanelManual] = useState<boolean | null>(null);
+  const [showInventoryPanel, setShowInventoryPanel] = useState(false);
+  const [inventoryFilter, setInventoryFilter] = useState<
+    "all" | "waiting" | "qc" | "uploaded"
+  >("all");
   const [showExtras, setShowExtras] = useState(false);
 
   const rawQcStatusJson = useSyncExternalStore(
@@ -706,6 +710,125 @@ export function GrillaCockpitClient({
       return typeof val === "function" ? val(current) : val;
     });
   };
+
+  const allCompletedByDay = useMemo(
+    () => readAllCompletedFromStorage(syncedData.completedBaseline),
+    [rawCompletedJson, syncedData.completedBaseline]
+  );
+
+  const toggleInventoryUploaded = (dayKey: DayKey | null, taskId: string, nextDone: boolean) => {
+    const targetDay = dayKey ?? selectedDay;
+    const currentDayMap = { ...(allCompletedByDay[targetDay] ?? {}) };
+    currentDayMap[taskId] = nextDone;
+    if (taskId.endsWith("_ig") || taskId.endsWith("_tt")) {
+      const baseId = taskId.slice(0, -3);
+      currentDayMap[baseId] = Boolean(
+        currentDayMap[`${baseId}_ig`] && currentDayMap[`${baseId}_tt`]
+      );
+    }
+    try {
+      localStorage.setItem(`tpi_tracking_${targetDay}`, JSON.stringify(currentDayMap));
+      window.dispatchEvent(new Event("tpi-tracking-update"));
+      syncStateToLocalBridge({ completedByDay: { [targetDay]: currentDayMap } });
+      showToast(nextDone ? "✅ Marcado como subido" : "⏸️ Pasado a En espera de publicar");
+    } catch {
+      showToast("⚠️ No se pudo guardar el estado");
+    }
+  };
+
+  type InventoryStatus = "qc" | "waiting" | "uploaded";
+  const inventoryVideos: Array<{
+    qcKey: string;
+    taskId: string;
+    dayKey: DayKey | null;
+    title: string;
+    subtitle: string;
+    mp4Url: string;
+    coverUrl?: string;
+    finderPath?: string;
+    status: InventoryStatus;
+  }> = [
+    ...DAY_KEYS.flatMap((dKey) => {
+      const day = daysData[dKey];
+      const dayCompleted = allCompletedByDay[dKey] ?? {};
+      return day.actions.flatMap((act) => {
+        const items: Array<{
+          qcKey: string;
+          taskId: string;
+          dayKey: DayKey | null;
+          title: string;
+          subtitle: string;
+          mp4Url: string;
+          coverUrl?: string;
+          finderPath?: string;
+          status: InventoryStatus;
+        }> = [];
+        if (act.dual?.ig?.mp4Url) {
+          const inQc = isVideoQcPending(`${act.id}_ig`, act.dual.ig.qcDefaultPending);
+          const isUploaded = Boolean(dayCompleted[`${act.id}_ig`]);
+          items.push({
+            qcKey: `${act.id}_ig`,
+            taskId: `${act.id}_ig`,
+            dayKey: dKey,
+            title: `${day.shortLabel} ${act.time} · 📸 IG`,
+            subtitle: act.title,
+            mp4Url: act.dual.ig.mp4Url,
+            coverUrl: act.dual.ig.coverUrl,
+            finderPath: act.dual.ig.finderPath,
+            status: inQc ? "qc" : isUploaded ? "uploaded" : "waiting",
+          });
+        }
+        if (act.dual?.tiktok?.mp4Url) {
+          const inQc = isVideoQcPending(`${act.id}_tt`, act.dual.tiktok.qcDefaultPending);
+          const isUploaded = Boolean(dayCompleted[`${act.id}_tt`]);
+          items.push({
+            qcKey: `${act.id}_tt`,
+            taskId: `${act.id}_tt`,
+            dayKey: dKey,
+            title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
+            subtitle: act.title,
+            mp4Url: act.dual.tiktok.mp4Url,
+            coverUrl: act.dual.tiktok.coverUrl,
+            finderPath: act.dual.tiktok.finderPath,
+            status: inQc ? "qc" : isUploaded ? "uploaded" : "waiting",
+          });
+        }
+        return items;
+      });
+    }),
+    ...backupVideos.map((b) => {
+      const inQc = isVideoQcPending(b.id, false);
+      const isUploaded = Boolean(
+        completedMap[`${b.id}-ig`] ||
+          completedMap[`${b.id}-tt`] ||
+          DAY_KEYS.some(
+            (dk) => allCompletedByDay[dk]?.[`${b.id}-ig`] || allCompletedByDay[dk]?.[`${b.id}-tt`]
+          )
+      );
+      return {
+        qcKey: b.id,
+        taskId: `${b.id}-ig`,
+        dayKey: null as DayKey | null,
+        title: `Comodín · ${b.status}`,
+        subtitle: b.title,
+        mp4Url: b.mp4Url,
+        coverUrl: b.coverUrl,
+        finderPath: b.finderPath,
+        status: (inQc ? "qc" : isUploaded ? "uploaded" : "waiting") as InventoryStatus,
+      };
+    }),
+  ];
+
+  const inventoryCounts = {
+    all: inventoryVideos.length,
+    waiting: inventoryVideos.filter((v) => v.status === "waiting").length,
+    qc: inventoryVideos.filter((v) => v.status === "qc").length,
+    uploaded: inventoryVideos.filter((v) => v.status === "uploaded").length,
+  };
+  const filteredInventoryVideos =
+    inventoryFilter === "all"
+      ? inventoryVideos
+      : inventoryVideos.filter((v) => v.status === inventoryFilter);
 
   const handleCopyPlatformText = async (
     platform: "instagram" | "tiktok" | "facebook" | "whatsapp" | "pinned",
@@ -2585,6 +2708,168 @@ export function GrillaCockpitClient({
           </div>
         </section>
       )}
+
+      {/* 3B. INVENTARIO DE VIDEOS (ARRIBA DE CONTROL DE CALIDAD) */}
+      <div className="shrink-0 space-y-2">
+        <button
+          type="button"
+          onClick={() => setShowInventoryPanel((v) => !v)}
+          className={`cursor-pointer touch-manipulation w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-between shadow-2xs transition border ${
+            inventoryCounts.waiting > 0
+              ? "bg-sky-50 border-sky-300 text-sky-950"
+              : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+          }`}
+        >
+          <span>
+            📦 Inventario de Videos ({inventoryCounts.all} · {inventoryCounts.waiting} en espera)
+          </span>
+          <ChevronDown
+            className={`w-4 h-4 text-slate-500 transition-transform ${showInventoryPanel ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        {showInventoryPanel && (
+          <div className="bg-sky-50/60 border border-sky-200 rounded-2xl p-2.5 space-y-2.5 shadow-xs">
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: "all", label: `Todos (${inventoryCounts.all})` },
+                  { id: "waiting", label: `⏸️ En espera (${inventoryCounts.waiting})` },
+                  { id: "qc", label: `🔍 En QC (${inventoryCounts.qc})` },
+                  { id: "uploaded", label: `✅ Subidos (${inventoryCounts.uploaded})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setInventoryFilter(tab.id)}
+                  className={`cursor-pointer touch-manipulation px-2.5 py-1 rounded-full text-[10px] font-black border transition ${
+                    inventoryFilter === tab.id
+                      ? "bg-slate-900 border-slate-900 text-white"
+                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {filteredInventoryVideos.length === 0 ? (
+              <div className="text-center py-3 text-xs font-bold text-slate-600 bg-white rounded-xl border border-slate-200">
+                No hay videos en esta categoría.
+              </div>
+            ) : (
+              <div className="space-y-2 max-h-96 overflow-y-auto pr-0.5">
+                {filteredInventoryVideos.map((item) => (
+                  <div
+                    key={`inv_${item.qcKey}`}
+                    className="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-mono font-black text-slate-600">
+                          {item.title}
+                        </div>
+                        <div className="font-black text-slate-900 leading-tight">
+                          {item.subtitle}
+                        </div>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
+                          item.status === "qc"
+                            ? "bg-amber-100 text-amber-900"
+                            : item.status === "uploaded"
+                              ? "bg-emerald-100 text-emerald-900"
+                              : "bg-sky-100 text-sky-900"
+                        }`}
+                      >
+                        {item.status === "qc"
+                          ? "🔍 En QC"
+                          : item.status === "uploaded"
+                            ? "✅ Subido"
+                            : "⏸️ En espera de publicar"}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenFinder(item.finderPath)}
+                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                      >
+                        <span>📂 Abrir en Finder</span>
+                      </button>
+                      <a
+                        href={item.mp4Url}
+                        download
+                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
+                      >
+                        <Download className="w-3 h-3" />
+                        <span>MP4</span>
+                      </a>
+                      {item.dayKey && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDayOverride(item.dayKey);
+                            setViewMode("diario");
+                          }}
+                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-black text-[10px]"
+                        >
+                          📅 Ir al día
+                        </button>
+                      )}
+
+                      <div className="ml-auto flex items-center gap-1.5">
+                        {item.status === "qc" && (
+                          <button
+                            type="button"
+                            onClick={() => setVideoQcState(item.qcKey, "approved")}
+                            className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"
+                          >
+                            ✅ Aprobar
+                          </button>
+                        )}
+                        {item.status === "waiting" && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setVideoQcState(item.qcKey, "pending")}
+                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-[10px]"
+                            >
+                              🔍 A QC
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                toggleInventoryUploaded(item.dayKey, item.taskId, true)
+                              }
+                              className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"
+                            >
+                              ✅ Subido
+                            </button>
+                          </>
+                        )}
+                        {item.status === "uploaded" && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              toggleInventoryUploaded(item.dayKey, item.taskId, false)
+                            }
+                            className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-[10px]"
+                          >
+                            ⏸️ En espera
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* 4. VENTANA DE CONTROL DE CALIDAD (REEMPLAZA COMODINES) */}
       <div className="shrink-0 space-y-2">
