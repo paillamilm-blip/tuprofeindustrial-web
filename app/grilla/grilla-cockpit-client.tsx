@@ -1578,20 +1578,20 @@ export function GrillaCockpitClient({
                           )
                         );
                         const dayFolderMap: Record<DayKey, string> = {
-                          lun30: "/Users/documentos/Documents/tuprofeindustrial/Publicar/LUNES",
-                          mar01: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MARTES",
-                          mie02: "/Users/documentos/Documents/tuprofeindustrial/Publicar/MIERCOLES",
-                          jue03: "/Users/documentos/Documents/tuprofeindustrial/Publicar/JUEVES",
-                          vie04: "/Users/documentos/Documents/tuprofeindustrial/Publicar/VIERNES",
-                          sab05: "/Users/documentos/Documents/tuprofeindustrial/Publicar/SABADO",
-                          dom06: "/Users/documentos/Documents/tuprofeindustrial/Publicar/DOMINGO",
+                          lun30: "~/Documents/tuprofeindustrial/Publicar/LUNES",
+                          mar01: "~/Documents/tuprofeindustrial/Publicar/MARTES",
+                          mie02: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES",
+                          jue03: "~/Documents/tuprofeindustrial/Publicar/JUEVES",
+                          vie04: "~/Documents/tuprofeindustrial/Publicar/VIERNES",
+                          sab05: "~/Documents/tuprofeindustrial/Publicar/SABADO",
+                          dom06: "~/Documents/tuprofeindustrial/Publicar/DOMINGO",
                         };
                         const folderTarget =
                           dual?.ig?.finderPath ??
                           dual?.tiktok?.finderPath ??
                           block.mainAction.finderPath ??
                           dayFolderMap[selectedDay] ??
-                          "/Users/documentos/Documents/tuprofeindustrial/Publicar";
+                          "~/Documents/tuprofeindustrial/Publicar";
                         const anyPendingQc = igPend || ttPend;
 
                         if (anyPendingQc) {

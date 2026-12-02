@@ -171,3 +171,24 @@ Hay dos lugares relacionados:
 4. Deploy. Cada push a la rama de produccion genera un nuevo despliegue.
 
 El build de produccion usado por Vercel es `npm run build`.
+
+
+## Grilla Operativa (`/grilla`) e Instalacion en Cualquier PC
+
+La ruta `/grilla` es el cockpit operativo diario de `@tuprofeindustrial` con:
+- **🔍 Control de Calidad:** reproductor de video integrado, casilla de correcciones (copiar y pegar) y botón **`✅ Está listo`** persistente.
+- **📂 Botón `Subir` portable:** abre la carpeta o archivo directo en Finder (macOS), Explorer (Windows) o gestor Linux usando rutas relativas a `os.homedir()` (`~/Documents/tuprofeindustrial/Publicar/...`), o `TPI_PUBLICAR_DIR`.
+- **Copias en 1 clic:** botones `📸 IG`, `🎵 TT`, `📘 FB` y `📌 Pin` copian el texto exacto sin abrir pestañas.
+
+### Pasos para instalar en cualquier PC nueva
+
+```bash
+git clone <url-del-repo> tuprofeindustrial-web
+cd tuprofeindustrial-web
+npm install
+cp .env.example .env.local
+# Configura en .env.local: NEXT_PUBLIC_WHATSAPP_PHONE, GRILLA_PIN y GRILLA_SESSION_SECRET
+npm test
+npm run build
+npm run dev   # Inicia la web local (y el puente de archivos/QC en el puerto 3000)
+```

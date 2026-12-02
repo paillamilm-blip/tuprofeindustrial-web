@@ -62,26 +62,6 @@ export async function lockGrillaAction(): Promise<void> {
 export async function openInFinderAction(
   targetPath: string
 ): Promise<{ opened: boolean; path: string }> {
-  const clean = String(targetPath ?? "").trim();
-  if (!clean.startsWith("/Users/documentos/")) {
-    return { opened: false, path: clean };
-  }
-  if (process.platform !== "darwin" || process.env.VERCEL) {
-    return { opened: false, path: clean };
-  }
-  try {
-    const { execFile } = await import("node:child_process");
-    const { promisify } = await import("node:util");
-    const fs = await import("node:fs");
-    const execFileAsync = promisify(execFile);
-    if (!fs.existsSync(clean)) {
-      return { opened: false, path: clean };
-    }
-    const stat = fs.statSync(clean);
-    const args = stat.isDirectory() ? [clean] : ["-R", clean];
-    await execFileAsync("open", args);
-    return { opened: true, path: clean };
-  } catch {
-    return { opened: false, path: clean };
-  }
+  const { openPathInLocalFileManager } = await import("@/lib/local-paths");
+  return openPathInLocalFileManager(targetPath);
 }
