@@ -35,6 +35,13 @@ import {
   type CompletedByDayMap,
   type SyncedGrillaData,
 } from "@/lib/grilla-sync";
+import {
+  carpetaDelDia,
+  diaPorDefecto,
+  diasDeSemana,
+  rangoCorto,
+  rangoLargo,
+} from "@/lib/grilla-week";
 import { lockGrillaAction, openInFinderAction } from "./actions";
 
 export interface QuoteItem {
@@ -73,18 +80,9 @@ interface GrillaCockpitClientProps {
   simulacroM1Pdf: string;
   syncedData: SyncedGrillaData;
   isPinProtected: boolean;
+  /** "2026-12-02|0977|16:17" calculado en el servidor: la primera pintura ya cae en el día de hoy. */
+  serverTimeKey: string;
 }
-
-const DAY_KEYS: DayKey[] = [
-  "lun30",
-  "mar01",
-  "mie02",
-  "jue03",
-  "vie04",
-  "sab05",
-  "dom06",
-];
-const SERVER_TIME_KEY = "2026-11-30|0780|13:00";
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -177,7 +175,7 @@ function readAllCompletedFromStorage(
   baseline: CompletedByDayMap
 ): CompletedByDayMap {
   const out: CompletedByDayMap = {};
-  for (const key of DAY_KEYS) {
+  for (const key of Object.keys(baseline)) {
     const fallback = baseline[key] ?? {};
     try {
       const raw = localStorage.getItem(`tpi_tracking_${key}`);
@@ -244,12 +242,17 @@ export function GrillaCockpitClient({
   superprofUrl,
   syncedData,
   isPinProtected,
+  serverTimeKey,
 }: GrillaCockpitClientProps) {
+  // La semana se lee de DAYS_DATA: cada día ya trae su fecha, así que escribir una semana nueva
+  // mueve solo el ancla de "hoy", el rango de la cabecera y la carpeta de Publicar/.
+  const dias = useMemo(() => diasDeSemana(daysData), [daysData]);
+  const dayKeys = useMemo(() => dias.map((d) => d.key as DayKey), [dias]);
   const [dayOverride, setDayOverride] = useState<DayKey | null>(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const dia = params.get("dia") as DayKey | null;
-      if (dia && DAY_KEYS.includes(dia)) {
+      if (dia && dia in daysData) {
         return dia;
       }
     }
@@ -302,10 +305,12 @@ export function GrillaCockpitClient({
     return "diario";
   });
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
-  const [expandedWeekDay, setExpandedWeekDay] = useState<string | null>("lun30");
+  const [expandedWeekDay, setExpandedWeekDay] = useState<string | null>(dayKeys[0] ?? null);
   const [inspectBlockId, setInspectBlockId] = useState<string | null>(null);
   const [showQuotesModal, setShowQuotesModal] = useState(false);
   const [showSyncModal, setShowSyncModal] = useState(false);
+  /** Dónde está guardando de verdad el estado QC este dispositivo: "redis" | "local" | "none". */
+  const [bridgeBackend, setBridgeBackend] = useState<string | null>(null);
   const [showDailyReportModal, setShowDailyReportModal] = useState(false);
   const [manualSyncInput, setManualSyncInput] = useState("");
   const [pushEnabled, setPushEnabled] = useState(() => {
@@ -371,7 +376,7 @@ export function GrillaCockpitClient({
   const clockKey = useSyncExternalStore(
     subscribeClock,
     getClockSnapshot,
-    () => SERVER_TIME_KEY
+    () => serverTimeKey
   );
   const [isoDate, minsStr, timeStr] = clockKey.split("|");
   const santiagoNow = {
@@ -381,20 +386,7 @@ export function GrillaCockpitClient({
   };
 
   const selectedDay: DayKey =
-    dayOverride ??
-    (santiagoNow.isoDate >= "2026-12-06"
-      ? "dom06"
-      : santiagoNow.isoDate === "2026-12-05"
-      ? "sab05"
-      : santiagoNow.isoDate === "2026-12-04"
-      ? "vie04"
-      : santiagoNow.isoDate === "2026-12-03"
-      ? "jue03"
-      : santiagoNow.isoDate === "2026-12-02"
-      ? "mie02"
-      : santiagoNow.isoDate === "2026-12-01"
-      ? "mar01"
-      : "lun30");
+    dayOverride ?? ((diaPorDefecto(dias, santiagoNow.isoDate) as DayKey) || dayKeys[0]);
 
   const baselineJson = useMemo(
     () => JSON.stringify(syncedData.completedBaseline[selectedDay] ?? {}),
@@ -495,6 +487,7 @@ export function GrillaCockpitClient({
         .then((r) => (r.ok ? r.json() : null))
         .then((disk) => {
           if (cancelled || !disk) return;
+          setBridgeBackend(typeof disk.backend === "string" ? disk.backend : "none");
           let changed = false;
           if (disk.qcStatus && Object.keys(disk.qcStatus).length > 0) {
             const localRaw = getQcStatusSnapshot();
@@ -652,7 +645,7 @@ export function GrillaCockpitClient({
   };
 
   const pendingQcVideos = [
-    ...DAY_KEYS.flatMap((dKey) => {
+    ...dayKeys.flatMap((dKey) => {
       const day = daysData[dKey];
       return day.actions.flatMap((act) => {
         if (act.category !== "video") return [];
@@ -749,7 +742,7 @@ export function GrillaCockpitClient({
     finderPath?: string;
     status: InventoryStatus;
   }> = [
-    ...DAY_KEYS.flatMap((dKey) => {
+    ...dayKeys.flatMap((dKey) => {
       const day = daysData[dKey];
       const dayCompleted = allCompletedByDay[dKey] ?? {};
       return day.actions.flatMap((act) => {
@@ -802,7 +795,7 @@ export function GrillaCockpitClient({
       const isUploaded = Boolean(
         completedMap[`${b.id}-ig`] ||
           completedMap[`${b.id}-tt`] ||
-          DAY_KEYS.some(
+          dayKeys.some(
             (dk) => allCompletedByDay[dk]?.[`${b.id}-ig`] || allCompletedByDay[dk]?.[`${b.id}-tt`]
           )
       );
@@ -1443,7 +1436,7 @@ export function GrillaCockpitClient({
                 Mando de Operaciones · @tuprofeindustrial
               </h1>
               <span className="text-[10px] font-mono font-bold text-slate-500 leading-none">
-                {santiagoNow.timeStr} CLT · Semana Funciones (Lun 30 – Dom 6)
+                {santiagoNow.timeStr} CLT · Semana Funciones ({rangoCorto(dias)})
               </span>
             </div>
           </div>
@@ -1518,7 +1511,7 @@ export function GrillaCockpitClient({
       <section className="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-xs shrink-0 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto">
-            {DAY_KEYS.map((key) => {
+            {dayKeys.map((key) => {
               const active = selectedDay === key;
               return (
                 <button
@@ -1748,21 +1741,13 @@ export function GrillaCockpitClient({
                             dual.tiktok.qcDefaultPending
                           )
                         );
-                        const dayFolderMap: Record<DayKey, string> = {
-                          lun30: "~/Documents/tuprofeindustrial/Publicar/LUNES",
-                          mar01: "~/Documents/tuprofeindustrial/Publicar/MARTES",
-                          mie02: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES",
-                          jue03: "~/Documents/tuprofeindustrial/Publicar/JUEVES",
-                          vie04: "~/Documents/tuprofeindustrial/Publicar/VIERNES",
-                          sab05: "~/Documents/tuprofeindustrial/Publicar/SABADO",
-                          dom06: "~/Documents/tuprofeindustrial/Publicar/DOMINGO",
-                        };
                         const folderTarget =
                           dual?.ig?.finderPath ??
                           dual?.tiktok?.finderPath ??
                           block.mainAction.finderPath ??
-                          dayFolderMap[selectedDay] ??
-                          "~/Documents/tuprofeindustrial/Publicar";
+                          `~/Documents/tuprofeindustrial/Publicar/${carpetaDelDia(
+                            currentDayData.isoDate
+                          )}`;
                         const anyPendingQc = igPend || ttPend;
 
                         if (anyPendingQc) {
@@ -2557,7 +2542,7 @@ export function GrillaCockpitClient({
         /* 4. VISTA SEMANAL: MATRIZ DE TODA LA SEMANA INTERACTIVA */
         <section className="space-y-2">
           <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
-            <span>Semana Funciones y Análisis (30 Nov – 6 Dic)</span>
+            <span>Semana Funciones y Análisis ({rangoLargo(dias)})</span>
             <span className="text-blue-700 font-bold">Toca un día para ver detalle</span>
           </div>
 
@@ -3712,6 +3697,31 @@ export function GrillaCockpitClient({
 
             <p className="text-xs text-slate-600 leading-relaxed">
               Copia tu enlace con hash <code className="bg-slate-100 text-emerald-800 px-1 rounded font-mono font-bold">#s=</code> para abrir en tu celular sin perder los tickets hechos.
+            </p>
+
+            <p className="text-[11px] font-bold leading-snug">
+              {bridgeBackend === "redis" && (
+                <span className="text-emerald-700">
+                  🟢 Nube activa: lo que marques aquí aparece en el otro dispositivo.
+                </span>
+              )}
+              {bridgeBackend === "local" && (
+                <span className="text-amber-700">
+                  🟠 Puente local (tu Mac): compartido entre este navegador y el Mac. En el celular no
+                  se sincroniza todavía.
+                </span>
+              )}
+              {bridgeBackend === "none" && (
+                <span className="text-red-700">
+                  🔴 Sin nube: lo que marques queda solo en este dispositivo. Copia el token
+                  #s= o conecta una base compartida en Vercel.
+                </span>
+              )}
+              {bridgeBackend === null && (
+                <span className="text-slate-500">
+                  ⚪ El puente de estado no respondió: nada se guarda fuera de este dispositivo.
+                </span>
+              )}
             </p>
 
             <div className="grid grid-cols-2 gap-2">

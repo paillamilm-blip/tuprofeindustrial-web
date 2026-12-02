@@ -19,6 +19,7 @@ import {
   verifyGrillaSessionToken,
 } from "@/lib/grilla-auth";
 import type { SyncedGrillaData } from "@/lib/grilla-sync";
+import { claveDeTiempo } from "@/lib/grilla-week";
 
 async function GrillaServerGate() {
   const cookieStore = await cookies();
@@ -49,6 +50,7 @@ async function GrillaServerGate() {
       simulacroM1Pdf={SIMULACRO_M1_PDF}
       syncedData={syncedDataRaw as SyncedGrillaData}
       isPinProtected={pinProtected}
+      serverTimeKey={claveDeTiempo()}
     />
   );
 }

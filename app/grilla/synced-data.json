@@ -1,6 +1,40 @@
 {
-  "syncedAt": "2026-12-02T13:32:30-03:00",
+  "syncedAt": "2026-12-02T16:31:45-03:00",
   "syncSource": "semana-funciones-plan",
+  "semana": {
+    "ancla": "2026-11-30",
+    "hoy": "2026-12-02",
+    "dias": {
+      "lun30": {
+        "iso": "2026-11-30",
+        "folder": "LUNES"
+      },
+      "mar01": {
+        "iso": "2026-12-01",
+        "folder": "MARTES"
+      },
+      "mie02": {
+        "iso": "2026-12-02",
+        "folder": "MIERCOLES"
+      },
+      "jue03": {
+        "iso": "2026-12-03",
+        "folder": "JUEVES"
+      },
+      "vie04": {
+        "iso": "2026-12-04",
+        "folder": "VIERNES"
+      },
+      "sab05": {
+        "iso": "2026-12-05",
+        "folder": "SABADO"
+      },
+      "dom06": {
+        "iso": "2026-12-06",
+        "folder": "DOMINGO"
+      }
+    }
+  },
   "registroEntries": 0,
   "completedBaseline": {
     "lun30": {
@@ -31,30 +65,70 @@
     "DOMINGO-2115-noche09-ritual-confianza.mp4",
     "DOMINGO-2359-motivacional-paes.mp4"
   ],
-  "activeVideoCount": 2,
-  "activeVideoSizeMb": 9.7,
+  "activeVideoCount": 12,
+  "activeVideoSizeMb": 43,
+  "referenciadosFaltantes": [],
   "weekendReadiness": [
     {
       "iso": "2026-11-30",
-      "label": "Lunes 30 Noviembre",
+      "dayKey": "lun30",
+      "label": "Lunes 30",
       "status": "calibrado",
-      "summary": "13:00 Dominio Real (2 prohibiciones) · 21:00 Asíntota Vertical",
-      "assetCount": 8,
-      "notes": "Detectados 8 archivos calibrados en Publicar/"
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 14,
+      "notes": "Detectados 14 archivos calibrados en Publicar/"
     },
     {
       "iso": "2026-12-01",
-      "label": "Martes 1 Diciembre",
+      "dayKey": "mar01",
+      "label": "Martes 1",
+      "status": "calibrado",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 6,
+      "notes": "Detectados 6 archivos calibrados en Publicar/"
+    },
+    {
+      "iso": "2026-12-02",
+      "dayKey": "mie02",
+      "label": "Miércoles 2",
+      "status": "calibrado",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 12,
+      "notes": "Detectados 12 archivos calibrados en Publicar/"
+    },
+    {
+      "iso": "2026-12-03",
+      "dayKey": "jue03",
+      "label": "Jueves 3",
       "status": "pendiente_render",
-      "summary": "13:00 Cortes y Signo de f(x) · 21:00 Punto de Equilibrio",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-02",
-      "label": "Miércoles 2 Diciembre",
+      "iso": "2026-12-04",
+      "dayKey": "vie04",
+      "label": "Viernes 4",
       "status": "pendiente_render",
-      "summary": "13:00 Recorrido Exacto · 21:00 Inyectividad e Inversa",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-05",
+      "dayKey": "sab05",
+      "label": "Sábado 5",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-06",
+      "dayKey": "dom06",
+      "label": "Domingo 6",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     }
