@@ -670,7 +670,7 @@ export function GrillaCockpitClient({
         return items;
       });
     }),
-    ...backupVideos.filter((b) => isVideoQcPending(b.id, true)).map((b) => ({
+    ...backupVideos.filter((b) => isVideoQcPending(b.id, false)).map((b) => ({
       qcKey: b.id,
       dayKey: null as DayKey | null,
       title: `Comodín · ${b.status}`,
