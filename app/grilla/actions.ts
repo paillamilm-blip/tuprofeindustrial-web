@@ -35,11 +35,12 @@ export async function unlockGrillaAction(
   );
 
   const cookieStore = await cookies();
+  // path "/" para que /api/qc-state la reciba mismo-origin desde el celular.
   cookieStore.set(GRILLA_SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/grilla",
+    path: "/",
     maxAge: GRILLA_SESSION_TTL_SECONDS,
   });
 
@@ -53,7 +54,7 @@ export async function lockGrillaAction(): Promise<void> {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/grilla",
+    path: "/",
     maxAge: 0,
   });
   revalidatePath("/grilla");

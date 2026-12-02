@@ -1,19 +1,7 @@
 import { NextResponse } from "next/server";
+import { apiCorsHeaders, apiDenial } from "@/lib/grilla-api-guard";
 
 const REDIS_KEY = "tpi:grilla:qc_state_v1";
-
-function corsHeaders(origin: string | null): Record<string, string> {
-  const isAllowed =
-    origin === "https://tuprofeindustrial-web.vercel.app" ||
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin ?? "");
-  const allow = isAllowed && origin ? origin : "https://tuprofeindustrial-web.vercel.app";
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Private-Network": "true",
-  };
-}
 
 interface PersistedQcState {
   qcStatus?: Record<string, "pending" | "approved">;
@@ -110,12 +98,14 @@ async function writeDiskState(state: PersistedQcState): Promise<void> {
 export async function OPTIONS(req: Request) {
   return new NextResponse(null, {
     status: 204,
-    headers: corsHeaders(req.headers.get("origin")),
+    headers: apiCorsHeaders(req.headers.get("origin"), "GET, POST, OPTIONS"),
   });
 }
 
 export async function GET(req: Request) {
-  const headers = corsHeaders(req.headers.get("origin"));
+  const denied = apiDenial(req, "GET, POST, OPTIONS");
+  if (denied) return denied;
+  const headers = apiCorsHeaders(req.headers.get("origin"), "GET, POST, OPTIONS");
   const redis = getRedisCredentials();
   if (redis) {
     const data = await readRedisState(redis);
@@ -129,7 +119,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const headers = corsHeaders(req.headers.get("origin"));
+  const denied = apiDenial(req, "GET, POST, OPTIONS");
+  if (denied) return denied;
+  const headers = apiCorsHeaders(req.headers.get("origin"), "GET, POST, OPTIONS");
   try {
     const incoming = (await req.json()) as PersistedQcState;
     const redis = getRedisCredentials();

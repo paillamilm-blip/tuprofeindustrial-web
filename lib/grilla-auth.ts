@@ -37,6 +37,35 @@ export function createGrillaSessionToken(
   return `${payloadB64}.${sig}`;
 }
 
+/** Lee el valor de una cookie desde el header `Cookie` de una petición. */
+function cookieValue(cookieHeader: string | null, name: string): string | undefined {
+  if (!cookieHeader) return undefined;
+  for (const part of cookieHeader.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0 || part.slice(0, eq).trim() !== name) continue;
+    const raw = part.slice(eq + 1).trim();
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }
+  return undefined;
+}
+
+/** ¿La petición trae la cookie de sesión de /grilla firmada y vigente? */
+export function hasValidGrillaCookie(
+  cookieHeader: string | null,
+  pin: string,
+  extraSecret = ""
+): boolean {
+  return verifyGrillaSessionToken(
+    cookieValue(cookieHeader, GRILLA_SESSION_COOKIE),
+    pin,
+    extraSecret
+  );
+}
+
 /** Valida firma HMAC y expiración de la cookie de sesión de /grilla. */
 export function verifyGrillaSessionToken(
   token: string | undefined,

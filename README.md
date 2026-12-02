@@ -190,7 +190,7 @@ cp .env.example .env.local
 # Configura en .env.local: NEXT_PUBLIC_WHATSAPP_PHONE, GRILLA_PIN y GRILLA_SESSION_SECRET
 npm test
 npm run build
-npm run dev -- -H 127.0.0.1 --port 3000   # Puente local seguro (solo localhost, no expone la red Wi-Fi)
+npm run dev   # Puente local seguro: el script ya fuerza -H 127.0.0.1 --port 3000 (no expone la red Wi-Fi)
 ```
 
 ### Sincronización automática de Control de Calidad
@@ -198,3 +198,13 @@ Antes de hacer `git push` o correr `npm test`, el script `scripts/sync-qc-defaul
 
 ### Sincronía instantánea móvil ↔ Mac (Upstash Redis / Vercel KV)
 `/api/qc-state` usa automáticamente **Upstash Redis / Vercel KV** (capa gratuita) si existen `KV_REST_API_URL` + `KV_REST_API_TOKEN` (o `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`), y en local usa `.qc-local-state.json` como respaldo. Para activarlo en Vercel: **Project → Storage → Create Database → Upstash Redis** y redesplegar.
+
+### Candado de `/api/qc-state` y `/api/open-finder`
+`lib/grilla-api-guard.ts` es la única puerta de ambos:
+- **Origin:** se rechaza con `403` cualquier origen que no sea `tuprofeindustrial-web.vercel.app`, `localhost` o `127.0.0.1` (el CORS por sí solo no impide que la petición se ejecute).
+- **Sesión:** en Vercel (`process.env.VERCEL`) y con `GRILLA_PIN` definido, hay que llegar con la cookie firmada de `/grilla`; si no, `401`. La cookie se emite con `path: "/"` para que el cockpit del celular pueda escribir estado en Redis.
+- **Puente local:** en el `npm run dev` de tu Mac la cookie cross-site nunca llega desde la versión publicada, así que ahí manda el `-H 127.0.0.1` (solo tu máquina escucha) y el filtro de Origin. Nunca abras el dev server a la red.
+
+### Candado de `public/motor-assets/` (`proxy.ts`)
+Los MP4, portadas y láminas que el reproductor de Control de Calidad descarga viven en `public/motor-assets/`, así que Next los servía sin pedir nada: bastaba adivinar la URL. `proxy.ts` (la convención de Next 16 que reemplaza a `middleware.ts`, que ya está deprecada) corre solo sobre `/motor-assets/:path*` y responde `401` cuando el deploy está en Vercel con `GRILLA_PIN` y la petición no trae la sesión vigente. En local (`npm run dev`) el archivo pasa de largo porque no existen `VERCEL` ni `GRILLA_PIN`, así que el reproductor no se rompe. Ojo: `proxy` siempre corre en Node y **no** acepta `export const runtime`.
+
