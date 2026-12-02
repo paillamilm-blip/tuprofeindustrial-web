@@ -124,11 +124,18 @@ function getQcNotesSnapshot(): string {
 function syncStateToLocalBridge(payload: Record<string, unknown>): void {
   if (typeof window === "undefined") return;
   const body = JSON.stringify(payload);
-  fetch("http://127.0.0.1:3000/api/qc-state", {
+  fetch("/api/qc-state", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body,
   }).catch(() => {});
+  if (!window.location.hostname.includes("127.0.0.1") && window.location.hostname !== "localhost") {
+    fetch("http://127.0.0.1:3000/api/qc-state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    }).catch(() => {});
+  }
 }
 
 function subscribeClock(callback: () => void) {
@@ -478,53 +485,64 @@ export function GrillaCockpitClient({
 
   useEffect(() => {
     let cancelled = false;
-    fetch("http://127.0.0.1:3000/api/qc-state")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((disk) => {
-        if (cancelled || !disk) return;
-        let changed = false;
-        if (disk.qcStatus && Object.keys(disk.qcStatus).length > 0) {
-          const localRaw = getQcStatusSnapshot();
-          const localObj = JSON.parse(localRaw) as Record<string, "pending" | "approved">;
-          const merged = { ...disk.qcStatus, ...localObj };
-          const mergedStr = JSON.stringify(merged);
-          if (mergedStr !== localRaw) {
-            localStorage.setItem("tpi_grilla_qc_status_v1", mergedStr);
-            changed = true;
-          }
-        }
-        if (disk.qcNotes && Object.keys(disk.qcNotes).length > 0) {
-          const localRaw = getQcNotesSnapshot();
-          const localObj = JSON.parse(localRaw) as Record<string, string>;
-          const merged = { ...disk.qcNotes, ...localObj };
-          const mergedStr = JSON.stringify(merged);
-          if (mergedStr !== localRaw) {
-            localStorage.setItem("tpi_grilla_qc_notes_v1", mergedStr);
-            changed = true;
-          }
-        }
-        if (disk.completedByDay) {
-          for (const [dKey, dTasks] of Object.entries(
-            disk.completedByDay as Record<string, Record<string, boolean>>
-          )) {
-            const k = `tpi_tracking_${dKey}`;
-            const curRaw = localStorage.getItem(k);
-            const curObj = curRaw ? (JSON.parse(curRaw) as Record<string, boolean>) : {};
-            const merged = { ...dTasks, ...curObj };
+    const pullRemoteState = () => {
+      fetch("/api/qc-state", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((disk) => {
+          if (cancelled || !disk) return;
+          let changed = false;
+          if (disk.qcStatus && Object.keys(disk.qcStatus).length > 0) {
+            const localRaw = getQcStatusSnapshot();
+            const localObj = JSON.parse(localRaw) as Record<string, "pending" | "approved">;
+            const merged = { ...localObj, ...disk.qcStatus };
             const mergedStr = JSON.stringify(merged);
-            if (mergedStr !== curRaw) {
-              localStorage.setItem(k, mergedStr);
+            if (mergedStr !== localRaw) {
+              localStorage.setItem("tpi_grilla_qc_status_v1", mergedStr);
               changed = true;
             }
           }
-        }
-        if (changed) {
-          window.dispatchEvent(new Event("tpi-tracking-update"));
-        }
-      })
-      .catch(() => {});
+          if (disk.qcNotes && Object.keys(disk.qcNotes).length > 0) {
+            const localRaw = getQcNotesSnapshot();
+            const localObj = JSON.parse(localRaw) as Record<string, string>;
+            const merged = { ...localObj, ...disk.qcNotes };
+            const mergedStr = JSON.stringify(merged);
+            if (mergedStr !== localRaw) {
+              localStorage.setItem("tpi_grilla_qc_notes_v1", mergedStr);
+              changed = true;
+            }
+          }
+          if (disk.completedByDay) {
+            for (const [dKey, dTasks] of Object.entries(
+              disk.completedByDay as Record<string, Record<string, boolean>>
+            )) {
+              const k = `tpi_tracking_${dKey}`;
+              const curRaw = localStorage.getItem(k);
+              const curObj = curRaw ? (JSON.parse(curRaw) as Record<string, boolean>) : {};
+              const merged = { ...curObj, ...dTasks };
+              const mergedStr = JSON.stringify(merged);
+              if (mergedStr !== curRaw) {
+                localStorage.setItem(k, mergedStr);
+                changed = true;
+              }
+            }
+          }
+          if (changed) {
+            window.dispatchEvent(new Event("tpi-tracking-update"));
+          }
+        })
+        .catch(() => {});
+    };
+
+    pullRemoteState();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") pullRemoteState();
+    };
+    window.addEventListener("focus", pullRemoteState);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
+      window.removeEventListener("focus", pullRemoteState);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 

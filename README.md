@@ -195,3 +195,6 @@ npm run dev -- -H 127.0.0.1 --port 3000   # Puente local seguro (solo localhost,
 
 ### Sincronización automática de Control de Calidad
 Antes de hacer `git push` o correr `npm test`, el script `scripts/sync-qc-defaults.mjs` verifica `.qc-local-state.json` para que ningún video aprobado con `✅ Está listo` conserve `qcDefaultPending: true` en `app/grilla/grilla-data.ts`. Si alguno quedó pendiente, ejecuta `npm run sync-qc`.
+
+### Sincronía instantánea móvil ↔ Mac (Upstash Redis / Vercel KV)
+`/api/qc-state` usa automáticamente **Upstash Redis / Vercel KV** (capa gratuita) si existen `KV_REST_API_URL` + `KV_REST_API_TOKEN` (o `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`), y en local usa `.qc-local-state.json` como respaldo. Para activarlo en Vercel: **Project → Storage → Create Database → Upstash Redis** y redesplegar.
