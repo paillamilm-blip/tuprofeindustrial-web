@@ -690,7 +690,7 @@ export function GrillaCockpitClient({
   };
 
   const handleCopyPlatformText = async (
-    platform: "instagram" | "tiktok" | "facebook" | "pinned",
+    platform: "instagram" | "tiktok" | "facebook" | "whatsapp" | "pinned",
     block: VideoBlock
   ) => {
     const copies = block.mainAction.copies ?? [];
@@ -701,6 +701,8 @@ export function GrillaCockpitClient({
     const igCopy = copies.find((c) => c.key.endsWith("-ig")) ?? copies[0];
     const tkCopy = copies.find((c) => c.key.endsWith("-tk")) ?? copies[1] ?? igCopy;
     const pinCopy = copies[2];
+    const waActionCopy = block.associatedActions[0]?.copies?.[0]?.text;
+    const cleanTopic = block.title.replace(/^Video\s+/i, "").trim();
 
     let text = igCopy.text;
     let label = "Copy IG";
@@ -708,8 +710,26 @@ export function GrillaCockpitClient({
       text = tkCopy.text;
       label = "Copy TikTok";
     } else if (platform === "facebook") {
-      text = `${igCopy.text}\n\n🔗 Web oficial: https://tuprofeindustrial-web.vercel.app\n💬 WhatsApp tutorías: https://wa.me/56957936649`;
-      label = "Copy Facebook";
+      text = [
+        `👋 ¡Hola grupo! Les comparto este material corto sobre ${cleanTopic} para que no pierdan puntos en pruebas o certámenes:`,
+        "",
+        tkCopy.text.replace(/Creado con IA\..*$/i, "").trim(),
+        "",
+        "📌 Más guías y ejercicios paso a paso en: https://tuprofeindustrial-web.vercel.app",
+        "💬 Consultas o tutorías personalizadas por WhatsApp: https://wa.me/56957936649",
+      ].join("\n");
+      label = "Post Grupo FB";
+    } else if (platform === "whatsapp") {
+      text =
+        waActionCopy ??
+        [
+          `📐 *${cleanTopic}*`,
+          tkCopy.text.replace(/Creado con IA\..*$/i, "").replace(/#\S+/g, "").trim(),
+          "",
+          "🌐 Web: https://tuprofeindustrial-web.vercel.app",
+          "💬 Consultas / Tutorías: https://wa.me/56957936649",
+        ].join("\n");
+      label = "Mensaje Grupo WA";
     } else if (platform === "pinned") {
       if (!pinCopy) {
         showToast("⚠️ Sin comentario fijado");
@@ -1264,7 +1284,7 @@ export function GrillaCockpitClient({
   };
 
   return (
-    <div className="h-[100dvh] w-full max-w-md mx-auto bg-slate-100 text-slate-900 font-sans flex flex-col justify-between overflow-hidden antialiased select-none p-2.5 sm:p-3">
+    <div className="min-h-[100dvh] w-full max-w-md mx-auto bg-slate-100 text-slate-900 font-sans flex flex-col gap-2.5 antialiased p-2.5 sm:p-3 pb-6">
       {/* 1. CABECERA: IDENTIFICACIÓN, RELOJ Y SWITCH DE MANDO */}
       <header className="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-xs shrink-0 space-y-2">
         <div className="flex items-center justify-between gap-2">
@@ -1358,6 +1378,7 @@ export function GrillaCockpitClient({
                   type="button"
                   onClick={() => {
                     setDayOverride(key);
+                    setExpandedBlockId(null);
                     setViewMode("diario");
                   }}
                   className={`cursor-pointer touch-manipulation px-2 py-1 rounded-md text-[10px] font-black transition shrink-0 ${
@@ -1387,7 +1408,7 @@ export function GrillaCockpitClient({
 
       {/* 3. VISTA DIARIA: LISTADO PLEGABLE UNIFICADO */}
       {viewMode === "diario" ? (
-        <section className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+        <section className="shrink-0">
           <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden shadow-xs divide-y divide-slate-200">
             {/* CABECERA DEL LISTADO UNIFICADO */}
             <div className="px-3 py-2 bg-slate-50 flex items-center justify-between text-[10.5px] font-black text-slate-700 uppercase">
@@ -1659,10 +1680,23 @@ export function GrillaCockpitClient({
                           handleCopyPlatformText("facebook", block);
                         }}
                         className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-blue-700 active:scale-95 transition"
-                        title="Copiar en 1 clic el texto de Facebook (con links)"
+                        title="Copiar en 1 clic post para Grupos de Facebook"
                       >
                         <span>
                           {copiedKey === `${block.id}_quickcopy_facebook` ? "📘 FB ✓" : "📘 FB"}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopyPlatformText("whatsapp", block);
+                        }}
+                        className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-[#25D366] text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-[#1ebe5d] active:scale-95 transition"
+                        title="Copiar en 1 clic mensaje para Grupos de WhatsApp"
+                      >
+                        <span>
+                          {copiedKey === `${block.id}_quickcopy_whatsapp` ? "💬 WA ✓" : "💬 WA"}
                         </span>
                       </button>
                       {block.mainAction.copies && block.mainAction.copies[2] && (
@@ -2373,7 +2407,7 @@ export function GrillaCockpitClient({
         </section>
       ) : (
         /* 4. VISTA SEMANAL: MATRIZ DE TODA LA SEMANA INTERACTIVA */
-        <section className="flex-1 min-h-0 overflow-y-auto pr-0.5 space-y-2">
+        <section className="space-y-2">
           <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
             <span>Semana Funciones y Análisis (30 Nov – 6 Dic)</span>
             <span className="text-blue-700 font-bold">Toca un día para ver detalle</span>
@@ -2506,6 +2540,7 @@ export function GrillaCockpitClient({
                             type="button"
                             onClick={() => {
                               setDayOverride(row.key!);
+                              setExpandedBlockId(null);
                               setViewMode("diario");
                             }}
                             className="cursor-pointer touch-manipulation flex-1 min-h-[34px] px-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95"
