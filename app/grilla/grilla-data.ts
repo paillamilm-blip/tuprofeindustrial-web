@@ -612,32 +612,32 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
         role: "matias",
         title: "Video Funciones #3: Mito del Recorrido (Imagen) y Proyección al Eje Y",
         detail:
-          "Dual · IG: consola_mito (49.8s + Carrusel 9 láminas con Acertijo) | TikTok: pizarra_acrilica morado (33.6s ¿Sabías que...?).",
-        videoDownloadUrl: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4",
-        videoLabel: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.1 MB) + TikTok (2.7 MB)",
+          "Dual · IG: consola_mito (49.8s + Carrusel 9 láminas con Acertijo) | TikTok: pizarra_acrilica morado (34.4s ¿Sabías que...?).",
+        videoDownloadUrl: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4?v=2",
+        videoLabel: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.1 MB) + TikTok (2.9 MB)",
         assetPreview: {
-          url: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
-          downloadUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+          url: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
+          downloadUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
           name: "Portada Miércoles 13:00 IG",
         },
         dual: {
           ig: {
             theme: "consola_mito · Morado Contraste",
-            durationTarget: "49.8 s · Curious Circuitry + Outro 2 s",
-            visualFocus: "f(x) = x² + 3 con barrido vivo y proyección al eje Y [3, +∞[",
-            mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4",
+            durationTarget: "49.8 s · Tangente viva en V(2; 3) + Outro 2 s",
+            visualFocus: "f(x) = (x − 2)² + 3 proyectando V(2; 3) al eje Y [3, +∞[",
+            mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4?v=2",
             mp4Label: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.1 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
+            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
             finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-ig-mito-recorrido.mp4",
             qcDefaultPending: true,
           },
           tiktok: {
             theme: "pizarra_acrilica · Morado Alto Impacto",
-            durationTarget: "33.6 s · ¿Sabías que...? + Outro 1 s",
-            visualFocus: "Portada ¿SABÍAS QUE...? morada + x² + 3 sin negativos",
-            mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4",
-            mp4Label: "MIERCOLES-1300-tiktok-recorrido.mp4 (2.7 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg",
+            durationTarget: "34.4 s · ¿Sabías que...? + Outro 1 s",
+            visualFocus: "Portada ¿SABÍAS QUE...? morada + punto rebotando en V(2; 3)",
+            mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4?v=2",
+            mp4Label: "MIERCOLES-1300-tiktok-recorrido.mp4 (2.9 MB)",
+            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg?v=2",
             finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-tiktok-recorrido.mp4",
             qcDefaultPending: true,
           },
@@ -649,14 +649,14 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
             tone: "primary",
             text: `MITO: «Si el dominio es todo ℝ, entonces el recorrido también es todo ℝ» ❌🟣
 
-Mira qué pasa con f(x) = x² + 3 aunque no tenga raíz ni fracción:
-1️⃣ Todo cuadrado real cumple x² ≥ 0.
-2️⃣ Sumamos 3: x² + 3 ≥ 3  ➔  y ≥ 3.
-3️⃣ Al proyectar la parábola contra el eje Y, solo cubre desde 3 cerrado al infinito.
+Mira qué pasa con f(x) = (x − 2)² + 3 aunque no tenga raíz ni fracción:
+1️⃣ Todo cuadrado real cumple (x − 2)² ≥ 0.
+2️⃣ Sumamos 3: (x − 2)² + 3 ≥ 3  ➔  y ≥ 3.
+3️⃣ El vértice V(2; 3) proyecta su altura mínima al eje Y: de 3 al infinito.
 
 ✅ Recorrido exacto: Rec(f) = [3, +∞[.
 
-🧠 ACERTIJO (Lámina 8 del carrusel): ¿Cuál es el recorrido exacto de g(x) = −x² + 4? 👇
+🧠 ACERTIJO (Lámina 8 del carrusel): ¿Cuál es el recorrido exacto de g(x) = −(x − 1)² + 4? 👇
 💾 Guárdalo para tu certamen y envíame «TUTORÍA» por DM si quieres reforzar funciones.
 
 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
@@ -664,7 +664,7 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
           {
             key: "mie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Sabías que f(x) = x² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Como x² ≥ 0, su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −x² + 4? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
+            text: `¿Sabías que f(x) = (x − 2)² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Rebota en V(2; 3): su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −(x − 1)² + 4? 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
           },
           {
             key: "mie1300-pin",
