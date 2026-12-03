@@ -955,20 +955,36 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Dato Nocturno: Cancelación de Ruido y Funciones Impares en Acústica",
+        title: "Tiro Parabólico: ¿Por qué 45° no siempre le achunta al blanco? (35°)",
         detail:
-          "Dual · IG: consola_noche Blackprint (45s) | TikTok: pizarra_acrilica (24s Audífonos).",
-        videoLabel: "Pendiente de renderizar · Jueves 21:00 (Dual IG + TikTok)",
+          "Dual · IG: consola_pasos Cian (60.1s + Paso a paso ángulo θ) | TikTok: pizarra_acrilica Cian (54.3s · 24 ángulos).",
+        videoDownloadUrl: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4",
+        videoLabel: "JUEVES-2100-ig-angulo.mp4 (5.1 MB) + TikTok (4.4 MB)",
+        assetPreview: {
+          url: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
+          downloadUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
+          name: "Portada Jueves 21:00 IG",
+        },
         dual: {
           ig: {
-            theme: "consola_noche · Blackprint Ámbar",
-            durationTarget: "42–50 s · Acústica y Ondas",
-            visualFocus: "Onda f(t) y onda invertida −f(t) sumando silencio en consola oscura",
+            theme: "consola_pasos · Cian Ingeniería",
+            durationTarget: "60.1 s · Despeje arcsin + Outro 2 s",
+            visualFocus: "Trayectoria a 24 m/s hacia blanco a 55 m (34,68° ≈ 35°)",
+            mp4Url: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4",
+            mp4Label: "JUEVES-2100-ig-angulo.mp4 (5.1 MB)",
+            coverUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
+            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/2100_angulo/JUEVES-2100-ig-angulo.mp4",
+            qcDefaultPending: true,
           },
           tiktok: {
-            theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "20–26 s · ¿Sabías que...?",
-            visualFocus: "Dos ondas cancelándose en vivo sobre pizarra blanca en 0,5 s",
+            theme: "pizarra_acrilica · Cian Alto Impacto",
+            durationTarget: "54.3 s · Prueba de 24 ángulos + 35°",
+            visualFocus: "45° pasa de largo; barrido vivo hasta acertar en 35°",
+            mp4Url: "/motor-assets/videos/JUEVES-2100-tiktok-angulo.mp4",
+            mp4Label: "JUEVES-2100-tiktok-angulo.mp4 (4.4 MB)",
+            coverUrl: "/motor-assets/portadas/JUEVES-2100-tiktok-angulo.jpg",
+            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/2100_angulo/JUEVES-2100-tiktok-angulo.mp4",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -976,26 +992,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             key: "jue2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `Tus audífonos con cancelación de ruido usan álgebra de funciones cada milisegundo 🎧🌊
+            text: `¿Por qué 45° llega más lejos, pero NO le achunta al blanco? 🎯🚀
 
-Un micrófono externo mide la onda del motor del avión o del metro: f(t).
-En microsegundos, el procesador invierte su signo generando la función opuesta exacta: -f(t) (desfase de 180°).
+Si lanzas a 24 m/s hacia un blanco a 55 m, despejar sin(2θ) = d·g / v₀² te da el ángulo exacto al primer intento: 34,68° (≈ 35°), sin probar 24 tiros a ciegas.
 
-Cuando ambas ondas se encuentran en tu oído:
-f(t) + (-f(t)) = 0  ➔  Silencio por interferencia destructiva.
+👉 Hay otro ángulo que llega exactamente al mismo punto: ¿cuál es? Te leo abajo.
+📲 Envíale este tiro parabólico por DM a un compañero de Física o PAES y guárdalo para tu prueba.
+💬 Comenta «TUTORÍA» para entrenar Física y Cálculo por DM (o «FORMULARIO» por el PDF gratis).
 
-Matemática pura trabajando en tiempo real dentro de tu bolsillo.
-
-💬 ¿Sabías que el silencio activo se fabrica sumando dos ondas reales?
-📲 Mándaselo por DM a ese amigo fanático del audio o la ingeniería.
-💬 Comenta «TUTORÍA» para entrenar Matemática, Física e Ingeniería conmigo (o «FORMULARIO» por el PDF al DM).
-
-Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ondas`,
+Creado con IA. #tuprofeindustrial #fisica #tiroparabolico #paes #ingenieria`,
           },
           {
             key: "jue2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Cómo tus audífonos fabrican silencio usando f(t) + (-f(t)) = 0 🎧🌊 Álgebra de funciones e interferencia destructiva en tiempo real. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ciencia`,
+            text: `A 45° llegas más lejos, pero no le achuntas al blanco 🎯 Con 24 m/s y el blanco a 55 m, la pantalla prueba 24 ángulos y se queda con 35°. ¿Cuál es el otro ángulo que llega al mismo punto? 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #fisica #tiroparabolico #paes`,
           },
           {
             key: "jue2100-pin",
@@ -1027,6 +1037,26 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ondas`,
         coverUrl: "/motor-assets/portadas/JUEVES-1300-tiktok-paridad.jpg",
         coverName: "JUEVES-1300-tiktok-paridad.jpg",
       },
+      {
+        id: "vid-jue-2100-ig",
+        time: "21:00",
+        title: "IG Consola Pasos: Calcula el ángulo sin probar 24 tiros (35°)",
+        duration: "60.1s",
+        mp4Url: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4",
+        mp4Name: "JUEVES-2100-ig-angulo.mp4",
+        coverUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
+        coverName: "JUEVES-2100-ig-angulo.jpg",
+      },
+      {
+        id: "vid-jue-2100-tt",
+        time: "21:00",
+        title: "TikTok Cian: 45° no siempre le achunta (24 ángulos → 35°)",
+        duration: "54.3s",
+        mp4Url: "/motor-assets/videos/JUEVES-2100-tiktok-angulo.mp4",
+        mp4Name: "JUEVES-2100-tiktok-angulo.mp4",
+        coverUrl: "/motor-assets/portadas/JUEVES-2100-tiktok-angulo.jpg",
+        coverName: "JUEVES-2100-tiktok-angulo.jpg",
+      },
     ],
     carousels: [
       {
@@ -1052,6 +1082,20 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #funciones #ondas`,
         tag: "DM «TUTORÍA» 9:16",
         url: "/motor-assets/historias/jueves-1300-historia-02-clases.png",
         downloadName: "jueves-1300-historia-02-clases.png",
+      },
+      {
+        id: "st-jue-2100-1",
+        title: "21:00 Encuesta Tiro Parabólico (35° vs 45°)",
+        tag: "Encuesta 9:16",
+        url: "/motor-assets/historias/jueves-2100-historia-01-encuesta.png",
+        downloadName: "jueves-2100-historia-01-encuesta.png",
+      },
+      {
+        id: "st-jue-2100-2",
+        title: "21:00 Tiro Parabólico · Tutorías",
+        tag: "DM «TUTORÍA» 9:16",
+        url: "/motor-assets/historias/jueves-2100-historia-02-clases.png",
+        downloadName: "jueves-2100-historia-02-clases.png",
       },
     ],
   },
@@ -1484,6 +1528,46 @@ Creado con IA. #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
 };
 
 export const BACKUP_VIDEOS: BackupVideoItem[] = [
+  {
+    id: "backup-hooke-ig",
+    title: "Física · 3 Errores con la Ley de Hooke (IG)",
+    duration: "80.7 s",
+    theme: "consola_error",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Unidades en metros, extensión vs largo total y límite elástico (modelo elastoplástico).",
+    mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4",
+    mp4Name: "COMODIN-ig-hooke.mp4",
+    coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
+    coverName: "COMODIN-ig-hooke.jpg",
+    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-ig-ley-hooke.mp4",
+    copyText: `Estos 3 errores arruinan una cuenta correcta con la Ley de Hooke (F = k·x) ⚠️🧲
+
+1️⃣ Meter centímetros en lugar de metros.
+2️⃣ Usar el largo total en vez de la extensión Δx = 0,25 − 0,20 = 0,05 m.
+3️⃣ Ignorar el límite elástico (deformación permanente).
+
+👉 Dentro del límite: ¿qué fuerza corresponde a 8 cm de extensión con k = 200 N/m?
+📲 Mándaselo por DM a tu compañero de Física y guárdalo.
+💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus pruebas.
+
+Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
+  },
+  {
+    id: "backup-hooke-tt",
+    title: "Física · El Resorte de la Ley de Hooke (TikTok)",
+    duration: "82.0 s",
+    theme: "pizarra_acrilica",
+    status: "Inédito · Listo para publicar (TikTok)",
+    statusTone: "inedito",
+    note: "Pizarra acrílica blanca con resorte vivo y comparación antes/después del límite elástico.",
+    mp4Url: "/motor-assets/videos/COMODIN-tiktok-hooke.mp4",
+    mp4Name: "COMODIN-tiktok-hooke.mp4",
+    coverUrl: "/motor-assets/portadas/COMODIN-tiktok-hooke.jpg",
+    coverName: "COMODIN-tiktok-hooke.jpg",
+    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-tiktok-ley-hooke.mp4",
+    copyText: `Multiplicar bien no basta para usar la Ley de Hooke ⚠️🧲 Ojo con unidades (m), extensión (Δx) y límite elástico. ¿Qué fuerza da con 8 cm? 📲 Envíalo por DM a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
+  },
   {
     id: "backup-nocturno-01",
     title: "Dato Nocturno: ¿Por qué a⁰ = 1 y no da cero?",
