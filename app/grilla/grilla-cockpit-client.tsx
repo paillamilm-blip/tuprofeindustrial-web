@@ -49,7 +49,13 @@ import {
   resolvParejas,
   type TarjetaVideoPareja as TarjetaVideoParejaTipo,
 } from "@/lib/grilla-parejas";
+import {
+  compararColaRevision,
+  publicacionesPorQcKey,
+} from "@/lib/grilla-cola-revision";
 import { lockGrillaAction, openInFinderAction } from "./actions";
+
+const PUBLICACIONES_PAREJA = publicacionesPorQcKey();
 
 export interface QuoteItem {
   readonly key: string;
@@ -754,33 +760,43 @@ export function GrillaCockpitClient({
           dayKey: DayKey;
           title: string;
           subtitle: string;
+          titulo: string;
           mp4Url: string;
           coverUrl?: string;
           finderPath?: string;
+          publicacion: { isoFecha: string; hora: string } | null;
         }> = [];
         if (act.dual?.ig?.mp4Url && isVideoQcPending(`${act.id}_ig`, act.dual.ig.qcDefaultPending)) {
+          const qcKey = `${act.id}_ig`;
           items.push({
-            qcKey: `${act.id}_ig`,
+            qcKey,
             dayKey: dKey,
             title: `${day.shortLabel} ${act.time} · 📸 IG`,
             subtitle: act.title,
+            titulo: act.title,
             mp4Url: act.dual.ig.mp4Url,
             coverUrl: act.dual.ig.coverUrl,
             finderPath: act.dual.ig.finderPath,
+            publicacion:
+              PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time },
           });
         }
         if (
           act.dual?.tiktok?.mp4Url &&
           isVideoQcPending(`${act.id}_tt`, act.dual.tiktok.qcDefaultPending)
         ) {
+          const qcKey = `${act.id}_tt`;
           items.push({
-            qcKey: `${act.id}_tt`,
+            qcKey,
             dayKey: dKey,
             title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
             subtitle: act.title,
+            titulo: act.title,
             mp4Url: act.dual.tiktok.mp4Url,
             coverUrl: act.dual.tiktok.coverUrl,
             finderPath: act.dual.tiktok.finderPath,
+            publicacion:
+              PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time },
           });
         }
         return items;
@@ -793,11 +809,13 @@ export function GrillaCockpitClient({
       dayKey: null as DayKey | null,
       title: `Comodín · ${b.status}`,
       subtitle: b.title,
+      titulo: b.title,
       mp4Url: b.mp4Url,
       coverUrl: b.coverUrl,
       finderPath: b.finderPath,
+      publicacion: PUBLICACIONES_PAREJA.get(b.id) ?? null,
     })),
-  ];
+  ].sort(compararColaRevision);
 
   /* ── PAREJAS · calendario sugerido con las tarjetas de la grilla (fuente única) ── */
   const bloquesParejas = useMemo(
