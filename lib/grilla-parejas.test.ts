@@ -5,6 +5,8 @@ import path from "node:path";
 import {
   HORAS_POR_DEFECTO,
   PAREJAS_CALENDARIO,
+  lineaDePlan,
+  notaDeHoras,
   resolvParejas,
 } from "./grilla-parejas";
 import { BACKUP_VIDEOS, DAYS_DATA } from "../app/grilla/grilla-data";
@@ -57,6 +59,41 @@ describe("calendario de parejas (lib/grilla-parejas)", () => {
       assert.match(pareja.materia, /.+ · .+/);
       assert.doesNotMatch(pareja.porQue, /\$\s*\d{1,3}(?:\.\d{3}|k\b)/i);
     }
+  });
+
+  it("la nota de horas nombra el carril del repo en vez de una hora suelta", () => {
+    const bloques = resolvParejas({ daysData: DAYS_DATA, backupVideos: BACKUP_VIDEOS });
+    const conRepo = bloques.filter((b) => b.origenHoras === "repo");
+    assert.equal(conRepo.length, 1, "solo la Pareja 1 trae hora del repo");
+    const bloque = conRepo[0];
+    assert.equal(bloque.pareja, 1);
+    assert.equal(bloque.carrilRepo?.accionId, "jue-2100-video");
+    assert.equal(bloque.carrilRepo?.hora, bloque.horaIg);
+    assert.equal(bloque.carrilRepo?.diaLabel, "Jueves 03 Dic");
+
+    const nota = notaDeHoras(bloque);
+    assert.match(nota, /hora del carril del repo/i);
+    assert.doesNotMatch(nota, /^Horario del repo\b/);
+    assert.doesNotMatch(nota, /por defecto/i);
+    assert.ok(nota.includes("Jueves 03 Dic"), `no nombra el día del carril: ${nota}`);
+    assert.ok(nota.includes("21:00"), `no trae la hora del carril: ${nota}`);
+    // el día del calendario no se mueve: sigue martes 08
+    assert.equal(bloque.dia, "martes 08 Dic");
+    assert.ok(nota.includes(bloque.dia), `aclaración del día faltante: ${nota}`);
+
+    for (const defecto of bloques.filter((b) => b.origenHoras === "por-defecto")) {
+      assert.equal(defecto.carrilRepo, undefined, `pareja ${defecto.pareja} con carril falso`);
+      assert.match(notaDeHoras(defecto), /Horario por defecto: IG 12:00 · TikTok 19:00/);
+    }
+  });
+
+  it("la línea que se copia marca el carril, no una hora inventada", () => {
+    const bloques = resolvParejas({ daysData: DAYS_DATA, backupVideos: BACKUP_VIDEOS });
+    const lineaRepo = lineaDePlan(bloques.find((b) => b.pareja === 1)!);
+    assert.match(lineaRepo, /\[hora del carril del repo[^\]]*\]/i);
+    assert.ok(lineaRepo.includes("Jueves 03 Dic"), lineaRepo);
+    const lineaDefecto = lineaDePlan(bloques.find((b) => b.pareja === 3)!);
+    assert.match(lineaDefecto, /\[hora por defecto\]/);
   });
 
   it("usa las horas del repo cuando existen y las por defecto cuando no", () => {
@@ -177,5 +214,8 @@ describe("integración en la página", () => {
     assert.match(codigo, /resolvParejas\(/);
     assert.match(codigo, /Vista rápida/);
     assert.match(codigo, /isVideoQcPending\(\s*b\.id,\s*b\.qcDefaultPending\s*\)/);
+    // la nota de horas vive en el lib: la página la llama y no la escribe a mano
+    assert.match(codigo, /notaDeHoras\(bloque\)/);
+    assert.doesNotMatch(codigo, /Horario del repo \(ya está en el mando diario/);
   });
 });

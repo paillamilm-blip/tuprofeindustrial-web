@@ -45,6 +45,7 @@ import {
 import {
   contarParejasRevisadas,
   lineaDePlan,
+  notaDeHoras,
   resolvParejas,
   type TarjetaVideoPareja as TarjetaVideoParejaTipo,
 } from "@/lib/grilla-parejas";
@@ -2853,9 +2854,7 @@ export function GrillaCockpitClient({
                       {bloque.porQue}
                     </div>
                     <div className="text-[9.5px] font-bold text-slate-500">
-                      {bloque.origenHoras === "repo"
-                        ? "Horario del repo (ya está en el mando diario de la grilla)."
-                        : "Horario por defecto: IG 12:00 · TikTok 19:00 (el repo no tiene hora authored para esta pareja)."}
+                      {notaDeHoras(bloque)}
                     </div>
 
                     {/* TARJETAS: IG a la izquierda, TikTok a la derecha · se apilan si no caben */}

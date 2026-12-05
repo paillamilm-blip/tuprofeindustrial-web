@@ -33,6 +33,10 @@ export interface AccionDeGrilla {
 
 export interface DiaDeGrillaConAcciones {
   actions: AccionDeGrilla[];
+  /** Rótulo corto del día ("Jue"), tal como lo guarda la grilla. */
+  shortLabel?: string;
+  /** Rótulo completo del día ("Jueves 03 Dic"): es lo que se nombra en la nota de horas. */
+  fullLabel?: string;
 }
 
 export interface BackupDeGrilla {
@@ -201,8 +205,22 @@ export interface BloquePareja {
   horaIg: string;
   horaTt: string;
   origenHoras: "repo" | "por-defecto";
+  /** Carril del mando diario del que salió la hora; solo cuando origenHoras es "repo". */
+  carrilRepo?: CarrilRepo;
   porQue: string;
   tarjetas: TarjetaVideoPareja[];
+}
+
+/**
+ * Carril real de DAYS_DATA que aporta la hora. Se muestra en la página para que el 21:00
+ * de la Pareja 1 se lea como la hora de su carril (Jueves 03 Dic) y no como un horario
+ * inventado: el día del calendario es otro y queda dicho en la misma nota.
+ */
+export interface CarrilRepo {
+  accionId: string;
+  /** Rótulo completo del día del carril, leído de DAYS_DATA. */
+  diaLabel: string;
+  hora: string;
 }
 
 function primerSegmento(texto?: string): string {
@@ -279,6 +297,23 @@ function tarjetaDesdeRef(
   return null;
 }
 
+/** Carril de DAYS_DATA que aporta la hora de una pareja programada desde el repo. */
+function carrilDesdeRef(ref: string, fuente: FuentesGrilla): CarrilRepo | undefined {
+  const coincidencia = ref.match(/^accion:([^#]+)#/);
+  if (!coincidencia) return undefined;
+  const actionId = coincidencia[1];
+  for (const dia of Object.values(fuente.daysData)) {
+    const accion = dia.actions.find((a) => a.id === actionId);
+    if (!accion) continue;
+    return {
+      accionId: accion.id,
+      diaLabel: dia.fullLabel || dia.shortLabel || accion.id,
+      hora: accion.time,
+    };
+  }
+  return undefined;
+}
+
 /** Traduce el calendario a bloques listos para pintar, sin duplicar ningún metadato. */
 export function resolvParejas(fuente: FuentesGrilla): BloquePareja[] {
   return PAREJAS_CALENDARIO.map((pareja) => {
@@ -296,10 +331,24 @@ export function resolvParejas(fuente: FuentesGrilla): BloquePareja[] {
       horaIg: pareja.horaIg,
       horaTt: pareja.horaTt,
       origenHoras: pareja.origenHoras,
+      carrilRepo:
+        pareja.origenHoras === "repo" ? carrilDesdeRef(pareja.ig, fuente) : undefined,
       porQue: pareja.porQue,
       tarjetas,
     };
   });
+}
+
+/**
+ * Línea que aclara de dónde sale el horario del día. Cuando la hora viene del repo se
+ * nombra el carril concreto; cuando no, se dice que es el horario por defecto.
+ */
+export function notaDeHoras(bloque: BloquePareja): string {
+  if (bloque.origenHoras === "repo" && bloque.carrilRepo) {
+    const { diaLabel, hora } = bloque.carrilRepo;
+    return `Hora del carril del repo: ${diaLabel} · ${hora} en el mando diario (en el calendario esta pareja va ${bloque.dia}).`;
+  }
+  return `Horario por defecto: IG ${HORAS_POR_DEFECTO.ig} · TikTok ${HORAS_POR_DEFECTO.tiktok} (el repo no tiene hora authored para esta pareja).`;
 }
 
 /** Parejas cuyas dos tarjetas están aprobadas en Control de Calidad. */
@@ -319,6 +368,10 @@ export function lineaDePlan(bloque: BloquePareja): string {
     .map((t) => `${t.red}: ${t.titulo} (${t.duracion}, ${t.slug})`)
     .join(" · ");
   return `${bloque.dia} · Pareja ${bloque.pareja} (${bloque.materia}, molde ${bloque.molde}) · IG ${bloque.horaIg} / TikTok ${bloque.horaTt}${
-    bloque.origenHoras === "por-defecto" ? " [hora por defecto]" : " [hora del repo]"
+    bloque.origenHoras === "por-defecto"
+      ? " [hora por defecto]"
+      : bloque.carrilRepo
+        ? ` [hora del carril del repo: ${bloque.carrilRepo.diaLabel} ${bloque.carrilRepo.hora}]`
+        : " [hora del carril del repo]"
   } · ${detalle}`;
 }
