@@ -110,6 +110,10 @@ export interface BackupVideoItem {
   coverName?: string;
   finderPath?: string;
   copyText: string;
+  /** Peso del MP4 en MiB, medido sobre el archivo publicado (lo lee la vista de parejas). */
+  sizeMb?: number;
+  /** Entra por defecto a Control de Calidad igual que los carriles duales de DAYS_DATA. */
+  qcDefaultPending?: boolean;
 }
 
 export const SUPERPROF_URL =
@@ -1541,6 +1545,8 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
     coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
     coverName: "COMODIN-ig-hooke.jpg",
     finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-ig-ley-hooke.mp4",
+    sizeMb: 6.0,
+    qcDefaultPending: true,
     copyText: `Estos 3 errores arruinan una cuenta correcta con la Ley de Hooke (F = k·x) ⚠️🧲
 
 1️⃣ Meter centímetros en lugar de metros.
@@ -1566,6 +1572,8 @@ Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
     coverUrl: "/motor-assets/portadas/COMODIN-tiktok-hooke.jpg",
     coverName: "COMODIN-tiktok-hooke.jpg",
     finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-tiktok-ley-hooke.mp4",
+    sizeMb: 6.4,
+    qcDefaultPending: true,
     copyText: `Multiplicar bien no basta para usar la Ley de Hooke ⚠️🧲 Ojo con unidades (m), extensión (Δx) y límite elástico. ¿Qué fuerza da con 8 cm? 📲 Envíalo por DM a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
   },
   {
@@ -1613,6 +1621,176 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
 💬 Comenta «TUTORÍA» y te escribo al DM para reforzar tus ramos (o «FORMULARIO» por el PDF gratis).
 
 Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
+  },
+
+  /* ── PAREJAS 3 A 6 · renders 03-12 dic (calendario en lib/grilla-parejas.ts) ── */
+  {
+    id: "backup-pareja3-ig",
+    title: "Caen igual: 5 kg y 2 kg",
+    duration: "53.7 s",
+    theme: "consola_mito",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 3 · molde mito_realidad · Consola mito: 5 kg y 2 kg soltados desde 20 m llegan en 2,02 s. Copy armado con el gancho y el cierre del guion (esta pareja no tiene publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4",
+    mp4Name: "PAREJA3-IG-MITO-CAIDA.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+    coverName: "PAREJA3-IG-MITO-CAIDA.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja3-ig-mito-caida/pareja3-ig-mito-caida.mp4",
+    copyText: `¿Mito o verdad? Si pesa más, cae más rápido y llega antes. Los soltamos desde veinte metros, al mismo tiempo y sin empujar: en el vacío caen en 2,02 s los dos. El peso cambia la fuerza, no la caída.
+
+👉 Guarda este video para tu examen.
+
+Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
+    sizeMb: 3.9,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja3-tt",
+    title: "5 kg y 2 kg caen igual",
+    duration: "21.4 s",
+    theme: "pizarra_cuadriculada",
+    status: "Inédito · Listo para publicar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 3 · carrera A/B en pizarra cuadriculada: 21 s, cierra solo con la misma idea del reel. Copy del guion (sin publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4",
+    mp4Name: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
+    coverName: "PAREJA3-TIKTOK-CARRERA-AB.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja3-tiktok-carrera-ab/pareja3-tiktok-carrera-ab.mp4",
+    copyText: `¿Llega antes el de cinco kilos? Los soltamos desde veinte metros, a la vez. Casi todos apuestan por el pesado: los dos, en 2,02 segundos.
+
+👉 La cuenta completa, en el reel.
+
+Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
+    sizeMb: 2.1,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja4-ig",
+    title: "El cateto que falta: aquí se resta",
+    duration: "34.5 s",
+    theme: "consola_reto",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 4 · molde reto · Consola verde: hipotenusa 13 cm y cateto 5 cm → raíz de 144 = 12 cm. Copy del guion (sin publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4",
+    mp4Name: "PAREJA4-INSTAGRAM-CATETO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
+    coverName: "PAREJA4-INSTAGRAM-CATETO.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-instagram-cateto/pareja4-instagram-cateto.mp4",
+    copyText: `Con la hipotenusa conocida, el cateto no se suma. Hipotenusa 13 cm y un cateto de 5 cm: se despeja raíz de 13² − 5², raíz de 144, y el otro cateto mide 12 cm.
+
+👉 Guárdalo para practicar.
+
+Creado con IA. #tuprofeindustrial #matematicas #paes #calculomental`,
+    sizeMb: 2.8,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja4-tt",
+    title: "Reto de cinco segundos: el cateto",
+    duration: "26.0 s",
+    theme: "pizarra_acrilica",
+    status: "Inédito · Listo para publicar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 4 · reto de 26 s en pizarra acrílica: resta y raíz, resultado 4 cm. Copy del guion (sin publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4",
+    mp4Name: "PAREJA4-TIKTOK-CATETO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA4-TIKTOK-CATETO.jpg",
+    coverName: "PAREJA4-TIKTOK-CATETO.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-tiktok-cateto/pareja4-tiktok-cateto.mp4",
+    copyText: `¿Cuánto mide el cateto? Primero un ejemplo: resta y saca raíz. Cuatro centímetros.
+
+👉 Guárdalo para practicar.
+
+Creado con IA. #tuprofeindustrial #matematicas #paes #calculomental`,
+    sizeMb: 1.6,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja5-ig",
+    title: "DATO NOCTURNO: ¿Por qué 1/0 rompe todo?",
+    duration: "55.0 s",
+    theme: "consola_noche",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 5 · molde dato_nocturno · Kit de publicación generado por el motor (publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA5-IG-DIVIDIR-POR-CERO.mp4",
+    mp4Name: "PAREJA5-IG-DIVIDIR-POR-CERO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA5-IG-DIVIDIR-POR-CERO.jpg",
+    coverName: "PAREJA5-IG-DIVIDIR-POR-CERO.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5-ig-dividir-por-cero/pareja5-ig-dividir-por-cero.mp4",
+    copyText: `En el Dato Nocturno de hoy: por qué 1/0 no es infinito sino una operación sin inversa. Dividir es multiplicar al revés, y ningún número multiplicado por cero da uno. Con la curva y = 1/x y la conexión con controladores que leen cero.
+
+✍️ Ahora tú: ¿Y cuánto da (−1)/0? ¿Se va a −∞ o tampoco existe?
+
+¿Lo resolviste igual? 👇
+
+Creado con IA. #tuprofeindustrial #datosnocturnos #calculo #ingenieria #matematicas`,
+    sizeMb: 4.3,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja5-tt",
+    title: "DATO: ¿Por qué 1/0 no es infinito?",
+    duration: "32.7 s",
+    theme: "pizarra_cuadriculada_ambar",
+    status: "Inédito · Listo para publicar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 5 · dato corto en pizarra cuadriculada ámbar · Kit de publicación del motor (publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA5-TIKTOK-SABIAS-QUE.mp4",
+    mp4Name: "PAREJA5-TIKTOK-SABIAS-QUE.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA5-TIKTOK-SABIAS-QUE.jpg",
+    coverName: "PAREJA5-TIKTOK-SABIAS-QUE.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5-tiktok-sabias-que/pareja5-tiktok-sabias-que.mp4",
+    copyText: `¿Por qué 1/0 no es infinito? Dato de Cálculo.
+
+Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
+    sizeMb: 3.0,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja6-ig",
+    title: "NADIE TE ENSEÑÓ: el % se puede invertir",
+    duration: "40.0 s",
+    theme: "pizarra_acrilica",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 6 · molde nadie_te_enseno · Pizarra acrílica: 16% de 50 = 50% de 16 = 8 · Kit del motor (publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+    mp4Name: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+    coverName: "PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja6-ig-nadie-te-enseno/pareja6-ig-nadie-te-enseno.mp4",
+    copyText: `El 16% de 50 se calcula en tres segundos si le das la vuelta: a% de b es lo mismo que b% de a, así que basta con la mitad de 16. El atajo que no enseñan en la sala y que en la PAES ahorra un cálculo por alternativa.
+
+✍️ Ahora tú: ¿Cuánto es el 18% de 50, mentalmente?
+
+¿Con qué porcentaje te conviene invertir la cuenta? 👇
+
+Creado con IA. #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
+    sizeMb: 3.5,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja6-tt",
+    title: "32 POR 11 SIN LÁPIZ",
+    duration: "58.1 s",
+    theme: "pizarra_cuadriculada",
+    status: "Inédito · Listo para publicar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 6 · pizarra cuadriculada con zoom: separa, suma y mete al medio (352) · Kit del motor (publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
+    mp4Name: "PAREJA6-TIKTOK-ZOOM.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
+    coverName: "PAREJA6-TIKTOK-ZOOM.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja6-tiktok-zoom/pareja6-tiktok-zoom.mp4",
+    copyText: `32 × 11 sin lápiz: separa, suma y mete al medio ⚡ ¿Con qué número lo probaste primero? 👇
+
+Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
+    sizeMb: 4.9,
+    qcDefaultPending: true,
   },
 ];
 

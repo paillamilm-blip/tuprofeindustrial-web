@@ -42,6 +42,12 @@ import {
   rangoCorto,
   rangoLargo,
 } from "@/lib/grilla-week";
+import {
+  contarParejasRevisadas,
+  lineaDePlan,
+  resolvParejas,
+  type TarjetaVideoPareja as TarjetaVideoParejaTipo,
+} from "@/lib/grilla-parejas";
 import { lockGrillaAction, openInFinderAction } from "./actions";
 
 export interface QuoteItem {
@@ -233,6 +239,78 @@ export const getSubproductExactTimes = (slot: string) => {
     wa: "21:30",
   };
 };
+
+/** Tarjeta de video de una pareja: portada, red, título, duración/tamaño, slug y «Pasa». */
+function TarjetaVideoPareja({
+  tarjeta,
+  aprobado,
+  conNotas,
+  onPasa,
+  onVistaRapida,
+}: {
+  tarjeta: TarjetaVideoParejaTipo;
+  aprobado: boolean;
+  conNotas: boolean;
+  onPasa: (pasa: boolean) => void;
+  onVistaRapida: () => void;
+}) {
+  return (
+    <div
+      className={`rounded-xl border bg-white p-1.5 space-y-1.5 shadow-2xs ${
+        aprobado ? "border-emerald-300" : "border-slate-200"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onVistaRapida}
+        aria-label={`Vista rápida de ${tarjeta.titulo}`}
+        className="cursor-pointer touch-manipulation relative block w-full aspect-[9/16] max-h-44 rounded-lg overflow-hidden bg-slate-900 active:scale-[0.98] transition"
+      >
+        {tarjeta.portadaUrl ? (
+          <Image
+            src={tarjeta.portadaUrl}
+            alt=""
+            fill
+            unoptimized
+            className="object-cover"
+          />
+        ) : null}
+        <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-black text-white">
+          {tarjeta.red === "Instagram" ? "📸 IG" : "🎵 TikTok"}
+        </span>
+        <span className="absolute inset-x-1 bottom-1 rounded-md bg-black/70 py-1 text-center text-[9.5px] font-black uppercase tracking-wide text-white">
+          Ver video
+        </span>
+      </button>
+
+      <div className="text-[11px] font-black leading-tight text-slate-900">{tarjeta.titulo}</div>
+      <div className="text-[9.5px] font-bold text-slate-500">
+        {tarjeta.duracion}
+        {tarjeta.tamanoMb > 0 ? ` · ${tarjeta.tamanoMb} MB` : ""}
+      </div>
+      <div className="font-mono text-[9px] leading-tight text-slate-400 break-all">
+        {tarjeta.slug}
+      </div>
+
+      <label className="flex items-center gap-1.5 pt-1 border-t border-slate-100 cursor-pointer touch-manipulation">
+        <input
+          type="checkbox"
+          checked={aprobado}
+          onChange={(event) => onPasa(event.target.checked)}
+          className="w-4 h-4 shrink-0 accent-emerald-600"
+        />
+        <span className="text-[10px] font-black text-slate-800">Pasa</span>
+        <span
+          className={`ml-auto text-[9px] font-black text-right ${
+            aprobado ? "text-emerald-700" : "text-amber-700"
+          }`}
+        >
+          {aprobado ? "Aprobado" : conNotas ? "✏️ Con correcciones" : "Pendiente de revisión"}
+        </span>
+      </label>
+    </div>
+  );
+}
 
 export function GrillaCockpitClient({
   daysData,
@@ -686,7 +764,9 @@ export function GrillaCockpitClient({
         return items;
       });
     }),
-    ...backupVideos.filter((b) => isVideoQcPending(b.id, false)).map((b) => ({
+    ...backupVideos
+      .filter((b) => isVideoQcPending(b.id, b.qcDefaultPending))
+      .map((b) => ({
       qcKey: b.id,
       dayKey: null as DayKey | null,
       title: `Comodín · ${b.status}`,
@@ -696,6 +776,28 @@ export function GrillaCockpitClient({
       finderPath: b.finderPath,
     })),
   ];
+
+  /* ── PAREJAS · calendario sugerido con las tarjetas de la grilla (fuente única) ── */
+  const bloquesParejas = useMemo(
+    () =>
+      resolvParejas({
+        daysData: daysData as unknown as Parameters<typeof resolvParejas>[0]["daysData"],
+        backupVideos: backupVideos as unknown as Parameters<
+          typeof resolvParejas
+        >[0]["backupVideos"],
+      }),
+    [daysData, backupVideos]
+  );
+  const parejaRevisada = (qcKey: string): boolean => qcStatusMap[qcKey] === "approved";
+  const parejasRevisadas = contarParejasRevisadas(bloquesParejas, parejaRevisada);
+  const [quickView, setQuickView] = useState<{
+    qcKey: string;
+    titulo: string;
+    red: string;
+    mp4Url: string;
+    portadaUrl?: string;
+    finderPath?: string;
+  } | null>(null);
 
   const showQcPanel = qcPanelManual ?? pendingQcVideos.length > 0;
   const setShowQcPanel = (val: boolean | ((prev: boolean) => boolean)) => {
@@ -791,7 +893,7 @@ export function GrillaCockpitClient({
       });
     }),
     ...backupVideos.map((b) => {
-      const inQc = isVideoQcPending(b.id, false);
+      const inQc = isVideoQcPending(b.id, b.qcDefaultPending);
       const isUploaded = Boolean(
         completedMap[`${b.id}-ig`] ||
           completedMap[`${b.id}-tt`] ||
@@ -2698,8 +2800,202 @@ export function GrillaCockpitClient({
               );
             })}
           </div>
+          {/* 4B. PAREJAS · UNA PAREJA POR DÍA (6 A 11 DIC), TARJETAS IG + TIKTOK */}
+          <div className="pt-1.5 space-y-2">
+            <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
+              <span>Parejas · 6 a 11 Dic</span>
+              <span className="text-emerald-700 font-bold">
+                {parejasRevisadas}/6 parejas con «Pasa»
+              </span>
+            </div>
+
+            {bloquesParejas.map((bloque) => {
+              const esHoy = bloque.isoFecha === santiagoNow.isoDate;
+              return (
+                <div
+                  key={`pareja-${bloque.pareja}`}
+                  className={`rounded-2xl border-2 overflow-hidden shadow-xs ${
+                    esHoy ? "border-blue-300 bg-blue-50/60" : "border-slate-200 bg-white"
+                  }`}
+                >
+                  {/* ENCABEZADO DE DÍA: fecha, pareja, horario IG/TikTok */}
+                  <div className="p-2.5 flex items-center justify-between gap-2 border-b border-slate-200/70">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-xs font-black">{bloque.dia}</span>
+                        <span className="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-slate-900 text-white">
+                          Pareja {bloque.pareja} · {bloque.nombre}
+                        </span>
+                        {esHoy ? (
+                          <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-blue-600 text-white">
+                            HOY
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="text-[10px] opacity-90 truncate mt-0.5 font-medium">
+                        {bloque.materia} · molde {bloque.molde}
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right leading-tight">
+                      <div className="font-mono text-[10px] font-black text-slate-800">
+                        📸 {bloque.horaIg}
+                      </div>
+                      <div className="font-mono text-[10px] font-black text-slate-800">
+                        🎵 {bloque.horaTt}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-2 space-y-2">
+                    {/* RECOMENDACIÓN: por qué ese día y en este orden */}
+                    <div className="text-[10px] font-medium text-slate-700 leading-snug bg-slate-50 border border-slate-200 rounded-lg p-2">
+                      <span className="font-black text-blue-700">Por qué: </span>
+                      {bloque.porQue}
+                    </div>
+                    <div className="text-[9.5px] font-bold text-slate-500">
+                      {bloque.origenHoras === "repo"
+                        ? "Horario del repo (ya está en el mando diario de la grilla)."
+                        : "Horario por defecto: IG 12:00 · TikTok 19:00 (el repo no tiene hora authored para esta pareja)."}
+                    </div>
+
+                    {/* TARJETAS: IG a la izquierda, TikTok a la derecha · se apilan si no caben */}
+                    <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+                      {bloque.tarjetas.map((tarjeta) => (
+                        <TarjetaVideoPareja
+                          key={tarjeta.qcKey}
+                          tarjeta={tarjeta}
+                          aprobado={parejaRevisada(tarjeta.qcKey)}
+                          conNotas={(qcNotesMap[tarjeta.qcKey] ?? "").trim().length > 0}
+                          onPasa={(pasa) =>
+                            setVideoQcState(tarjeta.qcKey, pasa ? "approved" : "pending")
+                          }
+                          onVistaRapida={() =>
+                            setQuickView({
+                              qcKey: tarjeta.qcKey,
+                              titulo: `${bloque.dia} · Pareja ${bloque.pareja} · ${tarjeta.red}`,
+                              red: tarjeta.red,
+                              mp4Url: tarjeta.mp4Url,
+                              portadaUrl: tarjeta.portadaUrl,
+                              finderPath: tarjeta.finderPath,
+                            })
+                          }
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(`plan_pareja_${bloque.pareja}`, lineaDePlan(bloque))
+                      }
+                      className="cursor-pointer touch-manipulation w-full min-h-[34px] px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-black text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95"
+                    >
+                      <Copy className="w-3.5 h-3.5 text-slate-600" />
+                      <span>
+                        {copiedKey === `plan_pareja_${bloque.pareja}`
+                          ? "¡Plan copiado! Pégalo donde quieras ✓"
+                          : "Copiar plan de esta pareja"}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </section>
       )}
+
+      {/* VISTA RÁPIDA DE UNA PAREJA (SUPERPUESTA, SIN SALIR DE LA PÁGINA) */}
+      {quickView ? (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in"
+          onClick={() => setQuickView(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="bg-white rounded-2xl w-full max-w-sm max-h-[92dvh] overflow-y-auto p-2.5 space-y-2 shadow-lg"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono font-black text-amber-800">
+                  Vista rápida · {quickView.red}
+                </div>
+                <div className="font-black text-slate-900 leading-tight">{quickView.titulo}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuickView(null)}
+                className="cursor-pointer touch-manipulation w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center shrink-0"
+                aria-label="Cerrar vista rápida"
+              >
+                <X className="w-4 h-4 text-slate-700" />
+              </button>
+            </div>
+
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={quickView.portadaUrl}
+              src={quickView.mp4Url}
+              className="w-full max-h-[52dvh] rounded-lg bg-black object-contain border border-slate-200"
+            />
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setVideoQcState(quickView.qcKey, "approved");
+                  setQuickView(null);
+                }}
+                className="cursor-pointer touch-manipulation flex-1 min-h-[38px] px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95"
+              >
+                <Check className="w-4 h-4 stroke-[3]" />
+                <span>Pasa</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setVideoQcState(quickView.qcKey, "pending")}
+                className="cursor-pointer touch-manipulation flex-1 min-h-[38px] px-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95"
+              >
+                <RefreshCw className="w-4 h-4" />
+                <span>No pasa</span>
+              </button>
+            </div>
+
+            <div className="space-y-1.5 pt-1 border-t border-slate-100">
+              <textarea
+                rows={2}
+                value={qcNotesMap[quickView.qcKey] ?? ""}
+                onChange={(event) => updateQcNote(quickView.qcKey, event.target.value)}
+                placeholder="Escribe aquí las correcciones mientras ves el video..."
+                className="w-full rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 resize-y"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopyQcNote(quickView.qcKey, quickView.titulo, quickView.finderPath)
+                }
+                className="cursor-pointer touch-manipulation w-full py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1.5"
+              >
+                <Copy className="w-3 h-3" />
+                <span>
+                  {copiedKey === `qcnote_${quickView.qcKey}`
+                    ? "¡Correcciones copiadas! Pégalas en el chat ✓"
+                    : "Copiar comentarios para corregir"}
+                </span>
+              </button>
+            </div>
+
+            <div className="text-[9.5px] font-bold text-slate-500 leading-snug">
+              La marca se guarda en este teléfono y se refleja en Control de Calidad y en el
+              mando del día.
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* 3B. INVENTARIO DE VIDEOS (ARRIBA DE CONTROL DE CALIDAD) */}
       <div className="shrink-0 space-y-2">

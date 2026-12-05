@@ -1,0 +1,324 @@
+/**
+ * Calendario de parejas de la grilla móvil.
+ *
+ * Fuente única de datos: este módulo solo guarda la programación (día, horario, molde y el
+ * porqué de la recomendación) y referencias a los videos que ya viven en
+ * `app/grilla/grilla-data.ts` (carriles `dual` de DAYS_DATA o entradas de BACKUP_VIDEOS).
+ * Nunca copia duración, tamaño ni URL: eso se resuelve desde la grilla.
+ */
+
+export type RedKey = "ig" | "tiktok";
+
+/** Horas de publicación cuando el repo no tiene una hora authored para esa pareja. */
+export const HORAS_POR_DEFECTO: { ig: string; tiktok: string } = {
+  ig: "12:00",
+  tiktok: "19:00",
+};
+
+export interface PistaDeGrilla {
+  theme: string;
+  durationTarget?: string;
+  mp4Url?: string;
+  mp4Label?: string;
+  coverUrl?: string;
+  finderPath?: string;
+}
+
+export interface AccionDeGrilla {
+  id: string;
+  time: string;
+  title: string;
+  dual?: { ig?: PistaDeGrilla; tiktok?: PistaDeGrilla };
+}
+
+export interface DiaDeGrillaConAcciones {
+  actions: AccionDeGrilla[];
+}
+
+export interface BackupDeGrilla {
+  id: string;
+  title: string;
+  duration: string;
+  theme: string;
+  status: string;
+  mp4Url: string;
+  mp4Name: string;
+  sizeMb?: number;
+  coverUrl?: string;
+  finderPath?: string;
+  qcDefaultPending?: boolean;
+}
+
+export interface FuentesGrilla {
+  daysData: Record<string, DiaDeGrillaConAcciones>;
+  backupVideos: BackupDeGrilla[];
+}
+
+export interface ParejaCalendario {
+  pareja: number;
+  /** Nombre corto del tema común de la pareja. */
+  nombre: string;
+  /** Materia y eje, tal como se revisó con el usuario. */
+  materia: string;
+  /** Molde narrativo del motor (el que eligió el experto en moldes). */
+  molde: string;
+  isoFecha: string;
+  /** Rótulo del día, en el mismo formato que usa la grilla. */
+  dia: string;
+  horaIg: string;
+  horaTt: string;
+  /** "repo" = la hora ya existe en DAYS_DATA · "por-defecto" = 12:00 / 19:00. */
+  origenHoras: "repo" | "por-defecto";
+  /** Recomendación de 1-2 líneas: por qué ese día y en ese orden. */
+  porQue: string;
+  /** Referencia a la fuente: "accion:<id>#ig|tiktok" o "backup:<id>". */
+  ig: string;
+  tiktok: string;
+}
+
+export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
+  {
+    pareja: 3,
+    nombre: "Caída",
+    materia: "Física · Caída libre",
+    molde: "mito_realidad",
+    isoFecha: "2026-12-06",
+    dia: "domingo 06 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "El gancho se entiende sin sonido: dos pesos y una pregunta. El Instagram explica el mito y el TikTok de 21 s lo cierra con la misma idea, sin depender del otro video. Va primero porque no pide contexto.",
+    ig: "backup:backup-pareja3-ig",
+    tiktok: "backup:backup-pareja3-tt",
+  },
+  {
+    pareja: 4,
+    nombre: "Cateto",
+    materia: "Matemática · Pitágoras",
+    molde: "reto",
+    isoFecha: "2026-12-07",
+    dia: "lunes 07 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "Formato corto y concreto para el segundo día: 34,5 s en Instagram y 26 s en TikTok. El reto del cateto se resuelve con una resta y cambia de materia respecto del mito de caída, sin repetir molde.",
+    ig: "backup:backup-pareja4-ig",
+    tiktok: "backup:backup-pareja4-tt",
+  },
+  {
+    pareja: 1,
+    nombre: "Ángulo",
+    materia: "Física · Ángulo",
+    molde: "pov",
+    isoFecha: "2026-12-08",
+    dia: "martes 08 Dic",
+    horaIg: "21:00",
+    horaTt: "21:00",
+    origenHoras: "repo",
+    porQue:
+      "Vuelve a física con una habilidad de examen: el Instagram ordena el procedimiento y el TikTok muestra el tiro que da en el blanco. Es el más útil para guardar antes de una prueba y no se parece a los dos anteriores.",
+    ig: "accion:jue-2100-video#ig",
+    tiktok: "accion:jue-2100-video#tiktok",
+  },
+  {
+    pareja: 5,
+    nombre: "1/0",
+    materia: "Matemática · 1/0",
+    molde: "dato_nocturno",
+    isoFecha: "2026-12-09",
+    dia: "miércoles 09 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "La curiosidad funciona a mitad de semana y cambia el tono tras dos días de ejercicios. El Instagram abre la paradoja y el TikTok responde rápido; el molde dato_nocturno no se parece a ninguno de los anteriores.",
+    ig: "backup:backup-pareja5-ig",
+    tiktok: "backup:backup-pareja5-tt",
+  },
+  {
+    pareja: 2,
+    nombre: "Resorte",
+    materia: "Física · Ley de Hooke",
+    molde: "tres_errores",
+    isoFecha: "2026-12-10",
+    dia: "jueves 10 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "Es el más guardable para estudiar, pero también el más largo: 80,7 s y 82 s. Va después de los formatos cortos para no competir contra ellos y con tiempo para revisar el ritmo del TikTok.",
+    ig: "backup:backup-hooke-ig",
+    tiktok: "backup:backup-hooke-tt",
+  },
+  {
+    pareja: 6,
+    nombre: "Porcentaje",
+    materia: "Matemática · Porcentaje",
+    molde: "nadie_te_enseno",
+    isoFecha: "2026-12-11",
+    dia: "viernes 11 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "Se deja para el final porque es la pareja menos pareja: el Instagram habla del porcentaje invertido y el TikTok de 32 por 11. Si se publica, conviene ajustar el título o el cierre para que ambos prometan la misma idea.",
+    ig: "backup:backup-pareja6-ig",
+    tiktok: "backup:backup-pareja6-tt",
+  },
+];
+
+export interface TarjetaVideoPareja {
+  /** Referencia original dentro de la fuente de la grilla. */
+  ref: string;
+  /** Clave del store de Control de Calidad: coincide con la de la grilla y el panel. */
+  qcKey: string;
+  red: "Instagram" | "TikTok";
+  redKey: RedKey;
+  titulo: string;
+  /** Texto tal como lo guarda la grilla, recortado a la duración. */
+  duracion: string;
+  tamanoMb: number;
+  /** Nombre del archivo MP4, sin extensión. */
+  slug: string;
+  mp4Url: string;
+  portadaUrl?: string;
+  finderPath?: string;
+  /** Tema del carril, ya validado por el blindaje Grilla ↔ Motor. */
+  theme: string;
+  /** true si el video además tiene su bloque en el mando diario de la grilla. */
+  enMandoDiario: boolean;
+}
+
+export interface BloquePareja {
+  pareja: number;
+  nombre: string;
+  materia: string;
+  molde: string;
+  isoFecha: string;
+  dia: string;
+  horaIg: string;
+  horaTt: string;
+  origenHoras: "repo" | "por-defecto";
+  porQue: string;
+  tarjetas: TarjetaVideoPareja[];
+}
+
+function primerSegmento(texto?: string): string {
+  const inicio = (texto ?? "").split("·")[0].trim();
+  return inicio;
+}
+
+function extraerMegabytes(...candidatos: (string | number | undefined)[]): number {
+  for (const valor of candidatos) {
+    if (typeof valor === "number" && valor > 0) return valor;
+    const coincidencia = String(valor ?? "").match(/\(?\s*(\d+(?:[.,]\d+)?)\s*MB\s*\)?/i);
+    if (coincidencia) return Number(coincidencia[1].replace(",", "."));
+  }
+  return 0;
+}
+
+function slugDesdeUrl(url: string): string {
+  const limpio = url.split("?")[0];
+  const nombre = limpio.split("/").pop() ?? limpio;
+  return nombre.replace(/\.mp4$/i, "");
+}
+
+function tarjetaDesdeRef(
+  ref: string,
+  redKey: RedKey,
+  fuente: FuentesGrilla
+): TarjetaVideoPareja | null {
+  const red: "Instagram" | "TikTok" = redKey === "ig" ? "Instagram" : "TikTok";
+
+  if (ref.startsWith("backup:")) {
+    const item = fuente.backupVideos.find((b) => b.id === ref.slice(7));
+    if (!item) return null;
+    return {
+      ref,
+      qcKey: item.id,
+      red,
+      redKey,
+      titulo: item.title,
+      duracion: item.duration,
+      tamanoMb: extraerMegabytes(item.sizeMb, item.mp4Name, item.title),
+      slug: slugDesdeUrl(item.mp4Url),
+      mp4Url: item.mp4Url,
+      portadaUrl: item.coverUrl,
+      finderPath: item.finderPath,
+      theme: item.theme,
+      enMandoDiario: false,
+    };
+  }
+
+  const coincidencia = ref.match(/^accion:([^#]+)#(ig|tiktok)$/);
+  if (!coincidencia) return null;
+  const [, actionId, canal] = coincidencia;
+  const lane = canal === "ig" ? "ig" : "tiktok";
+  for (const dia of Object.values(fuente.daysData)) {
+    const accion = dia.actions.find((a) => a.id === actionId);
+    const pista = accion?.dual?.[lane];
+    if (!accion || !pista?.mp4Url) continue;
+    return {
+      ref,
+      qcKey: `${accion.id}_${canal === "ig" ? "ig" : "tt"}`,
+      red,
+      redKey,
+      titulo: accion.title,
+      duracion: primerSegmento(pista.durationTarget) || accion.time,
+      tamanoMb: extraerMegabytes(pista.mp4Label),
+      slug: slugDesdeUrl(pista.mp4Url),
+      mp4Url: pista.mp4Url,
+      portadaUrl: pista.coverUrl,
+      finderPath: pista.finderPath,
+      theme: pista.theme,
+      enMandoDiario: true,
+    };
+  }
+  return null;
+}
+
+/** Traduce el calendario a bloques listos para pintar, sin duplicar ningún metadato. */
+export function resolvParejas(fuente: FuentesGrilla): BloquePareja[] {
+  return PAREJAS_CALENDARIO.map((pareja) => {
+    const tarjetas = [
+      tarjetaDesdeRef(pareja.ig, "ig", fuente),
+      tarjetaDesdeRef(pareja.tiktok, "tiktok", fuente),
+    ].filter((t): t is TarjetaVideoPareja => Boolean(t));
+    return {
+      pareja: pareja.pareja,
+      nombre: pareja.nombre,
+      materia: pareja.materia,
+      molde: pareja.molde,
+      isoFecha: pareja.isoFecha,
+      dia: pareja.dia,
+      horaIg: pareja.horaIg,
+      horaTt: pareja.horaTt,
+      origenHoras: pareja.origenHoras,
+      porQue: pareja.porQue,
+      tarjetas,
+    };
+  });
+}
+
+/** Parejas cuyas dos tarjetas están aprobadas en Control de Calidad. */
+export function contarParejasRevisadas(
+  bloques: readonly BloquePareja[],
+  estaAprobado: (qcKey: string) => boolean
+): number {
+  return bloques.filter(
+    (bloque) =>
+      bloque.tarjetas.length > 0 && bloque.tarjetas.every((t) => estaAprobado(t.qcKey))
+  ).length;
+}
+
+/** Texto breve para compartir o copiar el plan de un día. */
+export function lineaDePlan(bloque: BloquePareja): string {
+  const detalle = bloque.tarjetas
+    .map((t) => `${t.red}: ${t.titulo} (${t.duracion}, ${t.slug})`)
+    .join(" · ");
+  return `${bloque.dia} · Pareja ${bloque.pareja} (${bloque.materia}, molde ${bloque.molde}) · IG ${bloque.horaIg} / TikTok ${bloque.horaTt}${
+    bloque.origenHoras === "por-defecto" ? " [hora por defecto]" : " [hora del repo]"
+  } · ${detalle}`;
+}
