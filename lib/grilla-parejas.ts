@@ -9,10 +9,10 @@
 
 export type RedKey = "ig" | "tiktok";
 
-/** Horas de publicación cuando el repo no tiene una hora authored para esa pareja. */
+/** Ventana de la estrategia B: Reel al mediodía, TikTok corto al atardecer. */
 export const HORAS_POR_DEFECTO: { ig: string; tiktok: string } = {
-  ig: "12:00",
-  tiktok: "19:00",
+  ig: "11:00",
+  tiktok: "18:00",
 };
 
 export interface PistaDeGrilla {
@@ -51,6 +51,8 @@ export interface BackupDeGrilla {
   coverUrl?: string;
   finderPath?: string;
   qcDefaultPending?: boolean;
+  /** true = el tema está decidido pero la pieza todavía no se ha renderizado. */
+  pendiente?: boolean;
 }
 
 export interface FuentesGrilla {
@@ -71,7 +73,7 @@ export interface ParejaCalendario {
   dia: string;
   horaIg: string;
   horaTt: string;
-  /** "repo" = la hora ya existe en DAYS_DATA · "por-defecto" = 12:00 / 19:00. */
+  /** "repo" = la hora ya existe en DAYS_DATA · "por-defecto" = 11:00 / 18:00. */
   origenHoras: "repo" | "por-defecto";
   /** Recomendación de 1-2 líneas: por qué ese día y en ese orden. */
   porQue: string;
@@ -128,18 +130,18 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
   },
   {
     pareja: 5,
-    nombre: "1/0",
-    materia: "Matemática · 1/0",
-    molde: "dato_nocturno",
+    nombre: "Continuidad",
+    materia: "Cálculo · Límites laterales",
+    molde: "por_definir",
     isoFecha: "2026-12-09",
     dia: "miércoles 09 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "La curiosidad funciona a mitad de semana y cambia el tono tras dos días de ejercicios. El Instagram abre la paradoja y el TikTok responde rápido; el molde dato_nocturno no se parece a ninguno de los anteriores.",
-    ig: "backup:backup-pareja5-ig",
-    tiktok: "backup:backup-pareja5-tt",
+      "Reemplaza la pareja de 1/0, que ya se publicó. El tema se eligió contigo, pero todavía no tiene guion ni render: hasta que exista la pieza, ambas redes quedan marcadas como pendientes y no como publicadas.",
+    ig: "backup:backup-pareja5r-ig",
+    tiktok: "backup:backup-pareja5r-tt",
   },
   {
     pareja: 2,
@@ -152,7 +154,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "Es el más guardable para estudiar, pero también el más largo: 80,7 s y 82 s. Va después de los formatos cortos para no competir contra ellos y con tiempo para revisar el ritmo del TikTok.",
+      "Es el más guardable para estudiar, pero también el más largo: 80,7 s y 82 s, fuera de la ventana corta de TikTok. Va después de los formatos breves para no competir contra ellos y queda anotado para recortar si se quiere cumplir la estrategia B.",
     ig: "backup:backup-hooke-ig",
     tiktok: "backup:backup-hooke-tt",
   },
@@ -167,9 +169,39 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "Se deja para el final porque es la pareja menos pareja: el Instagram habla del porcentaje invertido y el TikTok de 32 por 11. Si se publica, conviene ajustar el título o el cierre para que ambos prometan la misma idea.",
+      "Se deja casi al final porque es la pareja menos pareja: el Instagram habla del porcentaje invertido y el TikTok de 32 por 11. Si se publica, conviene ajustar el título o el cierre para que ambos prometan la misma idea; el TikTok de 58,1 s también pide recorte.",
     ig: "backup:backup-pareja6-ig",
     tiktok: "backup:backup-pareja6-tt",
+  },
+  {
+    pareja: 7,
+    nombre: "Paridad",
+    materia: "Matemática · Paridad de funciones",
+    molde: "mito_realidad",
+    isoFecha: "2026-12-12",
+    dia: "sábado 12 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "El Instagram ya está renderizado (45 s) y abre el mito de que toda función es par o impar. El TikTok corto todavía no existe, así que ese carril queda pendiente de render y no se marca como publicado.",
+    ig: "backup:backup-pareja7-ig",
+    tiktok: "backup:backup-pareja7-tt",
+  },
+  {
+    pareja: 8,
+    nombre: "Signo",
+    materia: "Matemática · Signo de una función",
+    molde: "dato_nocturno",
+    isoFecha: "2026-12-13",
+    dia: "domingo 13 Dic",
+    horaIg: HORAS_POR_DEFECTO.ig,
+    horaTt: HORAS_POR_DEFECTO.tiktok,
+    origenHoras: "por-defecto",
+    porQue:
+      "Cierra la semana con el signo de una función: el Instagram de 42,7 s ya está renderizado y el TikTok corto falta. La pieza aporta un tema nuevo y no repite nada de lo ya publicado.",
+    ig: "backup:backup-pareja8-ig",
+    tiktok: "backup:backup-pareja8-tt",
   },
 ];
 
@@ -193,6 +225,8 @@ export interface TarjetaVideoPareja {
   theme: string;
   /** true si el video además tiene su bloque en el mando diario de la grilla. */
   enMandoDiario: boolean;
+  /** true = tema decidido, pieza aún sin render; no hay MP4 ni portada que abrir. */
+  pendiente?: boolean;
 }
 
 export interface BloquePareja {
@@ -267,6 +301,7 @@ function tarjetaDesdeRef(
       finderPath: item.finderPath,
       theme: item.theme,
       enMandoDiario: false,
+      pendiente: item.pendiente === true,
     };
   }
 
@@ -358,14 +393,19 @@ export function contarParejasRevisadas(
 ): number {
   return bloques.filter(
     (bloque) =>
-      bloque.tarjetas.length > 0 && bloque.tarjetas.every((t) => estaAprobado(t.qcKey))
+      bloque.tarjetas.length > 0 &&
+      bloque.tarjetas.every((t) => !t.pendiente && estaAprobado(t.qcKey))
   ).length;
 }
 
 /** Texto breve para compartir o copiar el plan de un día. */
 export function lineaDePlan(bloque: BloquePareja): string {
   const detalle = bloque.tarjetas
-    .map((t) => `${t.red}: ${t.titulo} (${t.duracion}, ${t.slug})`)
+    .map((t) =>
+      t.pendiente
+        ? `${t.red}: pendiente de render`
+        : `${t.red}: ${t.titulo} (${t.duracion}, ${t.slug})`
+    )
     .join(" · ");
   return `${bloque.dia} · Pareja ${bloque.pareja} (${bloque.materia}, molde ${bloque.molde}) · IG ${bloque.horaIg} / TikTok ${bloque.horaTt}${
     bloque.origenHoras === "por-defecto"

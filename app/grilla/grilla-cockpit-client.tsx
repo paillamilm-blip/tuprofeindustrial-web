@@ -255,6 +255,27 @@ function TarjetaVideoPareja({
   onPasa: (pasa: boolean) => void;
   onVistaRapida: () => void;
 }) {
+  if (tarjeta.pendiente) {
+    return (
+      <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/60 p-1.5 space-y-1.5">
+        <div className="relative flex w-full aspect-[9/16] max-h-44 items-center justify-center rounded-lg bg-amber-100/70 px-2 text-center">
+          <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-black text-white">
+            {tarjeta.red === "Instagram" ? "📸 IG" : "🎵 TikTok"}
+          </span>
+          <span className="text-[11px] font-black leading-tight text-amber-800">
+            ⏳ Pendiente
+            <br />
+            de render
+          </span>
+        </div>
+        <div className="text-[11px] font-black leading-tight text-slate-900">{tarjeta.titulo}</div>
+        <div className="text-[9.5px] font-bold text-slate-500">{tarjeta.duracion}</div>
+        <div className="text-[9px] font-bold leading-tight text-amber-800">
+          No se publica hasta que exista el MP4.
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={`rounded-xl border bg-white p-1.5 space-y-1.5 shadow-2xs ${
@@ -2801,12 +2822,12 @@ export function GrillaCockpitClient({
               );
             })}
           </div>
-          {/* 4B. PAREJAS · UNA PAREJA POR DÍA (6 A 11 DIC), TARJETAS IG + TIKTOK */}
+          {/* 4B. PAREJAS · UNA PAREJA POR DÍA (6 A 13 DIC), TARJETAS IG + TIKTOK */}
           <div className="pt-1.5 space-y-2">
             <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
-              <span>Parejas · 6 a 11 Dic</span>
+              <span>Parejas · 6 a 13 Dic</span>
               <span className="text-emerald-700 font-bold">
-                {parejasRevisadas}/6 parejas con «Pasa»
+                {parejasRevisadas}/{bloquesParejas.length} parejas con «Pasa»
               </span>
             </div>
 

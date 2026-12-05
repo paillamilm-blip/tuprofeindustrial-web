@@ -17,7 +17,7 @@ const MES_ES = [
   "Jul", "Ago", "Sep", "Oct", "Nov", "Dic",
 ];
 
-/** Fechas del calendario: una pareja por día empezando el domingo 6 dic 2026. */
+/** Fechas del calendario: una pareja por día, del domingo 6 al domingo 13 dic 2026. */
 const FECHAS_ESPERADAS = [
   "2026-12-06",
   "2026-12-07",
@@ -25,18 +25,20 @@ const FECHAS_ESPERADAS = [
   "2026-12-09",
   "2026-12-10",
   "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
 ];
 
 describe("calendario de parejas (lib/grilla-parejas)", () => {
-  it("cubre seis parejas consecutivas desde el 6 de diciembre", () => {
-    assert.equal(PAREJAS_CALENDARIO.length, 6);
+  it("cubre ocho parejas consecutivas del 6 al 13 de diciembre", () => {
+    assert.equal(PAREJAS_CALENDARIO.length, 8);
     assert.deepEqual(
       PAREJAS_CALENDARIO.map((p) => p.isoFecha),
       FECHAS_ESPERADAS
     );
     assert.deepEqual(
       [...PAREJAS_CALENDARIO.map((p) => p.pareja)].sort((a, b) => a - b),
-      [1, 2, 3, 4, 5, 6]
+      [1, 2, 3, 4, 5, 6, 7, 8]
     );
   });
 
@@ -83,7 +85,7 @@ describe("calendario de parejas (lib/grilla-parejas)", () => {
 
     for (const defecto of bloques.filter((b) => b.origenHoras === "por-defecto")) {
       assert.equal(defecto.carrilRepo, undefined, `pareja ${defecto.pareja} con carril falso`);
-      assert.match(notaDeHoras(defecto), /Horario por defecto: IG 12:00 · TikTok 19:00/);
+      assert.match(notaDeHoras(defecto), /Horario por defecto: IG 11:00 · TikTok 18:00/);
     }
   });
 
@@ -118,26 +120,32 @@ describe("calendario de parejas (lib/grilla-parejas)", () => {
 describe("resolución de tarjetas desde la fuente de la grilla", () => {
   const bloques = resolvParejas({ daysData: DAYS_DATA, backupVideos: BACKUP_VIDEOS });
 
-  it("produce doce tarjetas, dos por pareja, Instagram primero", () => {
-    assert.equal(bloques.length, 6);
+  it("produce dieciséis tarjetas, dos por pareja, Instagram primero", () => {
+    assert.equal(bloques.length, 8);
     for (const bloque of bloques) {
       assert.equal(bloque.tarjetas.length, 2);
       assert.equal(bloque.tarjetas[0].red, "Instagram");
       assert.equal(bloque.tarjetas[1].red, "TikTok");
     }
-    assert.equal(bloques.flatMap((b) => b.tarjetas).length, 12);
+    assert.equal(bloques.flatMap((b) => b.tarjetas).length, 16);
   });
 
   it("los qcKey coinciden con los que ya usa Control de Calidad", () => {
     const qcKeys = bloques.flatMap((b) => b.tarjetas.map((t) => t.qcKey));
-    assert.equal(new Set(qcKeys).size, 12, `qcKey duplicado: ${qcKeys.join(", ")}`);
+    assert.equal(new Set(qcKeys).size, 16, `qcKey duplicado: ${qcKeys.join(", ")}`);
     const pareja1 = bloques.find((b) => b.pareja === 1)!;
     assert.equal(pareja1.tarjetas[0].qcKey, "jue-2100-video_ig");
     assert.equal(pareja1.tarjetas[1].qcKey, "jue-2100-video_tt");
   });
 
-  it("cada tarjeta apunta a un MP4 y una portada servibles", () => {
+  it("cada tarjeta renderizada apunta a un MP4 y una portada servibles", () => {
     for (const tarjeta of bloques.flatMap((b) => b.tarjetas)) {
+      if (tarjeta.pendiente) {
+        assert.equal(tarjeta.mp4Url, "", `${tarjeta.ref} pendiente no debe tener MP4`);
+        assert.equal(tarjeta.portadaUrl, undefined, `${tarjeta.ref} pendiente no debe tener portada`);
+        assert.equal(tarjeta.duracion, "—");
+        continue;
+      }
       assert.match(tarjeta.mp4Url, /^\/motor-assets\/videos\/.+\.mp4$/);
       assert.match(tarjeta.portadaUrl ?? "", /^\/motor-assets\/portadas\/.+\.jpg$/);
       assert.match(tarjeta.duracion, /^\d+(?:[.,]\d+)? s$/);
@@ -187,15 +195,29 @@ describe("resolución de tarjetas desde la fuente de la grilla", () => {
     }
   });
 
-  it("las doce entradas entran al panel de Control de Calidad", () => {
+  it("las entradas renderizadas entran a QC y las pendientes no se publican", () => {
     const backupsNuevos = BACKUP_VIDEOS.filter((b) => b.id.startsWith("backup-pareja"));
-    assert.equal(backupsNuevos.length, 8);
-    for (const item of backupsNuevos) {
+    assert.equal(backupsNuevos.length, 12);
+    const renderizadas = backupsNuevos.filter((item) => !item.pendiente);
+    const pendientes = backupsNuevos.filter((item) => item.pendiente);
+    assert.equal(renderizadas.length, 8, "P3, P4, P6 y las dos IG institucionales");
+    assert.equal(pendientes.length, 4, "P5r IG/TT y los TikTok de P7/P8");
+    for (const item of renderizadas) {
       assert.equal(item.qcDefaultPending, true, `${item.id} no entra a QC`);
-      assert.equal(item.statusTone, "inedito");
-      assert.match(item.finderPath ?? "", /salida\//);
+      assert.match(item.mp4Url, /^\/motor-assets\/videos\/.+\.mp4$/);
       assert.doesNotMatch(item.copyText, /\$\s*\d{1,3}(?:\.\d{3}|k\b)/i);
       assert.equal(item.copyText.includes("clases particulares"), false);
+      if (item.id.startsWith("backup-pareja7") || item.id.startsWith("backup-pareja8")) {
+        assert.match(item.finderPath ?? "", /Institucion_6_Estilos/);
+      } else {
+        assert.match(item.finderPath ?? "", /salida\//);
+      }
+    }
+    for (const item of pendientes) {
+      assert.notEqual(item.qcDefaultPending, true, `${item.id} no debe entrar a QC sin MP4`);
+      assert.equal(item.mp4Url, "", `${item.id} pendiente con MP4`);
+      assert.equal(item.copyText, "");
+      assert.equal(item.pendiente, true);
     }
     for (const id of ["backup-hooke-ig", "backup-hooke-tt"]) {
       const comodin = BACKUP_VIDEOS.find((b) => b.id === id);

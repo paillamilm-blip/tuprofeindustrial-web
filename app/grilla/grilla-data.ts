@@ -114,6 +114,8 @@ export interface BackupVideoItem {
   sizeMb?: number;
   /** Entra por defecto a Control de Calidad igual que los carriles duales de DAYS_DATA. */
   qcDefaultPending?: boolean;
+  /** true = tema decidido pero la pieza todavía no se ha renderizado (sin MP4 ni portada). */
+  pendiente?: boolean;
 }
 
 export const SUPERPROF_URL =
@@ -1709,48 +1711,6 @@ Creado con IA. #tuprofeindustrial #matematicas #paes #calculomental`,
     qcDefaultPending: true,
   },
   {
-    id: "backup-pareja5-ig",
-    title: "DATO NOCTURNO: ¿Por qué 1/0 rompe todo?",
-    duration: "55.0 s",
-    theme: "consola_noche",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 5 · molde dato_nocturno · Kit de publicación generado por el motor (publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA5-IG-DIVIDIR-POR-CERO.mp4",
-    mp4Name: "PAREJA5-IG-DIVIDIR-POR-CERO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA5-IG-DIVIDIR-POR-CERO.jpg",
-    coverName: "PAREJA5-IG-DIVIDIR-POR-CERO.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5-ig-dividir-por-cero/pareja5-ig-dividir-por-cero.mp4",
-    copyText: `En el Dato Nocturno de hoy: por qué 1/0 no es infinito sino una operación sin inversa. Dividir es multiplicar al revés, y ningún número multiplicado por cero da uno. Con la curva y = 1/x y la conexión con controladores que leen cero.
-
-✍️ Ahora tú: ¿Y cuánto da (−1)/0? ¿Se va a −∞ o tampoco existe?
-
-¿Lo resolviste igual? 👇
-
-Creado con IA. #tuprofeindustrial #datosnocturnos #calculo #ingenieria #matematicas`,
-    sizeMb: 4.3,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja5-tt",
-    title: "DATO: ¿Por qué 1/0 no es infinito?",
-    duration: "32.7 s",
-    theme: "pizarra_cuadriculada_ambar",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 5 · dato corto en pizarra cuadriculada ámbar · Kit de publicación del motor (publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA5-TIKTOK-SABIAS-QUE.mp4",
-    mp4Name: "PAREJA5-TIKTOK-SABIAS-QUE.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA5-TIKTOK-SABIAS-QUE.jpg",
-    coverName: "PAREJA5-TIKTOK-SABIAS-QUE.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5-tiktok-sabias-que/pareja5-tiktok-sabias-que.mp4",
-    copyText: `¿Por qué 1/0 no es infinito? Dato de Cálculo.
-
-Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
-    sizeMb: 3.0,
-    qcDefaultPending: true,
-  },
-  {
     id: "backup-pareja6-ig",
     title: "NADIE TE ENSEÑÓ: el % se puede invertir",
     duration: "40.0 s",
@@ -1791,6 +1751,96 @@ Creado con IA. #tuprofeindustrial #nadieteenseno #matematicas #paes #calculoment
 Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
     sizeMb: 4.9,
     qcDefaultPending: true,
+  },
+
+  /* ── PAREJA 5R · reemplazo de 1/0 (09 dic) · pendiente de guion y render ── */
+  {
+    id: "backup-pareja5r-ig",
+    title: "Continuidad y límites laterales (IG)",
+    duration: "—",
+    theme: "consola_pasos",
+    status: "Pendiente de render (IG)",
+    statusTone: "parcial",
+    note: "Reemplazo de la pareja 1/0, ya publicada. Tema aprobado contigo; todavía no hay guion ni render, así que no entra a Control de Calidad.",
+    mp4Url: "",
+    mp4Name: "",
+    copyText: "",
+    pendiente: true,
+  },
+  {
+    id: "backup-pareja5r-tt",
+    title: "Continuidad y límites laterales (TikTok)",
+    duration: "—",
+    theme: "consola_pasos",
+    status: "Pendiente de render (TikTok)",
+    statusTone: "parcial",
+    note: "Mismo tema que el carril IG. Falta el guion y el corte corto de 20–30 s; no entra a Control de Calidad.",
+    mp4Url: "",
+    mp4Name: "",
+    copyText: "",
+    pendiente: true,
+  },
+
+  /* ── PAREJAS 7 Y 8 · institucionales (12 y 13 dic) ── */
+  {
+    id: "backup-pareja7-ig",
+    title: "MITO: ¿toda función es par o impar?",
+    duration: "45.0 s",
+    theme: "consola_mito",
+    status: "Inédito · Render listo, falta copy (IG)",
+    statusTone: "parcial",
+    note: "Pareja 7 · render institucional inst-04 (1080×1920, 45 s). El guion no trae copy de publicación, así que la tarjeta queda en QC pendiente y sin texto para publicar.",
+    mp4Url: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
+    mp4Name: "PAREJA7-IG-MITO-PARIDAD.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
+    coverName: "PAREJA7-IG-MITO-PARIDAD.jpg",
+    finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-04-mito-paridad.mp4",
+    copyText: "",
+    sizeMb: 3.4,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja7-tt",
+    title: "MITO: par o impar (TikTok)",
+    duration: "—",
+    theme: "consola_mito",
+    status: "Pendiente de render (TikTok)",
+    statusTone: "parcial",
+    note: "Falta el corte corto de 20–30 s con la misma idea del mito. No entra a Control de Calidad hasta que exista el MP4.",
+    mp4Url: "",
+    mp4Name: "",
+    copyText: "",
+    pendiente: true,
+  },
+  {
+    id: "backup-pareja8-ig",
+    title: "Signo de una función: ¿positiva o negativa?",
+    duration: "42.7 s",
+    theme: "consola_noche",
+    status: "Inédito · Render listo, falta copy (IG)",
+    statusTone: "parcial",
+    note: "Pareja 8 · render institucional inst-06 (1080×1920, 42,7 s). El guion no trae copy de publicación, así que la tarjeta queda en QC pendiente y sin texto para publicar.",
+    mp4Url: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
+    mp4Name: "PAREJA8-IG-SIGNO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
+    coverName: "PAREJA8-IG-SIGNO.jpg",
+    finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-06-noche-signo.mp4",
+    copyText: "",
+    sizeMb: 3.6,
+    qcDefaultPending: true,
+  },
+  {
+    id: "backup-pareja8-tt",
+    title: "Signo de una función (TikTok)",
+    duration: "—",
+    theme: "consola_noche",
+    status: "Pendiente de render (TikTok)",
+    statusTone: "parcial",
+    note: "Falta el corte corto de 20–30 s sobre el signo. No entra a Control de Calidad hasta que exista el MP4.",
+    mp4Url: "",
+    mp4Name: "",
+    copyText: "",
+    pendiente: true,
   },
 ];
 
