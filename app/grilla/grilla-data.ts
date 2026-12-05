@@ -1753,32 +1753,50 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
     qcDefaultPending: true,
   },
 
-  /* ── PAREJA 5R · reemplazo de 1/0 (09 dic) · pendiente de guion y render ── */
+  /* ── PAREJA 5R · reemplazo de 1/0 (09 dic) · renders del 05 dic ── */
   {
     id: "backup-pareja5r-ig",
-    title: "Continuidad y límites laterales (IG)",
-    duration: "—",
+    title: "Continuidad: ¿cuándo se rompe una función?",
+    duration: "44.3 s",
     theme: "consola_pasos",
-    status: "Pendiente de render (IG)",
-    statusTone: "parcial",
-    note: "Reemplazo de la pareja 1/0, ya publicada. Tema aprobado contigo; todavía no hay guion ni render, así que no entra a Control de Calidad.",
-    mp4Url: "",
-    mp4Name: "",
-    copyText: "",
-    pendiente: true,
+    status: "Inédito · Por revisar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 5R · render de continuidad en consola paso a paso (1080×1920, 44,3 s). Reemplaza la pareja 1/0 ya publicada; entra a Control de Calidad sin aprobar.",
+    mp4Url: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
+    mp4Name: "PAREJA5R-IG-CONTINUIDAD.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
+    coverName: "PAREJA5R-IG-CONTINUIDAD.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5r-ig-continuidad/pareja5r-ig-continuidad/pareja5r-ig-continuidad.mp4",
+    copyText: `Cómo saber si una función es continua en un punto: valor, límite y límites laterales que coinciden. Con f(x) = (x² − 4)/(x − 2), el límite en x = 2 vale 4 pero f(2) no existe: es una discontinuidad evitable. Contenido creado con IA y voz sintética.
+
+✍️ Ahora tú: ¿Y en f(x) = 1/(x − 1), qué pasa en x = 1?
+
+¿Lo resolviste igual? 👇
+
+#tuprofeindustrial #continuidad #limites #calculo #ingenieria`,
+    sizeMb: 4.0,
+    qcDefaultPending: true,
   },
   {
     id: "backup-pareja5r-tt",
-    title: "Continuidad y límites laterales (TikTok)",
-    duration: "—",
+    title: "El hueco que rompe la gráfica",
+    duration: "21.1 s",
     theme: "consola_pasos",
-    status: "Pendiente de render (TikTok)",
-    statusTone: "parcial",
-    note: "Mismo tema que el carril IG. Falta el guion y el corte corto de 20–30 s; no entra a Control de Calidad.",
-    mp4Url: "",
-    mp4Name: "",
-    copyText: "",
-    pendiente: true,
+    status: "Inédito · Por revisar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 5R · corte TikTok de continuidad en consola paso a paso (1080×1920, 21,1 s). Entra a Control de Calidad sin aprobar.",
+    mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+    mp4Name: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
+    coverName: "PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5r-tiktok-continuidad/pareja5r-tiktok-continuidad/pareja5r-tiktok-continuidad.mp4",
+    copyText: `El hueco que rompe la gráfica: continuidad en un punto ¿Y si definimos f(2) = 4? Cuéntame en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #continuidad #limites #calculo`,
+    sizeMb: 1.9,
+    qcDefaultPending: true,
   },
 
   /* ── PAREJAS 7 Y 8 · institucionales (12 y 13 dic) ── */
@@ -1801,16 +1819,24 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
   },
   {
     id: "backup-pareja7-tt",
-    title: "MITO: par o impar (TikTok)",
-    duration: "—",
+    title: "MITO: ¿toda función es par o impar? (TikTok)",
+    duration: "24.8 s",
     theme: "consola_mito",
-    status: "Pendiente de render (TikTok)",
-    statusTone: "parcial",
-    note: "Falta el corte corto de 20–30 s con la misma idea del mito. No entra a Control de Calidad hasta que exista el MP4.",
-    mp4Url: "",
-    mp4Name: "",
-    copyText: "",
-    pendiente: true,
+    status: "Inédito · Por revisar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 7 · corte TikTok del mito de paridad en consola mito (1080×1920, 24,8 s). Entra a Control de Calidad sin aprobar.",
+    mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4",
+    mp4Name: "PAREJA7-TIKTOK-PARIDAD.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg",
+    coverName: "PAREJA7-TIKTOK-PARIDAD.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja7-tiktok-paridad/pareja7-tiktok-paridad/pareja7-tiktok-paridad.mp4",
+    copyText: `Mito: ¿toda función es par o impar? ¿Y g(x) = x³ + 1? ¿Par, impar o ninguna? Te leo en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #paridad #funciones #calculo`,
+    sizeMb: 2.0,
+    qcDefaultPending: true,
   },
   {
     id: "backup-pareja8-ig",
@@ -1832,15 +1858,23 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
   {
     id: "backup-pareja8-tt",
     title: "Signo de una función (TikTok)",
-    duration: "—",
+    duration: "25.9 s",
     theme: "consola_noche",
-    status: "Pendiente de render (TikTok)",
-    statusTone: "parcial",
-    note: "Falta el corte corto de 20–30 s sobre el signo. No entra a Control de Calidad hasta que exista el MP4.",
-    mp4Url: "",
-    mp4Name: "",
-    copyText: "",
-    pendiente: true,
+    status: "Inédito · Por revisar (TikTok)",
+    statusTone: "inedito",
+    note: "Pareja 8 · corte TikTok del signo en consola noche (1080×1920, 25,9 s). Entra a Control de Calidad sin aprobar.",
+    mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4",
+    mp4Name: "PAREJA8-TIKTOK-SIGNO.mp4",
+    coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg",
+    coverName: "PAREJA8-TIKTOK-SIGNO.jpg",
+    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja8-tiktok-signo/pareja8-tiktok-signo/pareja8-tiktok-signo.mp4",
+    copyText: `Signo de una función: positiva o negativa sin adivinar ¿Dónde es negativa g(x) = x² − 9? Te leo en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #signodeunafuncion #funciones #calculo`,
+    sizeMb: 2.0,
+    qcDefaultPending: true,
   },
 ];
 

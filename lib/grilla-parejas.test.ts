@@ -195,29 +195,30 @@ describe("resolución de tarjetas desde la fuente de la grilla", () => {
     }
   });
 
-  it("las entradas renderizadas entran a QC y las pendientes no se publican", () => {
+  it("las doce entradas renderizadas entran a QC sin aprobar", () => {
     const backupsNuevos = BACKUP_VIDEOS.filter((b) => b.id.startsWith("backup-pareja"));
     assert.equal(backupsNuevos.length, 12);
     const renderizadas = backupsNuevos.filter((item) => !item.pendiente);
     const pendientes = backupsNuevos.filter((item) => item.pendiente);
-    assert.equal(renderizadas.length, 8, "P3, P4, P6 y las dos IG institucionales");
-    assert.equal(pendientes.length, 4, "P5r IG/TT y los TikTok de P7/P8");
+    assert.equal(renderizadas.length, 12, "las ocho parejas tienen sus dos carriles");
+    assert.equal(pendientes.length, 0, "ya no quedan piezas por renderizar");
+    const sinCopy = new Set(["backup-pareja7-ig", "backup-pareja8-ig"]);
     for (const item of renderizadas) {
       assert.equal(item.qcDefaultPending, true, `${item.id} no entra a QC`);
+      assert.equal(
+        item.statusTone,
+        sinCopy.has(item.id) ? "parcial" : "inedito",
+        `${item.id} con estado inesperado`
+      );
       assert.match(item.mp4Url, /^\/motor-assets\/videos\/.+\.mp4$/);
+      assert.match(item.coverUrl ?? "", /^\/motor-assets\/portadas\/.+\.jpg$/);
       assert.doesNotMatch(item.copyText, /\$\s*\d{1,3}(?:\.\d{3}|k\b)/i);
       assert.equal(item.copyText.includes("clases particulares"), false);
-      if (item.id.startsWith("backup-pareja7") || item.id.startsWith("backup-pareja8")) {
+      if (item.id === "backup-pareja7-ig" || item.id === "backup-pareja8-ig") {
         assert.match(item.finderPath ?? "", /Institucion_6_Estilos/);
       } else {
         assert.match(item.finderPath ?? "", /salida\//);
       }
-    }
-    for (const item of pendientes) {
-      assert.notEqual(item.qcDefaultPending, true, `${item.id} no debe entrar a QC sin MP4`);
-      assert.equal(item.mp4Url, "", `${item.id} pendiente con MP4`);
-      assert.equal(item.copyText, "");
-      assert.equal(item.pendiente, true);
     }
     for (const id of ["backup-hooke-ig", "backup-hooke-tt"]) {
       const comodin = BACKUP_VIDEOS.find((b) => b.id === id);

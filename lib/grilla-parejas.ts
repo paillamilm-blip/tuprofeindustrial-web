@@ -139,7 +139,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "Reemplaza la pareja de 1/0, que ya se publicó. El tema se eligió contigo, pero todavía no tiene guion ni render: hasta que exista la pieza, ambas redes quedan marcadas como pendientes y no como publicadas.",
+      "Reemplaza la pareja de 1/0, que ya se publicó. El Instagram de 44,3 s y el TikTok de 21,1 s ya están renderizados; ambos entran a la grilla con QC pendiente y sin aprobar.",
     ig: "backup:backup-pareja5r-ig",
     tiktok: "backup:backup-pareja5r-tt",
   },
@@ -184,7 +184,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "El Instagram ya está renderizado (45 s) y abre el mito de que toda función es par o impar, pero el guion no trae copy. El TikTok corto todavía no existe, así que ese carril queda pendiente de render y no se marca como publicado.",
+      "El Instagram de 45 s abre el mito de que toda función es par o impar y el TikTok de 24,8 s lo cierra. Ambos ya están renderizados; el Instagram sigue sin copy en el guion y la pareja queda por revisar.",
     ig: "backup:backup-pareja7-ig",
     tiktok: "backup:backup-pareja7-tt",
   },
@@ -199,7 +199,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "Cierra la semana con el signo de una función: el Instagram de 42,7 s ya está renderizado, pero el guion no trae copy; el TikTok corto también falta. La pieza aporta un tema nuevo y no repite nada de lo ya publicado.",
+      "El Instagram de 42,7 s y el TikTok de 25,9 s ya están renderizados: el método del signo, primero explicado y después en formato corto. La pareja cierra la semana y queda por revisar.",
     ig: "backup:backup-pareja8-ig",
     tiktok: "backup:backup-pareja8-tt",
   },
