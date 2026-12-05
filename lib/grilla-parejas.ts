@@ -184,7 +184,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "El Instagram ya está renderizado (45 s) y abre el mito de que toda función es par o impar. El TikTok corto todavía no existe, así que ese carril queda pendiente de render y no se marca como publicado.",
+      "El Instagram ya está renderizado (45 s) y abre el mito de que toda función es par o impar, pero el guion no trae copy. El TikTok corto todavía no existe, así que ese carril queda pendiente de render y no se marca como publicado.",
     ig: "backup:backup-pareja7-ig",
     tiktok: "backup:backup-pareja7-tt",
   },
@@ -199,7 +199,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     horaTt: HORAS_POR_DEFECTO.tiktok,
     origenHoras: "por-defecto",
     porQue:
-      "Cierra la semana con el signo de una función: el Instagram de 42,7 s ya está renderizado y el TikTok corto falta. La pieza aporta un tema nuevo y no repite nada de lo ya publicado.",
+      "Cierra la semana con el signo de una función: el Instagram de 42,7 s ya está renderizado, pero el guion no trae copy; el TikTok corto también falta. La pieza aporta un tema nuevo y no repite nada de lo ya publicado.",
     ig: "backup:backup-pareja8-ig",
     tiktok: "backup:backup-pareja8-tt",
   },
