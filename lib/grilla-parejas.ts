@@ -9,6 +9,41 @@
 
 export type RedKey = "ig" | "tiktok";
 
+/** Rol editorial de cada pieza dentro de la semana: alcance, confianza o acción. */
+export type RolDePieza = "alcance" | "confianza" | "accion";
+
+/** Objetivo vigente de la semana de parejas (6–13 dic). */
+export const OBJETIVO_SEMANA = "Guardados + seguidores";
+
+/** Cómo se lee cada rol en la vista semanal. */
+export const ROL_PIEZA_ETIQUETA: Record<RolDePieza, string> = {
+  alcance: "Alcance · mito/error",
+  confianza: "Confianza · paso a paso",
+  accion: "Acción · guardar/seguir",
+};
+
+/**
+ * La regla acordada por red: Instagram es la pieza guardable y TikTok la pieza de alcance.
+ * El KPI de cada tarjeta sale de aquí para que ninguna pieza quede sin objetivo visible.
+ */
+export const OBJETIVO_POR_RED: Record<
+  RedKey,
+  { objetivo: string; rol: string; kpi: string; formato: string }
+> = {
+  ig: {
+    objetivo: "Guardados + seguidores",
+    rol: "Acción · guardar",
+    kpi: "Guardados y seguidores",
+    formato: "IG guardable: explicación clara + «Guarda esto» en el copy",
+  },
+  tiktok: {
+    objetivo: "Alcance + seguidores",
+    rol: "Alcance · hook visual",
+    kpi: "Alcance (3 s) y seguidores",
+    formato: "TikTok de alcance: hook visual; «Seguir» solo en copy/comentario, no en la voz",
+  },
+};
+
 /** Ventana de la estrategia B: Reel al mediodía, TikTok corto al atardecer. */
 export const HORAS_POR_DEFECTO: { ig: string; tiktok: string } = {
   ig: "11:00",
@@ -68,6 +103,8 @@ export interface ParejaCalendario {
   materia: string;
   /** Molde narrativo del motor (el que eligió el experto en moldes). */
   molde: string;
+  /** Rol editorial del slot: alcance (mito/error), confianza (paso a paso) o acción (guardar/seguir). */
+  rol: RolDePieza;
   isoFecha: string;
   /** Rótulo del día, en el mismo formato que usa la grilla. */
   dia: string;
@@ -88,6 +125,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Caída",
     materia: "Física · Caída libre",
     molde: "mito_realidad",
+    rol: "alcance",
     isoFecha: "2026-12-06",
     dia: "domingo 06 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -103,6 +141,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Cateto",
     materia: "Matemática · Pitágoras",
     molde: "reto",
+    rol: "accion",
     isoFecha: "2026-12-07",
     dia: "lunes 07 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -118,6 +157,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Ángulo",
     materia: "Física · Ángulo",
     molde: "pov",
+    rol: "confianza",
     isoFecha: "2026-12-08",
     dia: "martes 08 Dic",
     horaIg: "21:00",
@@ -133,6 +173,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Continuidad",
     materia: "Cálculo · Límites laterales",
     molde: "por_definir",
+    rol: "confianza",
     isoFecha: "2026-12-09",
     dia: "miércoles 09 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -148,6 +189,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Resorte",
     materia: "Física · Ley de Hooke",
     molde: "tres_errores",
+    rol: "alcance",
     isoFecha: "2026-12-10",
     dia: "jueves 10 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -163,6 +205,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Porcentaje",
     materia: "Matemática · Porcentaje",
     molde: "nadie_te_enseno",
+    rol: "accion",
     isoFecha: "2026-12-11",
     dia: "viernes 11 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -178,6 +221,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Paridad",
     materia: "Matemática · Paridad de funciones",
     molde: "mito_realidad",
+    rol: "alcance",
     isoFecha: "2026-12-12",
     dia: "sábado 12 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -193,6 +237,7 @@ export const PAREJAS_CALENDARIO: ParejaCalendario[] = [
     nombre: "Signo",
     materia: "Matemática · Signo de una función",
     molde: "dato_nocturno",
+    rol: "confianza",
     isoFecha: "2026-12-13",
     dia: "domingo 13 Dic",
     horaIg: HORAS_POR_DEFECTO.ig,
@@ -234,6 +279,7 @@ export interface BloquePareja {
   nombre: string;
   materia: string;
   molde: string;
+  rol: RolDePieza;
   isoFecha: string;
   dia: string;
   horaIg: string;
@@ -361,6 +407,7 @@ export function resolvParejas(fuente: FuentesGrilla): BloquePareja[] {
       nombre: pareja.nombre,
       materia: pareja.materia,
       molde: pareja.molde,
+      rol: pareja.rol,
       isoFecha: pareja.isoFecha,
       dia: pareja.dia,
       horaIg: pareja.horaIg,

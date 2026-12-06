@@ -46,10 +46,14 @@ import {
   contarParejasRevisadas,
   lineaDePlan,
   notaDeHoras,
+  OBJETIVO_POR_RED,
+  OBJETIVO_SEMANA,
   resolvParejas,
+  ROL_PIEZA_ETIQUETA,
   type TarjetaVideoPareja as TarjetaVideoParejaTipo,
 } from "@/lib/grilla-parejas";
 import {
+  agruparColaRevision,
   compararColaRevision,
   publicacionesPorQcKey,
 } from "@/lib/grilla-cola-revision";
@@ -276,6 +280,15 @@ function TarjetaVideoPareja({
         </div>
         <div className="text-[11px] font-black leading-tight text-slate-900">{tarjeta.titulo}</div>
         <div className="text-[9.5px] font-bold text-slate-500">{tarjeta.duracion}</div>
+        <div className="rounded-md border border-amber-200 bg-white/70 px-1.5 py-1 text-[8.8px] leading-tight">
+          <div className="font-black text-amber-900">
+            🎯 {OBJETIVO_POR_RED[tarjeta.redKey].objetivo}
+          </div>
+          <div className="text-amber-800">
+            {OBJETIVO_POR_RED[tarjeta.redKey].rol} · KPI:{" "}
+            {OBJETIVO_POR_RED[tarjeta.redKey].kpi}
+          </div>
+        </div>
         <div className="text-[9px] font-bold leading-tight text-amber-800">
           No se publica hasta que exista el MP4.
         </div>
@@ -315,6 +328,15 @@ function TarjetaVideoPareja({
       <div className="text-[9.5px] font-bold text-slate-500">
         {tarjeta.duracion}
         {tarjeta.tamanoMb > 0 ? ` · ${tarjeta.tamanoMb} MB` : ""}
+      </div>
+      <div className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-1 text-[8.8px] leading-tight">
+        <div className="font-black text-slate-700">
+          🎯 {OBJETIVO_POR_RED[tarjeta.redKey].objetivo}
+        </div>
+        <div className="text-slate-600">
+          {OBJETIVO_POR_RED[tarjeta.redKey].rol} · KPI:{" "}
+          {OBJETIVO_POR_RED[tarjeta.redKey].kpi}
+        </div>
       </div>
       <div className="font-mono text-[9px] leading-tight text-slate-400 break-all">
         {tarjeta.slug}
@@ -761,6 +783,7 @@ export function GrillaCockpitClient({
           title: string;
           subtitle: string;
           titulo: string;
+          red: "Instagram" | "TikTok";
           mp4Url: string;
           coverUrl?: string;
           finderPath?: string;
@@ -774,6 +797,7 @@ export function GrillaCockpitClient({
             title: `${day.shortLabel} ${act.time} · 📸 IG`,
             subtitle: act.title,
             titulo: act.title,
+            red: "Instagram",
             mp4Url: act.dual.ig.mp4Url,
             coverUrl: act.dual.ig.coverUrl,
             finderPath: act.dual.ig.finderPath,
@@ -792,6 +816,7 @@ export function GrillaCockpitClient({
             title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
             subtitle: act.title,
             titulo: act.title,
+            red: "TikTok",
             mp4Url: act.dual.tiktok.mp4Url,
             coverUrl: act.dual.tiktok.coverUrl,
             finderPath: act.dual.tiktok.finderPath,
@@ -810,12 +835,18 @@ export function GrillaCockpitClient({
       title: `Comodín · ${b.status}`,
       subtitle: b.title,
       titulo: b.title,
+      red: (b.id.endsWith("-ig") || b.id.endsWith("_ig")
+        ? "Instagram"
+        : "TikTok") as "Instagram" | "TikTok",
       mp4Url: b.mp4Url,
       coverUrl: b.coverUrl,
       finderPath: b.finderPath,
       publicacion: PUBLICACIONES_PAREJA.get(b.id) ?? null,
     })),
   ].sort(compararColaRevision);
+
+  /** La cola se lee por día de publicación, no por orden de llegada. */
+  const qcGroups = agruparColaRevision(pendingQcVideos, santiagoNow.isoDate);
 
   /* ── PAREJAS · calendario sugerido con las tarjetas de la grilla (fuente única) ── */
   const bloquesParejas = useMemo(
@@ -2849,6 +2880,16 @@ export function GrillaCockpitClient({
               </span>
             </div>
 
+            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-2 text-[10px] leading-snug">
+              <div className="font-black text-blue-900">
+                🎯 Objetivo de la semana: {OBJETIVO_SEMANA}
+              </div>
+              <div className="text-slate-700">
+                IG = pieza guardable (explicación clara + «guarda» en el copy) · TikTok =
+                alcance (hook visual; «seguir» solo en copy/comentario, no en la voz).
+              </div>
+            </div>
+
             {bloquesParejas.map((bloque) => {
               const esHoy = bloque.isoFecha === santiagoNow.isoDate;
               return (
@@ -2891,6 +2932,18 @@ export function GrillaCockpitClient({
                     <div className="text-[10px] font-medium text-slate-700 leading-snug bg-slate-50 border border-slate-200 rounded-lg p-2">
                       <span className="font-black text-blue-700">Por qué: </span>
                       {bloque.porQue}
+                    </div>
+                    <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-2 text-[9.5px] leading-snug">
+                      <div>
+                        <span className="font-black text-violet-800">🎯 Objetivo:</span>{" "}
+                        {OBJETIVO_SEMANA} ·{" "}
+                        <span className="font-black text-violet-800">Rol:</span>{" "}
+                        {ROL_PIEZA_ETIQUETA[bloque.rol]}
+                      </div>
+                      <div className="text-slate-600">
+                        <span className="font-black text-slate-700">📊 KPI:</span> IG guardados
+                        + seguidores · TikTok alcance 3 s + seguidores (copy)
+                      </div>
                     </div>
                     <div className="text-[9.5px] font-bold text-slate-500">
                       {notaDeHoras(bloque)}
@@ -3221,8 +3274,18 @@ export function GrillaCockpitClient({
                 ✅ Todos los videos creados están aprobados en la Grilla.
               </div>
             ) : (
-              <div className="space-y-2.5">
-                {pendingQcVideos.map((item) => {
+              <div className="space-y-3">
+                {qcGroups.map((grupo) => (
+                  <div key={grupo.isoFecha ?? "sin-fecha"} className="space-y-2">
+                    <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5">
+                      <span className="text-[10.5px] font-black uppercase tracking-wide text-slate-700">
+                        {grupo.etiqueta}
+                      </span>
+                      <span className="text-[9px] font-bold text-slate-500">
+                        {grupo.items.length} por revisar
+                      </span>
+                    </div>
+                    {grupo.items.map((item) => {
                   const hasNotes = (qcNotesMap[item.qcKey] ?? "").trim().length > 0;
                   return (
                     <div
@@ -3236,6 +3299,10 @@ export function GrillaCockpitClient({
                           </div>
                           <div className="font-black text-slate-900 leading-tight">
                             {item.subtitle}
+                          </div>
+                          <div className="mt-0.5 text-[9.5px] font-mono font-black text-slate-500">
+                            {item.publicacion?.hora ?? "sin hora"} ·{" "}
+                            {item.red === "Instagram" ? "📸 IG" : "🎵 TikTok"}
                           </div>
                         </div>
                         <span
@@ -3319,7 +3386,9 @@ export function GrillaCockpitClient({
                       </div>
                     </div>
                   );
-                })}
+                    })}
+                  </div>
+                ))}
               </div>
             )}
           </div>

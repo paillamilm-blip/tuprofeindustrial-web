@@ -63,6 +63,22 @@ describe("calendario de parejas (lib/grilla-parejas)", () => {
     }
   });
 
+  it("cada slot declara su rol de semana (alcance, confianza o acción)", () => {
+    assert.deepEqual(
+      PAREJAS_CALENDARIO.map((pareja) => pareja.rol),
+      [
+        "alcance", // P3 Caída · mito
+        "accion", // P4 Cateto · reto
+        "confianza", // P1 Ángulo · paso a paso
+        "confianza", // P5 Continuidad · paso a paso
+        "alcance", // P2 Resorte · 3 errores
+        "accion", // P6 Porcentaje · atajo
+        "alcance", // P7 Paridad · mito
+        "confianza", // P8 Signo · paso a paso
+      ]
+    );
+  });
+
   it("la nota de horas nombra el carril del repo en vez de una hora suelta", () => {
     const bloques = resolvParejas({ daysData: DAYS_DATA, backupVideos: BACKUP_VIDEOS });
     const conRepo = bloques.filter((b) => b.origenHoras === "repo");
@@ -237,6 +253,11 @@ describe("integración en la página", () => {
     assert.match(codigo, /resolvParejas\(/);
     assert.match(codigo, /Vista rápida/);
     assert.match(codigo, /isVideoQcPending\(\s*b\.id,\s*b\.qcDefaultPending\s*\)/);
+    // objetivo, rol y KPI visibles en la vista semanal y en cada tarjeta
+    assert.match(codigo, /Objetivo de la semana/);
+    assert.match(codigo, /ROL_PIEZA_ETIQUETA\[bloque\.rol\]/);
+    assert.match(codigo, /OBJETIVO_POR_RED\[tarjeta\.redKey\]/);
+    assert.match(codigo, /agruparColaRevision\(pendingQcVideos/);
     // la nota de horas vive en el lib: la página la llama y no la escribe a mano
     assert.match(codigo, /notaDeHoras\(bloque\)/);
     assert.doesNotMatch(codigo, /Horario del repo \(ya está en el mando diario/);

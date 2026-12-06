@@ -43,7 +43,7 @@ export function publicacionesPorQcKey(): Map<string, SlotPublicacion> {
 }
 
 /**
- * Orden estable por próxima subida: fecha, hora, título y qcKey. Las piezas sin fecha
+ * Orden cronológico de publicación: fecha, hora, título y qcKey. Las piezas sin fecha
  * van al final, también ordenadas por título para que el listado no baile al re-renderizar.
  */
 export function compararColaRevision(a: ItemColaOrdenable, b: ItemColaOrdenable): number {
@@ -62,4 +62,78 @@ export function compararColaRevision(a: ItemColaOrdenable, b: ItemColaOrdenable)
 
 function compararTitulo(a: ItemColaOrdenable, b: ItemColaOrdenable): number {
   return a.titulo.localeCompare(b.titulo, "es") || a.qcKey.localeCompare(b.qcKey);
+}
+
+/** Un día de publicación con sus piezas ya ordenadas por hora. */
+export interface GrupoColaRevision<T extends ItemColaOrdenable = ItemColaOrdenable> {
+  /** ISO del día; `null` = grupo final de piezas sin fecha asignada. */
+  isoFecha: string | null;
+  /** Rótulo visible del grupo: «Hoy · Domingo 06 Dic» o «Sin fecha asignada». */
+  etiqueta: string;
+  items: T[];
+}
+
+const DIAS_ES = [
+  "Domingo",
+  "Lunes",
+  "Martes",
+  "Miércoles",
+  "Jueves",
+  "Viernes",
+  "Sábado",
+];
+const MESES_ES = [
+  "Ene",
+  "Feb",
+  "Mar",
+  "Abr",
+  "May",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dic",
+];
+
+/** «2026-12-06» → «Domingo 06 Dic»; si es hoy, antepone «Hoy · ». */
+export function etiquetaDiaDeCola(isoFecha: string, hoyIso?: string): string {
+  const fecha = new Date(`${isoFecha}T12:00:00Z`);
+  if (Number.isNaN(fecha.getTime())) return isoFecha;
+  const dia = `${DIAS_ES[fecha.getUTCDay()]} ${String(fecha.getUTCDate()).padStart(2, "0")} ${
+    MESES_ES[fecha.getUTCMonth()]
+  }`;
+  return isoFecha === hoyIso ? `Hoy · ${dia}` : dia;
+}
+
+/**
+ * Agrupa la cola por día de publicación en orden cronológico. Dentro de cada día
+ * respeta el orden fecha → hora → título; las piezas sin fecha quedan en un grupo final.
+ */
+export function agruparColaRevision<T extends ItemColaOrdenable>(
+  items: readonly T[],
+  hoyIso?: string
+): GrupoColaRevision<T>[] {
+  const ordenados = [...items].sort(compararColaRevision);
+  const porDia = new Map<string, GrupoColaRevision<T>>();
+
+  for (const item of ordenados) {
+    const isoFecha = item.publicacion?.isoFecha ?? null;
+    const clave = isoFecha ?? "sin-fecha";
+    const grupo = porDia.get(clave) ?? {
+      isoFecha,
+      etiqueta: isoFecha ? etiquetaDiaDeCola(isoFecha, hoyIso) : "Sin fecha asignada",
+      items: [],
+    };
+    grupo.items.push(item);
+    porDia.set(clave, grupo);
+  }
+
+  return [...porDia.values()].sort((a, b) => {
+    if (a.isoFecha && b.isoFecha) return a.isoFecha.localeCompare(b.isoFecha);
+    if (a.isoFecha) return -1;
+    if (b.isoFecha) return 1;
+    return 0;
+  });
 }

@@ -1,12 +1,14 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  agruparColaRevision,
   compararColaRevision,
+  etiquetaDiaDeCola,
   publicacionesPorQcKey,
   type ItemColaOrdenable,
 } from "./grilla-cola-revision";
 
-describe("cola de revisión por próxima subida", () => {
+describe("cola de revisión por día de publicación", () => {
   it("toma la fecha del calendario de parejas, no la del carril de origen", () => {
     const publicaciones = publicacionesPorQcKey();
     assert.equal(publicaciones.size, 16);
@@ -42,5 +44,35 @@ describe("cola de revisión por próxima subida", () => {
       [...items].sort(compararColaRevision).map((item) => item.qcKey),
       ["b", "f", "a", "c", "e", "d"]
     );
+  });
+
+  it("agrupa por día cronológico con fecha visible y hora dentro de cada pieza", () => {
+    const items: ItemColaOrdenable[] = [
+      { qcKey: "f", titulo: "F", publicacion: { isoFecha: "2026-12-08", hora: "21:00" } },
+      { qcKey: "a", titulo: "A", publicacion: { isoFecha: "2026-12-06", hora: "18:00" } },
+      { qcKey: "sin", titulo: "Sin fecha", publicacion: null },
+      { qcKey: "b", titulo: "B", publicacion: { isoFecha: "2026-12-06", hora: "11:00" } },
+      { qcKey: "e", titulo: "E", publicacion: { isoFecha: "2026-12-08", hora: "18:00" } },
+    ];
+    const grupos = agruparColaRevision(items, "2026-12-06");
+    assert.deepEqual(
+      grupos.map((g) => g.isoFecha),
+      ["2026-12-06", "2026-12-08", null]
+    );
+    assert.equal(grupos[0].etiqueta, "Hoy · Domingo 06 Dic");
+    assert.deepEqual(
+      grupos[0].items.map((i) => `${i.publicacion?.hora} ${i.qcKey}`),
+      ["11:00 b", "18:00 a"]
+    );
+    assert.deepEqual(
+      grupos[1].items.map((i) => `${i.publicacion?.hora} ${i.qcKey}`),
+      ["18:00 e", "21:00 f"]
+    );
+    assert.equal(grupos[2].etiqueta, "Sin fecha asignada");
+  });
+
+  it("etiqueta cualquier día con su nombre y fecha", () => {
+    assert.equal(etiquetaDiaDeCola("2026-12-13"), "Domingo 13 Dic");
+    assert.equal(etiquetaDiaDeCola("2026-12-08", "2026-12-08"), "Hoy · Martes 08 Dic");
   });
 });
