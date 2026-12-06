@@ -55,6 +55,8 @@ import {
 import {
   agruparColaRevision,
   compararColaRevision,
+  diaCortoDeIso,
+  esColaVigente,
   publicacionesPorQcKey,
 } from "@/lib/grilla-cola-revision";
 import { lockGrillaAction, openInFinderAction } from "./actions";
@@ -791,18 +793,19 @@ export function GrillaCockpitClient({
         }> = [];
         if (act.dual?.ig?.mp4Url && isVideoQcPending(`${act.id}_ig`, act.dual.ig.qcDefaultPending)) {
           const qcKey = `${act.id}_ig`;
+          const publicacion =
+            PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time };
           items.push({
             qcKey,
             dayKey: dKey,
-            title: `${day.shortLabel} ${act.time} · 📸 IG`,
+            title: `${diaCortoDeIso(publicacion.isoFecha)} ${publicacion.hora} · 📸 IG`,
             subtitle: act.title,
             titulo: act.title,
             red: "Instagram",
             mp4Url: act.dual.ig.mp4Url,
             coverUrl: act.dual.ig.coverUrl,
             finderPath: act.dual.ig.finderPath,
-            publicacion:
-              PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time },
+            publicacion,
           });
         }
         if (
@@ -810,18 +813,19 @@ export function GrillaCockpitClient({
           isVideoQcPending(`${act.id}_tt`, act.dual.tiktok.qcDefaultPending)
         ) {
           const qcKey = `${act.id}_tt`;
+          const publicacion =
+            PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time };
           items.push({
             qcKey,
             dayKey: dKey,
-            title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
+            title: `${diaCortoDeIso(publicacion.isoFecha)} ${publicacion.hora} · 🎵 TikTok`,
             subtitle: act.title,
             titulo: act.title,
             red: "TikTok",
             mp4Url: act.dual.tiktok.mp4Url,
             coverUrl: act.dual.tiktok.coverUrl,
             finderPath: act.dual.tiktok.finderPath,
-            publicacion:
-              PUBLICACIONES_PAREJA.get(qcKey) ?? { isoFecha: day.isoDate, hora: act.time },
+            publicacion,
           });
         }
         return items;
@@ -843,9 +847,11 @@ export function GrillaCockpitClient({
       finderPath: b.finderPath,
       publicacion: PUBLICACIONES_PAREJA.get(b.id) ?? null,
     })),
-  ].sort(compararColaRevision);
+  ]
+    .filter((item) => esColaVigente(item, santiagoNow.isoDate))
+    .sort(compararColaRevision);
 
-  /** La cola se lee por día de publicación, no por orden de llegada. */
+  /** La cola se lee por día de publicación (hoy en adelante), no por orden de llegada. */
   const qcGroups = agruparColaRevision(pendingQcVideos, santiagoNow.isoDate);
 
   /* ── PAREJAS · calendario sugerido con las tarjetas de la grilla (fuente única) ── */

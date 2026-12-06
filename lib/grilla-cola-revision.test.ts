@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   agruparColaRevision,
   compararColaRevision,
+  diaCortoDeIso,
+  esColaVigente,
   etiquetaDiaDeCola,
   publicacionesPorQcKey,
   type ItemColaOrdenable,
@@ -74,5 +76,24 @@ describe("cola de revisión por día de publicación", () => {
   it("etiqueta cualquier día con su nombre y fecha", () => {
     assert.equal(etiquetaDiaDeCola("2026-12-13"), "Domingo 13 Dic");
     assert.equal(etiquetaDiaDeCola("2026-12-08", "2026-12-08"), "Hoy · Martes 08 Dic");
+  });
+
+  it("usa el día corto de la fecha real de publicación", () => {
+    assert.equal(diaCortoDeIso("2026-12-06"), "Dom");
+    assert.equal(diaCortoDeIso("2026-12-08"), "Mar");
+  });
+
+  it("deja fuera lo ya publicado y conserva hoy, el futuro y lo sin fecha", () => {
+    const hoy = "2026-12-06";
+    const items: ItemColaOrdenable[] = [
+      { qcKey: "viejo", titulo: "Ayer", publicacion: { isoFecha: "2026-12-05", hora: "21:00" } },
+      { qcKey: "hoy", titulo: "Hoy", publicacion: { isoFecha: hoy, hora: "18:00" } },
+      { qcKey: "futuro", titulo: "Futuro", publicacion: { isoFecha: "2026-12-13", hora: "11:00" } },
+      { qcKey: "sin", titulo: "Sin fecha", publicacion: null },
+    ];
+    assert.deepEqual(
+      items.filter((item) => esColaVigente(item, hoy)).map((item) => item.qcKey),
+      ["hoy", "futuro", "sin"]
+    );
   });
 });

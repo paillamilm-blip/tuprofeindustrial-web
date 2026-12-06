@@ -258,6 +258,9 @@ describe("integración en la página", () => {
     assert.match(codigo, /ROL_PIEZA_ETIQUETA\[bloque\.rol\]/);
     assert.match(codigo, /OBJETIVO_POR_RED\[tarjeta\.redKey\]/);
     assert.match(codigo, /agruparColaRevision\(pendingQcVideos/);
+    // la cola parte en la fecha de publicación real y no arrastra días ya publicados
+    assert.match(codigo, /esColaVigente\(item, santiagoNow\.isoDate\)/);
+    assert.match(codigo, /diaCortoDeIso\(publicacion\.isoFecha\)/);
     // diagnóstico y plan de la semana: contenido exacto y visible en la vista semanal
     for (const frase of [
       "Qué falta",

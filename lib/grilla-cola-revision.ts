@@ -97,6 +97,23 @@ const MESES_ES = [
   "Dic",
 ];
 
+const DIAS_CORTOS_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+/** «2026-12-08» → «Mar»: rótulo corto del día real de publicación. */
+export function diaCortoDeIso(isoFecha: string): string {
+  const fecha = new Date(`${isoFecha}T12:00:00Z`);
+  if (Number.isNaN(fecha.getTime())) return isoFecha;
+  return DIAS_CORTOS_ES[fecha.getUTCDay()];
+}
+
+/**
+ * La cola de revisión solo muestra piezas que todavía no han pasado de fecha:
+ * lo ya publicado no se revisa. Las piezas sin fecha asignada se mantienen al final.
+ */
+export function esColaVigente(item: ItemColaOrdenable, hoyIso: string): boolean {
+  return !item.publicacion || item.publicacion.isoFecha >= hoyIso;
+}
+
 /** «2026-12-06» → «Domingo 06 Dic»; si es hoy, antepone «Hoy · ». */
 export function etiquetaDiaDeCola(isoFecha: string, hoyIso?: string): string {
   const fecha = new Date(`${isoFecha}T12:00:00Z`);
