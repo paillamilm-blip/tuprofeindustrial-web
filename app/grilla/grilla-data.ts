@@ -1537,17 +1537,17 @@ export const BACKUP_VIDEOS: BackupVideoItem[] = [
   {
     id: "backup-hooke-ig",
     title: "Física · 3 Errores con la Ley de Hooke (IG)",
-    duration: "80.7 s",
+    duration: "83.6 s",
     theme: "consola_error",
     status: "Inédito · Listo para publicar (IG)",
     statusTone: "inedito",
     note: "Unidades en metros, extensión vs largo total y límite elástico (modelo elastoplástico).",
-    mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4",
+    mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4?v=2",
     mp4Name: "COMODIN-ig-hooke.mp4",
     coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
     coverName: "COMODIN-ig-hooke.jpg",
     finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-ig-ley-hooke.mp4",
-    sizeMb: 6.0,
+    sizeMb: 6.2,
     qcDefaultPending: true,
     copyText: `Estos 3 errores arruinan una cuenta correcta con la Ley de Hooke (F = k·x) ⚠️🧲
 
