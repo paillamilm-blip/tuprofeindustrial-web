@@ -1634,7 +1634,7 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenier
     status: "Inédito · Listo para publicar (IG)",
     statusTone: "inedito",
     note: "Pareja 3 · molde mito_realidad · Consola mito: 5 kg y 2 kg soltados desde 20 m llegan en 2,02 s. Copy armado con el gancho y el cierre del guion (esta pareja no tiene publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4",
+    mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=2",
     mp4Name: "PAREJA3-IG-MITO-CAIDA.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
     coverName: "PAREJA3-IG-MITO-CAIDA.jpg",
