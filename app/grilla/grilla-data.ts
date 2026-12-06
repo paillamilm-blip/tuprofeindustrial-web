@@ -1655,14 +1655,14 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
     status: "Inédito · Listo para publicar (TikTok)",
     statusTone: "inedito",
     note: "Pareja 3 · carrera A/B en pizarra cuadriculada: 21 s, cierra solo con la misma idea del reel. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4",
+    mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4?v=2",
     mp4Name: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
     coverName: "PAREJA3-TIKTOK-CARRERA-AB.jpg",
     finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja3-tiktok-carrera-ab/pareja3-tiktok-carrera-ab.mp4",
     copyText: `¿Llega antes el de cinco kilos? Los soltamos desde veinte metros, a la vez. Casi todos apuestan por el pesado: los dos, en 2,02 segundos.
 
-👉 La cuenta completa, en el reel.
+👉 Guarda este video para tu prueba.
 
 Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
     sizeMb: 2.1,
