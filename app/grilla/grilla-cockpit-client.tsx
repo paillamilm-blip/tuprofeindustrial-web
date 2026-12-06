@@ -2890,6 +2890,38 @@ export function GrillaCockpitClient({
               </div>
             </div>
 
+            {/* DIAGNÓSTICO Y PLAN: dos bloques cortos, apilados en celular */}
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-2 text-[10px] leading-snug">
+                <div className="font-black text-amber-900">🧩 Qué falta</div>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-700">
+                  <li>Copy completo de P7 IG (sáb 12) y P8 IG (dom 13).</li>
+                  <li>CTA «guárdalo» en P5 IG y P6 IG.</li>
+                  <li>
+                    CTA «sígueme» en los 8 TikTok (va en copy o comentario fijado, no en la
+                    voz).
+                  </li>
+                  <li>
+                    Recortes: P2 a 55–60 s en IG y 28–30 s en TT; P6 TT a ≤30 s. P1 al límite
+                    (60,1 s / 54,3 s).
+                  </li>
+                  <li>QC: 15 de 16 piezas sin aprobar.</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2 text-[10px] leading-snug">
+                <div className="font-black text-emerald-900">🗓️ Plan de la semana</div>
+                <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-slate-700">
+                  <li>Aprobar lo que ya calza: P3 TT, P4 ambas, P5 TT.</li>
+                  <li>Recortar P2 y P6 TT según arriba.</li>
+                  <li>Escribir copy P7/P8 IG y CTA de guardar en P5/P6 IG.</li>
+                  <li>
+                    No mover horarios hasta tener dos semanas de datos; medir guardados por
+                    1.000 vistas y seguidores cada viernes.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
             {bloquesParejas.map((bloque) => {
               const esHoy = bloque.isoFecha === santiagoNow.isoDate;
               return (

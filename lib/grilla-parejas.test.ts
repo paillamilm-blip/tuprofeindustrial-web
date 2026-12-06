@@ -258,6 +258,25 @@ describe("integración en la página", () => {
     assert.match(codigo, /ROL_PIEZA_ETIQUETA\[bloque\.rol\]/);
     assert.match(codigo, /OBJETIVO_POR_RED\[tarjeta\.redKey\]/);
     assert.match(codigo, /agruparColaRevision\(pendingQcVideos/);
+    // diagnóstico y plan de la semana: contenido exacto y visible en la vista semanal
+    for (const frase of [
+      "Qué falta",
+      "Copy completo de P7 IG (sáb 12) y P8 IG (dom 13).",
+      "CTA «guárdalo» en P5 IG y P6 IG.",
+      "CTA «sígueme» en los 8 TikTok",
+      "Recortes: P2 a 55–60 s en IG y 28–30 s en TT",
+      "P6 TT a ≤30 s",
+      "P1 al límite",
+      "QC: 15 de 16 piezas sin aprobar.",
+      "Plan de la semana",
+      "Aprobar lo que ya calza: P3 TT, P4 ambas, P5 TT.",
+      "Recortar P2 y P6 TT según arriba.",
+      "Escribir copy P7/P8 IG y CTA de guardar en P5/P6 IG.",
+      "No mover horarios hasta tener dos semanas de datos",
+      "1.000 vistas y seguidores cada viernes.",
+    ]) {
+      assert.ok(codigo.includes(frase), `falta el texto: ${frase}`);
+    }
     // la nota de horas vive en el lib: la página la llama y no la escribe a mano
     assert.match(codigo, /notaDeHoras\(bloque\)/);
     assert.doesNotMatch(codigo, /Horario del repo \(ya está en el mando diario/);
