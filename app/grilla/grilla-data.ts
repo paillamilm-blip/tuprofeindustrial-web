@@ -1695,22 +1695,25 @@ Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
   {
     id: "backup-pareja4-tt",
     title: "Reto de cinco segundos: el cateto",
-    duration: "26.0 s",
+    duration: "62.9 s",
     theme: "pizarra_acrilica",
     status: "Inédito · Listo para publicar (TikTok)",
     statusTone: "inedito",
-    note: "Pareja 4 · reto de 26 s en pizarra acrílica: resta y raíz, resultado 4 cm. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4",
+    note: "Pareja 4 · reto de 62.9 s (ritmo pausado) en pizarra acrílica: ejemplo 3-4-5 y reto 5-12-13. Copy del guion (sin publicacion.json).",
+    mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4?v=2",
     mp4Name: "PAREJA4-TIKTOK-CATETO.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA4-TIKTOK-CATETO.jpg",
     coverName: "PAREJA4-TIKTOK-CATETO.jpg",
     finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-tiktok-cateto/pareja4-tiktok-cateto.mp4",
-    copyText: `¿Cuánto mide el cateto? Primero un ejemplo: resta y saca raíz. Cuatro centímetros.
+    copyText: `¿El 80 % falla aquí: sumas o restas cuando ya tienes la hipotenusa?
+Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 cm y 5 cm).
+
+🔥 Comenta si sacaste el cateto antes que terminara la cuenta regresiva.
 
 👉 Guárdalo para practicar.
 
-Creado con IA. #tuprofeindustrial #matematicas #paes #calculomental`,
-    sizeMb: 1.6,
+Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
+    sizeMb: 3.8,
     qcDefaultPending: true,
   },
   {
