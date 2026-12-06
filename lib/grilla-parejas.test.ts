@@ -261,6 +261,13 @@ describe("integración en la página", () => {
     // la cola parte en la fecha de publicación real y no arrastra días ya publicados
     assert.match(codigo, /esColaVigente\(item, santiagoNow\.isoDate\)/);
     assert.match(codigo, /diaCortoDeIso\(publicacion\.isoFecha\)/);
+    // aprobar en QC deja la pieza lista para subir: el botón lo dice y el carril se abre
+    assert.match(codigo, /✅ Aprobado · listo para subir/);
+    assert.match(codigo, /const igReady = !igPend && !isIgDone/);
+    assert.match(codigo, /const ttReady = !ttPend && !isTtDone/);
+    assert.match(codigo, /"Listo para subir · tocar para marcar subido"/);
+    assert.doesNotMatch(codigo, /En espera/);
+    assert.doesNotMatch(codigo, /⏸️/);
     // diagnóstico y plan de la semana: contenido exacto y visible en la vista semanal
     for (const frase of [
       "Qué falta",

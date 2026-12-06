@@ -357,7 +357,7 @@ function TarjetaVideoPareja({
             aprobado ? "text-emerald-700" : "text-amber-700"
           }`}
         >
-          {aprobado ? "Aprobado" : conNotas ? "✏️ Con correcciones" : "Pendiente de revisión"}
+          {aprobado ? "✅ Listo para subir" : conNotas ? "✏️ Con correcciones" : "Pendiente de revisión"}
         </span>
       </label>
     </div>
@@ -698,7 +698,7 @@ export function GrillaCockpitClient({
     }
     showToast(
       status === "approved"
-        ? "✅ ¡Listo! Guardado permanente en la Grilla"
+        ? "✅ Aprobado · listo para subir"
         : "🔍 Video en Control de Calidad"
     );
   };
@@ -903,7 +903,7 @@ export function GrillaCockpitClient({
       localStorage.setItem(`tpi_tracking_${targetDay}`, JSON.stringify(currentDayMap));
       window.dispatchEvent(new Event("tpi-tracking-update"));
       syncStateToLocalBridge({ completedByDay: { [targetDay]: currentDayMap } });
-      showToast(nextDone ? "✅ Marcado como subido" : "⏸️ Pasado a En espera de publicar");
+      showToast(nextDone ? "✅ Marcado como subido" : "✅ Listo para subir");
     } catch {
       showToast("⚠️ No se pudo guardar el estado");
     }
@@ -1834,15 +1834,17 @@ export function GrillaCockpitClient({
                                       ? "bg-amber-100 border-amber-300 text-amber-900"
                                       : isIgDone
                                       ? "bg-emerald-600 border-emerald-600 text-white"
-                                      : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                                      : "bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-400"
                                   }`}
                                   title={
                                     igPend
                                       ? "En Control de Calidad"
-                                      : "Marcar/desmarcar subida en Instagram"
+                                      : isIgDone
+                                        ? "Subido · tocar para volver a listo para subir"
+                                        : "Listo para subir · tocar para marcar subido"
                                   }
                                 >
-                                  <span>IG {igPend ? "🔍" : isIgDone ? "✓" : "⚪"}</span>
+                                  <span>IG {igPend ? "🔍" : isIgDone ? "✓" : "✅"}</span>
                                 </button>
                                 <button
                                   type="button"
@@ -1859,15 +1861,17 @@ export function GrillaCockpitClient({
                                       ? "bg-amber-100 border-amber-300 text-amber-900"
                                       : isTtDone
                                       ? "bg-emerald-600 border-emerald-600 text-white"
-                                      : "bg-white border-slate-300 text-slate-700 hover:border-slate-400"
+                                      : "bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-400"
                                   }`}
                                   title={
                                     ttPend
                                       ? "En Control de Calidad"
-                                      : "Marcar/desmarcar subida en TikTok"
+                                      : isTtDone
+                                        ? "Subido · tocar para volver a listo para subir"
+                                        : "Listo para subir · tocar para marcar subido"
                                   }
                                 >
-                                  <span>TT {ttPend ? "🔍" : isTtDone ? "✓" : "⚪"}</span>
+                                  <span>TT {ttPend ? "🔍" : isTtDone ? "✓" : "✅"}</span>
                                 </button>
                               </>
                             );
@@ -1927,9 +1931,11 @@ export function GrillaCockpitClient({
                           `~/Documents/tuprofeindustrial/Publicar/${carpetaDelDia(
                             currentDayData.isoDate
                           )}`;
-                        const anyPendingQc = igPend || ttPend;
+                        const igReady = !igPend && !isIgDone;
+                        const ttReady = !ttPend && !isTtDone;
+                        const anyReady = igReady || ttReady;
 
-                        if (anyPendingQc) {
+                        if (!anyReady && (igPend || ttPend)) {
                           return (
                             <button
                               type="button"
@@ -2497,7 +2503,7 @@ export function GrillaCockpitClient({
                                           onClick={() => setVideoQcState(igQcKey, "approved")}
                                           className="cursor-pointer flex-1 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-[9.5px]"
                                         >
-                                          ✅ Está listo
+                                          ✅ Listo para subir
                                         </button>
                                       ) : (
                                         <button
@@ -2600,7 +2606,7 @@ export function GrillaCockpitClient({
                                           onClick={() => setVideoQcState(ttQcKey, "approved")}
                                           className="cursor-pointer flex-1 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[9.5px]"
                                         >
-                                          ✅ Está listo
+                                          ✅ Listo para subir
                                         </button>
                                       ) : (
                                         <button
@@ -3138,7 +3144,8 @@ export function GrillaCockpitClient({
           }`}
         >
           <span>
-            📦 Inventario de Videos ({inventoryCounts.all} · {inventoryCounts.waiting} en espera)
+            📦 Inventario de Videos ({inventoryCounts.all} · {inventoryCounts.waiting}{" "}
+            {inventoryCounts.waiting === 1 ? "listo" : "listos"} para subir)
           </span>
           <ChevronDown
             className={`w-4 h-4 text-slate-500 transition-transform ${showInventoryPanel ? "rotate-180" : ""}`}
@@ -3151,7 +3158,7 @@ export function GrillaCockpitClient({
               {(
                 [
                   { id: "all", label: `Todos (${inventoryCounts.all})` },
-                  { id: "waiting", label: `⏸️ En espera (${inventoryCounts.waiting})` },
+                  { id: "waiting", label: `✅ Listos para subir (${inventoryCounts.waiting})` },
                   { id: "qc", label: `🔍 En QC (${inventoryCounts.qc})` },
                   { id: "uploaded", label: `✅ Subidos (${inventoryCounts.uploaded})` },
                 ] as const
@@ -3204,7 +3211,7 @@ export function GrillaCockpitClient({
                           ? "🔍 En QC"
                           : item.status === "uploaded"
                             ? "✅ Subido"
-                            : "⏸️ En espera de publicar"}
+                            : "✅ Listo para subir"}
                       </span>
                     </div>
 
@@ -3244,7 +3251,7 @@ export function GrillaCockpitClient({
                             onClick={() => setVideoQcState(item.qcKey, "approved")}
                             className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"
                           >
-                            ✅ Aprobar
+                            ✅ Listo para subir
                           </button>
                         )}
                         {item.status === "waiting" && (
@@ -3275,7 +3282,7 @@ export function GrillaCockpitClient({
                             }
                             className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-[10px]"
                           >
-                            ⏸️ En espera
+                            ✅ Listo para subir
                           </button>
                         )}
                       </div>
@@ -3391,7 +3398,7 @@ export function GrillaCockpitClient({
                           className="cursor-pointer touch-manipulation ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10.5px] flex items-center gap-1 shadow-xs"
                         >
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>Está listo</span>
+                          <span>Listo para subir</span>
                         </button>
                       </div>
 
