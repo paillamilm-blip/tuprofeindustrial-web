@@ -1671,22 +1671,25 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
   {
     id: "backup-pareja4-ig",
     title: "El cateto que falta: aquí se resta",
-    duration: "34.5 s",
+    duration: "37.9 s",
     theme: "consola_reto",
     status: "Inédito · Listo para publicar (IG)",
     statusTone: "inedito",
     note: "Pareja 4 · molde reto · Consola verde: hipotenusa 13 cm y cateto 5 cm → raíz de 144 = 12 cm. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4",
+    mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4?v=2",
     mp4Name: "PAREJA4-INSTAGRAM-CATETO.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
     coverName: "PAREJA4-INSTAGRAM-CATETO.jpg",
     finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-instagram-cateto/pareja4-instagram-cateto.mp4",
-    copyText: `Con la hipotenusa conocida, el cateto no se suma. Hipotenusa 13 cm y un cateto de 5 cm: se despeja raíz de 13² − 5², raíz de 144, y el otro cateto mide 12 cm.
+    copyText: `¿Puedes resolverlo mentalmente en 5 segundos?
+El 80 % suma los dos lados cuando ya tiene la hipotenusa (13 cm y 5 cm) y cae en la trampa.
 
-👉 Guárdalo para practicar.
+🔥 Tu reto al final: si los catetos miden 6 cm y 8 cm, ¿cuánto mide la hipotenusa? Comenta tu resultado sin mirar.
 
-Creado con IA. #tuprofeindustrial #matematicas #paes #calculomental`,
-    sizeMb: 2.8,
+👉 Guárdalo para tu próxima prueba.
+
+Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
+    sizeMb: 3.0,
     qcDefaultPending: true,
   },
   {
