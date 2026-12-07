@@ -237,15 +237,15 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
         minutesFromMidnight: 13 * 60 + 30,
         category: "whatsapp",
         role: "matias",
-        title: "Difusión WhatsApp: Arranque Semana de Funciones",
-        detail: "Compartir inicio de serie «Radiografía de una Función» y abrir cupos de diciembre.",
+        title: "Difusión WhatsApp: Arranque Semana (Caída Libre 5 kg vs 2 kg)",
+        detail: "Compartir el reto físico de las 13:00 y abrir cupos de tutorías de diciembre.",
         copies: [
           {
             key: "lun1330-wa",
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Hola! 👋 Esta semana arrancamos serie nueva en @tuprofeindustrial dedicada 100% a *Funciones y Análisis Preliminar* (clave para exámenes finales de Cálculo/Álgebra y nivelación de Ingeniería). Hoy a las 13:00 vimos las 2 prohibiciones del Dominio Real. Si necesitas preparar un examen o asegurar el semestre con Tutorías personalizadas, escríbeme por acá y coordinamos horario 📐🚀`,
+            text: `¡Hola! 👋 Esta semana arrancamos en @tuprofeindustrial con todo en Física, Funciones y Cálculo. Hoy a las 13:00 vimos un clásico donde cae el 80%: si sueltas 5 kg y 2 kg al mismo tiempo en vacío, ¿cuál llega primero? Si necesitas preparar exámenes finales o nivelación con Tutorías personalizadas, escríbeme por acá y coordinamos horario 📐🚀`,
           },
         ],
       },
@@ -316,83 +316,46 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
       {
         id: "vid-lun-1300-ig",
         time: "13:00",
-        title: "IG Consola: 2 Prohibiciones del Dominio Real",
-        duration: "47.2s",
-        mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-        mp4Name: "LUNES-1300-ig-dominio-real.mp4",
-        coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
-        coverName: "LUNES-1300-ig-dominio-real.jpg",
+        title: "IG Pizarra: Caen igual (5 kg y 2 kg)",
+        duration: "31.0s",
+        mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4",
+        mp4Name: "PAREJA3-IG-MITO-CAIDA.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+        coverName: "PAREJA3-IG-MITO-CAIDA.jpg",
       },
       {
         id: "vid-lun-1300-tt",
         time: "13:00",
-        title: "TikTok Blanco: Trampa del Dominio Real",
-        duration: "31.1s",
-        mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
-        mp4Name: "LUNES-1300-tiktok-dominio-real.mp4",
-        coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
-        coverName: "LUNES-1300-tiktok-dominio-real.jpg",
+        title: "TikTok Cuadriculada: 5 kg y 2 kg caen igual",
+        duration: "43.0s",
+        mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CAIDA-LIBRE.mp4",
+        mp4Name: "PAREJA3-TIKTOK-CAIDA-LIBRE.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CAIDA-LIBRE.jpg",
+        coverName: "PAREJA3-TIKTOK-CAIDA-LIBRE.jpg",
       },
       {
         id: "vid-lun-2100-ig",
         time: "21:00",
-        title: "IG Dato Nocturno: ¿Por qué 1/0 rompe todo?",
-        duration: "56.9s",
-        mp4Url: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
-        mp4Name: "LUNES-2100-ig-dividir-por-cero.mp4",
-        coverUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
-        coverName: "LUNES-2100-ig-dividir-por-cero.jpg",
+        title: "IG Nadie te enseñó: El % se puede invertir",
+        duration: "40.0s",
+        mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+        mp4Name: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+        coverName: "PAREJA6-IG-NADIE-TE-ENSENO.jpg",
       },
       {
         id: "vid-lun-2100-tt",
         time: "21:00",
-        title: "TikTok Blanco: ¿Por qué 1/0 no es infinito?",
-        duration: "29.1s",
-        mp4Url: "/motor-assets/videos/LUNES-2100-tiktok-dividir-por-cero.mp4",
-        mp4Name: "LUNES-2100-tiktok-dividir-por-cero.mp4",
-        coverUrl: "/motor-assets/portadas/LUNES-2100-tiktok-dividir-por-cero.jpg",
-        coverName: "LUNES-2100-tiktok-dividir-por-cero.jpg",
+        title: "TikTok Zoom: 32 × 11 sin lápiz",
+        duration: "57.0s",
+        mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
+        mp4Name: "PAREJA6-TIKTOK-ZOOM.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
+        coverName: "PAREJA6-TIKTOK-ZOOM.jpg",
       },
     ],
-    carousels: [
-      {
-        id: "car-lun-1300",
-        title: "Carrusel 8 Láminas: Dominio Real √(x-3)/(x-5)",
-        subtitle: "Incluye Slide 7 Formulario de Bolsillo",
-        folderPath: "/motor-assets/carruseles/lunes-1300-dominio-real",
-        slides: SLIDE_NAMES_8,
-      },
-    ],
-    stories: [
-      {
-        id: "st-lun-1300-1",
-        title: "13:00 Encuesta Dominio Real",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/lunes-1300-historia-01-encuesta.png",
-        downloadName: "lunes-1300-historia-01-encuesta.png",
-      },
-      {
-        id: "st-lun-1300-2",
-        title: "13:00 Tutorías Exámenes",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/lunes-1300-historia-02-clases.png",
-        downloadName: "lunes-1300-historia-02-clases.png",
-      },
-      {
-        id: "st-lun-2100-1",
-        title: "21:00 Encuesta ¿1/0 es infinito?",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/lunes-2100-historia-01-encuesta.png",
-        downloadName: "lunes-2100-historia-01-encuesta.png",
-      },
-      {
-        id: "st-lun-2100-2",
-        title: "21:00 Dato Nocturno · Tutorías",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/lunes-2100-historia-02-clases.png",
-        downloadName: "lunes-2100-historia-02-clases.png",
-      },
-    ],
+    carousels: [],
+    stories: [],
   },
 
   mar01: {
@@ -471,7 +434,7 @@ Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
         minutesFromMidnight: 13 * 60 + 30,
         category: "whatsapp",
         role: "matias",
-        title: "Difusión WhatsApp: Capítulo 2 (Ceros y Tabla de Signos)",
+        title: "Difusión WhatsApp: Ley de Hooke F = k·x (3 Errores Clásicos)",
         detail: "Enviar resumen práctico a contactos y recordar disponibilidad de diciembre.",
         copies: [
           {
@@ -479,7 +442,7 @@ Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Buen martes! 📐 Ya está arriba la Parte 2 de Análisis Preliminar de Funciones: cómo sacar cortes con los ejes, ceros y zonas positivas/negativas en menos de un minuto. Si tienes examen final esta o la próxima semana, escríbeme para agendar tu Tutoría personalizada 💬`,
+            text: `¡Buen martes! 🧲 Hoy a las 13:00 vimos los 3 errores que arruinan un ejercicio de Ley de Hooke (unidades en metros, usar Δx y revisar el límite elástico). Si tienes examen final esta o la próxima semana, escríbeme para agendar tu Tutoría personalizada 💬`,
           },
         ],
       },
@@ -554,43 +517,48 @@ Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
     ],
     videos: [
       {
+        id: "vid-mar-1300-ig",
+        time: "13:00",
+        title: "IG Consola Error: 3 Errores con Ley de Hooke",
+        duration: "83.6s",
+        mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4?v=2",
+        mp4Name: "COMODIN-ig-hooke.mp4",
+        coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
+        coverName: "COMODIN-ig-hooke.jpg",
+      },
+      {
+        id: "vid-mar-1300-tt",
+        time: "13:00",
+        title: "TikTok Pizarra: El Resorte de la Ley de Hooke",
+        duration: "78.0s",
+        mp4Url: "/motor-assets/videos/COMODIN-tiktok-hooke.mp4?v=3",
+        mp4Name: "COMODIN-tiktok-hooke.mp4",
+        coverUrl: "/motor-assets/portadas/COMODIN-tiktok-hooke.jpg",
+        coverName: "COMODIN-tiktok-hooke.jpg",
+      },
+      {
         id: "vid-mar-2100-ig",
         time: "21:00",
-        title: "IG Dato Nocturno: El Punto de Equilibrio",
-        duration: "43.9s",
-        mp4Url: "/motor-assets/videos/MARTES-2100-ig-punto-equilibrio.mp4",
-        mp4Name: "MARTES-2100-ig-punto-equilibrio.mp4",
-        coverUrl: "/motor-assets/portadas/MARTES-2100-ig-punto-equilibrio.jpg",
-        coverName: "MARTES-2100-ig-punto-equilibrio.jpg",
+        title: "IG Consola Reto: El cateto que falta (aquí se resta)",
+        duration: "37.9s",
+        mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4?v=2",
+        mp4Name: "PAREJA4-INSTAGRAM-CATETO.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
+        coverName: "PAREJA4-INSTAGRAM-CATETO.jpg",
       },
       {
         id: "vid-mar-2100-tt",
         time: "21:00",
-        title: "TikTok Blanco: Punto de Equilibrio U(q) = 0",
-        duration: "29.1s",
-        mp4Url: "/motor-assets/videos/MARTES-2100-tiktok-punto-equilibrio.mp4",
-        mp4Name: "MARTES-2100-tiktok-punto-equilibrio.mp4",
-        coverUrl: "/motor-assets/portadas/MARTES-2100-tiktok-punto-equilibrio.jpg",
-        coverName: "MARTES-2100-tiktok-punto-equilibrio.jpg",
+        title: "TikTok Pizarra: Reto 5s el cateto que falta",
+        duration: "62.9s",
+        mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4?v=2",
+        mp4Name: "PAREJA4-TIKTOK-CATETO.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA4-TIKTOK-CATETO.jpg",
+        coverName: "PAREJA4-TIKTOK-CATETO.jpg",
       },
     ],
     carousels: [],
-    stories: [
-      {
-        id: "st-mar-2100-1",
-        title: "21:00 Encuesta ¿Qué es U(q) = 0?",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/martes-2100-historia-01-encuesta.png",
-        downloadName: "martes-2100-historia-01-encuesta.png",
-      },
-      {
-        id: "st-mar-2100-2",
-        title: "21:00 Dato Nocturno · Tutorías",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/martes-2100-historia-02-clases.png",
-        downloadName: "martes-2100-historia-02-clases.png",
-      },
-    ],
+    stories: [],
   },
 
   mie02: {
@@ -674,15 +642,15 @@ Creado con IA.
         minutesFromMidnight: 13 * 60 + 30,
         category: "whatsapp",
         role: "matias",
-        title: "Difusión WhatsApp: Capítulo 3 (Recorrido sin tantear)",
-        detail: "Compartir método algebraico + visual del Recorrido.",
+        title: "Difusión WhatsApp: Signo de una Función (Positiva vs Negativa)",
+        detail: "Compartir método visual con raíces sobre el eje X.",
         copies: [
           {
             key: "mie1330-wa",
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Mitad de semana! 🚀 Hoy en la serie de Funciones resolvimos uno de los puntos donde más descuentan en certámenes: cómo demostrar el *Recorrido (Imagen)* sin tantear números. Si quieres asegurar tu nota final con Tutorías personalizadas, escríbeme y reservamos bloque 📐`,
+            text: `¡Mitad de semana! 🚀 Hoy a las 13:00 vimos cómo leer el *Signo de una función* sin adivinar: las raíces cortan el eje X y definen las zonas donde f(x) > 0 o f(x) < 0. Si quieres asegurar tu nota final con Tutorías personalizadas, escríbeme y reservamos bloque 📐`,
           },
         ],
       },
@@ -757,84 +725,46 @@ Creado con IA.
       {
         id: "vid-mie-1300-ig",
         time: "13:00",
-        title: "IG Consola Mito: El Mito del Recorrido",
-        duration: "49.8s",
-        mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4?v=9",
-        mp4Name: "MIERCOLES-1300-ig-mito-recorrido.mp4",
-        coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg",
-        coverName: "MIERCOLES-1300-ig-mito-recorrido.jpg",
+        title: "IG Consola Pasos: Signo de una función",
+        duration: "38.0s",
+        mp4Url: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
+        mp4Name: "PAREJA8-IG-SIGNO.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
+        coverName: "PAREJA8-IG-SIGNO.jpg",
       },
       {
         id: "vid-mie-1300-tt",
         time: "13:00",
-        title: "TikTok Blanco: ¿Sabías que x² + 3 prohíbe infinitos números?",
-        duration: "33.6s",
-        mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4?v=9",
-        mp4Name: "MIERCOLES-1300-tiktok-recorrido.mp4",
-        coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg",
-        coverName: "MIERCOLES-1300-tiktok-recorrido.jpg",
+        title: "TikTok Consola: Signo positiva o negativa",
+        duration: "27.0s",
+        mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4",
+        mp4Name: "PAREJA8-TIKTOK-SIGNO.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg",
+        coverName: "PAREJA8-TIKTOK-SIGNO.jpg",
       },
       {
         id: "vid-mie-2100-ig",
         time: "21:00",
-        title: "IG Dato Nocturno: ¿Tiene Marcha Atrás? (Inyectividad)",
-        duration: "44.5s",
-        mp4Url: "/motor-assets/videos/MIERCOLES-2100-ig-inyectividad.mp4",
-        mp4Name: "MIERCOLES-2100-ig-inyectividad.mp4",
-        coverUrl: "/motor-assets/portadas/MIERCOLES-2100-ig-inyectividad.jpg",
-        coverName: "MIERCOLES-2100-ig-inyectividad.jpg",
+        title: "IG Consola Mito: ¿Toda función es par o impar?",
+        duration: "45.0s",
+        mp4Url: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
+        mp4Name: "PAREJA7-IG-MITO-PARIDAD.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
+        coverName: "PAREJA7-IG-MITO-PARIDAD.jpg",
       },
       {
         id: "vid-mie-2100-tt",
         time: "21:00",
-        title: "TikTok Blanco: ¿Sabías por qué √9 vale 3?",
-        duration: "34.2s",
-        mp4Url: "/motor-assets/videos/MIERCOLES-2100-tiktok-inyectividad.mp4",
-        mp4Name: "MIERCOLES-2100-tiktok-inyectividad.mp4",
-        coverUrl: "/motor-assets/portadas/MIERCOLES-2100-tiktok-inyectividad.jpg",
-        coverName: "MIERCOLES-2100-tiktok-inyectividad.jpg",
+        title: "TikTok Mito: ¿Toda función es par o impar?",
+        duration: "26.6s",
+        mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=2",
+        mp4Name: "PAREJA7-TIKTOK-PARIDAD.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg",
+        coverName: "PAREJA7-TIKTOK-PARIDAD.jpg",
       },
     ],
-    carousels: [
-      {
-        id: "car-mie-1300",
-        title: "Carrusel 9 Láminas: Mito del Recorrido + Acertijo",
-        subtitle: "Incluye Slide 7 Formulario + Slide 8 Acertijo",
-        folderPath: "/motor-assets/carruseles/miercoles-1300-mito-recorrido",
-        slides: SLIDE_NAMES_9,
-        sheetUrl: "/motor-assets/carruseles/miercoles-1300-mito-recorrido/carrusel_hoja_completa.jpg",
-      },
-    ],
-    stories: [
-      {
-        id: "st-mie-1300-1",
-        title: "13:00 Encuesta Mito del Recorrido",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/miercoles-1300-historia-01-encuesta.png",
-        downloadName: "miercoles-1300-historia-01-encuesta.png",
-      },
-      {
-        id: "st-mie-1300-2",
-        title: "13:00 Tutorías Exámenes",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/miercoles-1300-historia-02-clases.png",
-        downloadName: "miercoles-1300-historia-02-clases.png",
-      },
-      {
-        id: "st-mie-2100-1",
-        title: "21:00 Encuesta ¿Cuánto vale √9?",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/miercoles-2100-historia-01-encuesta.png",
-        downloadName: "miercoles-2100-historia-01-encuesta.png",
-      },
-      {
-        id: "st-mie-2100-2",
-        title: "21:00 Dato Nocturno · Tutorías",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/miercoles-2100-historia-02-clases.png",
-        downloadName: "miercoles-2100-historia-02-clases.png",
-      },
-    ],
+    carousels: [],
+    stories: [],
   },
 
   jue03: {
@@ -913,15 +843,15 @@ Creado con IA.
         minutesFromMidnight: 13 * 60 + 30,
         category: "whatsapp",
         role: "matias",
-        title: "Difusión WhatsApp: Capítulo 4 (Paridad + Formulario PDF)",
-        detail: "Compartir atajo de paridad y enlace al Formulario Maestro de Ingeniería.",
+        title: "Difusión WhatsApp: Continuidad y el Hueco en x = 2",
+        detail: "Compartir diferencia entre f(2) y límite en cálculo.",
         copies: [
           {
             key: "jue1330-wa",
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Hola! 👋 En el video de las 13:00 vimos el test de *Paridad f(-x)* (función par vs impar) para ahorrar la mitad del tiempo al analizar gráficas e integrales. Si estás preparando finales de diciembre o nivelación Cálculo Cero, escríbeme para coordinar tus Tutorías personalizadas 📐`,
+            text: `¡Hola! 👋 En el video de las 13:00 vimos *Continuidad*: cuándo una función tiene un hueco en x = 2 aunque la curva parezca normal. Si estás preparando finales de diciembre o nivelación de Cálculo, escríbeme para coordinar tus Tutorías personalizadas 📐`,
           },
         ],
       },
@@ -1000,84 +930,46 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenier
       {
         id: "vid-jue-1300-ig",
         time: "13:00",
-        title: "IG Consola Pasos: Simetría y Paridad f(−x)",
-        duration: "45.1s",
-        mp4Url: "/motor-assets/videos/JUEVES-1300-ig-paridad.mp4",
-        mp4Name: "JUEVES-1300-ig-paridad.mp4",
-        coverUrl: "/motor-assets/portadas/JUEVES-1300-ig-paridad.jpg",
-        coverName: "JUEVES-1300-ig-paridad.jpg",
+        title: "IG Consola Mito: Continuidad (El hueco)",
+        duration: "38.0s",
+        mp4Url: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
+        mp4Name: "PAREJA5R-IG-CONTINUIDAD.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
+        coverName: "PAREJA5R-IG-CONTINUIDAD.jpg",
       },
       {
         id: "vid-jue-1300-tt",
         time: "13:00",
-        title: "TikTok Cian: El Test f(−x) que ahorra medio examen",
-        duration: "33.1s",
-        mp4Url: "/motor-assets/videos/JUEVES-1300-tiktok-paridad.mp4",
-        mp4Name: "JUEVES-1300-tiktok-paridad.mp4",
-        coverUrl: "/motor-assets/portadas/JUEVES-1300-tiktok-paridad.jpg",
-        coverName: "JUEVES-1300-tiktok-paridad.jpg",
+        title: "TikTok Consola: El hueco que rompe la gráfica",
+        duration: "29.0s",
+        mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4?v=2",
+        mp4Name: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+        coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
+        coverName: "PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
       },
       {
         id: "vid-jue-2100-ig",
         time: "21:00",
-        title: "IG Consola Pasos: Calcula el ángulo sin probar 24 tiros (35°)",
-        duration: "63.0s",
-        mp4Url: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4?v=4",
-        mp4Name: "JUEVES-2100-ig-angulo.mp4",
-        coverUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
-        coverName: "JUEVES-2100-ig-angulo.jpg",
+        title: "IG Dato Nocturno: ¿Por qué a⁰ = 1 y no da cero?",
+        duration: "55.5s",
+        mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4",
+        mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
+        coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
+        coverName: "NOCTURNO-01-elevado-a-cero.jpg",
       },
       {
         id: "vid-jue-2100-tt",
         time: "21:00",
-        title: "TikTok Cian: 45° no siempre le achunta (24 ángulos → 35°)",
-        duration: "54.3s",
-        mp4Url: "/motor-assets/videos/JUEVES-2100-tiktok-angulo.mp4",
-        mp4Name: "JUEVES-2100-tiktok-angulo.mp4",
-        coverUrl: "/motor-assets/portadas/JUEVES-2100-tiktok-angulo.jpg",
-        coverName: "JUEVES-2100-tiktok-angulo.jpg",
+        title: "TikTok Dato Nocturno: ¿Por qué 2⁻³ = 1/8?",
+        duration: "59.0s",
+        mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4",
+        mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
+        coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg",
+        coverName: "NOCTURNO-02-exponente-negativo.jpg",
       },
     ],
-    carousels: [
-      {
-        id: "car-jue-1300",
-        title: "Carrusel 9 Láminas: Simetría y Paridad f(−x) + Acertijo",
-        subtitle: "Incluye Slide 7 Formulario + Slide 8 Acertijo",
-        folderPath: "/motor-assets/carruseles/jueves-1300-paridad",
-        slides: SLIDE_NAMES_9,
-        sheetUrl: "/motor-assets/carruseles/jueves-1300-paridad/carrusel_hoja_completa.jpg",
-      },
-    ],
-    stories: [
-      {
-        id: "st-jue-1300-1",
-        title: "13:00 Encuesta Paridad f(−x)",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/jueves-1300-historia-01-encuesta.png",
-        downloadName: "jueves-1300-historia-01-encuesta.png",
-      },
-      {
-        id: "st-jue-1300-2",
-        title: "13:00 Tutorías Exámenes",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/jueves-1300-historia-02-clases.png",
-        downloadName: "jueves-1300-historia-02-clases.png",
-      },
-      {
-        id: "st-jue-2100-1",
-        title: "21:00 Encuesta Tiro Parabólico (35° vs 45°)",
-        tag: "Encuesta 9:16",
-        url: "/motor-assets/historias/jueves-2100-historia-01-encuesta.png",
-        downloadName: "jueves-2100-historia-01-encuesta.png",
-      },
-      {
-        id: "st-jue-2100-2",
-        title: "21:00 Tiro Parabólico · Tutorías",
-        tag: "DM «TUTORÍA» 9:16",
-        url: "/motor-assets/historias/jueves-2100-historia-02-clases.png",
-        downloadName: "jueves-2100-historia-02-clases.png",
-      },
-    ],
+    carousels: [],
+    stories: [],
   },
 
   vie04: {
@@ -1591,375 +1483,7 @@ Creado con IA. #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
   },
 };
 
-export const BACKUP_VIDEOS: BackupVideoItem[] = [
-  {
-    id: "backup-hooke-ig",
-    title: "Física · 3 Errores con la Ley de Hooke (IG)",
-    duration: "83.6 s",
-    theme: "consola_error",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Unidades en metros, extensión vs largo total y límite elástico (modelo elastoplástico).",
-    mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4?v=2",
-    mp4Name: "COMODIN-ig-hooke.mp4",
-    coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
-    coverName: "COMODIN-ig-hooke.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-ig-ley-hooke.mp4",
-    sizeMb: 6.2,
-    qcDefaultPending: true,
-    copyText: `Estos 3 errores arruinan una cuenta correcta con la Ley de Hooke (F = k·x) ⚠️🧲
-
-1️⃣ Meter centímetros en lugar de metros.
-2️⃣ Usar el largo total en vez de la extensión Δx = 0,25 − 0,20 = 0,05 m.
-3️⃣ Ignorar el límite elástico (deformación permanente).
-
-👉 Dentro del límite: ¿qué fuerza corresponde a 8 cm de extensión con k = 200 N/m?
-📲 Mándaselo por DM a tu compañero de Física y guárdalo.
-💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus pruebas.
-
-Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
-  },
-  {
-    id: "backup-hooke-tt",
-    title: "Física · El Resorte de la Ley de Hooke (TikTok)",
-    duration: "78.0 s",
-    theme: "pizarra_acrilica",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pizarra acrílica blanca con resorte vivo y comparación antes/después del límite elástico.",
-    mp4Url: "/motor-assets/videos/COMODIN-tiktok-hooke.mp4?v=3",
-    mp4Name: "COMODIN-tiktok-hooke.mp4",
-    coverUrl: "/motor-assets/portadas/COMODIN-tiktok-hooke.jpg",
-    coverName: "COMODIN-tiktok-hooke.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/resorte-tiktok-ley-hooke.mp4",
-    sizeMb: 6.3,
-    qcDefaultPending: true,
-    copyText: `Si sueltas el resorte, ¿siempre vuelve igual? ⚠️🧲 Con límite elástico de 10 cm, pasar a 15 cm deja deformación permanente (F = 0 N no siempre significa x = 0 cm). 🔥 Reto al final: si llegamos a 12 cm y descargamos, ¿cuánto queda? Comenta tu respuesta 👇 Creado con IA. #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
-  },
-  {
-    id: "backup-nocturno-01",
-    title: "Dato Nocturno: ¿Por qué a⁰ = 1 y no da cero?",
-    duration: "55.5 s",
-    theme: "consola_noche",
-    status: "Inédito · Falta IG y TikTok",
-    statusTone: "inedito",
-    note: "v2 con Paso 4 vivo en el plano (0, 1) + Pulse Groove + Outro 2 s.",
-    mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4?v=2",
-    mp4Name: "NOCTURNO-01-elevado-a-cero.mp4",
-    coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg?v=2",
-    coverName: "NOCTURNO-01-elevado-a-cero.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/nocturno-01-por-que-elevado-a-cero-da-uno.mp4",
-    copyText: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
-
-En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
-
-👉 Ahora tú: ¿Cuánto da (-3)⁰ y cuánto da -3⁰? Te leo en comentarios.
-📲 Envíale esta demostración por DM a un compañero y guárdala.
-💬 Comenta «TUTORÍA» para preparar certámenes o nivelación (o «FORMULARIO» por el PDF al DM).
-
-Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
-  },
-  {
-    id: "backup-nocturno-02",
-    title: "Dato Nocturno: ¿Por qué 2⁻³ = 1/8? (Exp. Negativos)",
-    duration: "59.0 s",
-    theme: "consola_noche",
-    status: "Ya en IG · Falta TikTok",
-    statusTone: "parcial",
-    note: "v2 con Paso 4 animado (área positiva x < 0), portada limpia sin 2☐³ + Analytical Mind + Outro 2 s.",
-    mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4?v=2",
-    mp4Name: "NOCTURNO-02-exponente-negativo.mp4",
-    coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg?v=2",
-    coverName: "NOCTURNO-02-exponente-negativo.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Publicar/COMODINES/nocturno-02-por-que-exponente-negativo-invierte.mp4",
-    copyText: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
-
-2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
-
-👉 ¿Cuánto es (-2)⁻³ y cuánto es -(2)⁻³? Te leo en comentarios.
-📲 Mándaselo por DM a ese compañero que aún duda con los exponentes negativos.
-💬 Comenta «TUTORÍA» y te escribo al DM para reforzar tus ramos (o «FORMULARIO» por el PDF gratis).
-
-Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
-  },
-
-  /* ── PAREJAS 3 A 6 · renders 03-12 dic (calendario en lib/grilla-parejas.ts) ── */
-  {
-    id: "backup-pareja3-ig",
-    title: "Caen igual: 5 kg y 2 kg",
-    duration: "53.7 s",
-    theme: "consola_mito",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 3 · molde mito_realidad · Consola mito: 5 kg y 2 kg soltados desde 20 m llegan en 2,02 s. Copy armado con el gancho y el cierre del guion (esta pareja no tiene publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=3",
-    mp4Name: "PAREJA3-IG-MITO-CAIDA.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
-    coverName: "PAREJA3-IG-MITO-CAIDA.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja3-ig-mito-caida/pareja3-ig-mito-caida.mp4",
-    copyText: `¿Mito o verdad? Si pesa más, cae más rápido y llega antes. Los soltamos desde veinte metros, al mismo tiempo y sin empujar: en el vacío caen en 2,02 s los dos. El peso cambia la fuerza, no la caída.
-
-👉 Guarda este video para tu examen.
-
-Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
-    sizeMb: 3.9,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja3-tt",
-    title: "5 kg y 2 kg caen igual",
-    duration: "21.4 s",
-    theme: "pizarra_cuadriculada",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 3 · carrera A/B en pizarra cuadriculada: 21 s, cierra solo con la misma idea del reel. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4?v=3",
-    mp4Name: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
-    coverName: "PAREJA3-TIKTOK-CARRERA-AB.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja3-tiktok-carrera-ab/pareja3-tiktok-carrera-ab.mp4",
-    copyText: `¿Llega antes el de cinco kilos? Los soltamos desde veinte metros, a la vez. Casi todos apuestan por el pesado: los dos, en 2,02 segundos.
-
-👉 Guarda este video para tu prueba.
-
-Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
-    sizeMb: 2.1,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja4-ig",
-    title: "El cateto que falta: aquí se resta",
-    duration: "37.9 s",
-    theme: "consola_reto",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 4 · molde reto · Consola verde: hipotenusa 13 cm y cateto 5 cm → raíz de 144 = 12 cm. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4?v=2",
-    mp4Name: "PAREJA4-INSTAGRAM-CATETO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
-    coverName: "PAREJA4-INSTAGRAM-CATETO.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-instagram-cateto/pareja4-instagram-cateto.mp4",
-    copyText: `¿Puedes resolverlo mentalmente en 5 segundos?
-El 80 % suma los dos lados cuando ya tiene la hipotenusa (13 cm y 5 cm) y cae en la trampa.
-
-🔥 Tu reto al final: si los catetos miden 6 cm y 8 cm, ¿cuánto mide la hipotenusa? Comenta tu resultado sin mirar.
-
-👉 Guárdalo para tu próxima prueba.
-
-Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
-    sizeMb: 3.0,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja4-tt",
-    title: "Reto de cinco segundos: el cateto",
-    duration: "62.9 s",
-    theme: "pizarra_acrilica",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 4 · reto de 62.9 s (ritmo pausado) en pizarra acrílica: ejemplo 3-4-5 y reto 5-12-13. Copy del guion (sin publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4?v=2",
-    mp4Name: "PAREJA4-TIKTOK-CATETO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA4-TIKTOK-CATETO.jpg",
-    coverName: "PAREJA4-TIKTOK-CATETO.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja4-tiktok-cateto/pareja4-tiktok-cateto.mp4",
-    copyText: `¿El 80 % falla aquí: sumas o restas cuando ya tienes la hipotenusa?
-Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 cm y 5 cm).
-
-🔥 Comenta si sacaste el cateto antes que terminara la cuenta regresiva.
-
-👉 Guárdalo para practicar.
-
-Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
-    sizeMb: 3.8,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja6-ig",
-    title: "NADIE TE ENSEÑÓ: el % se puede invertir",
-    duration: "40.0 s",
-    theme: "pizarra_acrilica",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 6 · molde nadie_te_enseno · Pizarra acrílica: 16% de 50 = 50% de 16 = 8 · Kit del motor (publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-    mp4Name: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
-    coverName: "PAREJA6-IG-NADIE-TE-ENSENO.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja6-ig-nadie-te-enseno/pareja6-ig-nadie-te-enseno.mp4",
-    copyText: `El 16% de 50 se calcula en tres segundos si le das la vuelta: a% de b es lo mismo que b% de a, así que basta con la mitad de 16. El atajo que no enseñan en la sala y que en la PAES ahorra un cálculo por alternativa.
-
-✍️ Ahora tú: ¿Cuánto es el 18% de 50, mentalmente?
-
-¿Con qué porcentaje te conviene invertir la cuenta? 👇
-
-Creado con IA. #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
-    sizeMb: 3.5,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja6-tt",
-    title: "32 POR 11 SIN LÁPIZ",
-    duration: "58.1 s",
-    theme: "pizarra_cuadriculada",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 6 · pizarra cuadriculada con zoom: separa, suma y mete al medio (352) · Kit del motor (publicacion.json).",
-    mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
-    mp4Name: "PAREJA6-TIKTOK-ZOOM.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
-    coverName: "PAREJA6-TIKTOK-ZOOM.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja6-tiktok-zoom/pareja6-tiktok-zoom.mp4",
-    copyText: `32 × 11 sin lápiz: separa, suma y mete al medio ⚡ ¿Con qué número lo probaste primero? 👇
-
-Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
-    sizeMb: 4.9,
-    qcDefaultPending: true,
-  },
-
-  /* ── PAREJA 5R · reemplazo de 1/0 (09 dic) · renders del 05 dic ── */
-  {
-    id: "backup-pareja5r-ig",
-    title: "Continuidad: ¿cuándo se rompe una función?",
-    duration: "44.3 s",
-    theme: "consola_pasos",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 5R · render de continuidad en consola paso a paso (1080×1920, 44,3 s). Auditado visualmente y listo para publicar.",
-    mp4Url: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
-    mp4Name: "PAREJA5R-IG-CONTINUIDAD.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
-    coverName: "PAREJA5R-IG-CONTINUIDAD.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5r-ig-continuidad/pareja5r-ig-continuidad/pareja5r-ig-continuidad.mp4",
-    copyText: `Cómo saber si una función es continua en un punto: valor, límite y límites laterales que coinciden. Con f(x) = (x² − 4)/(x − 2), el límite en x = 2 vale 4 pero f(2) no existe: es una discontinuidad evitable. Contenido creado con IA y voz sintética.
-
-✍️ Ahora tú: ¿Y en f(x) = 1/(x − 1), qué pasa en x = 1?
-
-¿Lo resolviste igual? 👇
-
-#tuprofeindustrial #continuidad #limites #calculo #ingenieria`,
-    sizeMb: 4.0,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja5r-tt",
-    title: "El hueco que rompe la gráfica",
-    duration: "21.1 s",
-    theme: "consola_pasos",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 5R · corte TikTok sin mención cruzada (Lección 70). Auditado y listo para publicar.",
-    mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4?v=2",
-    mp4Name: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
-    coverName: "PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja5r-tiktok-continuidad/pareja5r-tiktok-continuidad/pareja5r-tiktok-continuidad.mp4",
-    copyText: `El hueco que rompe la gráfica: continuidad en un punto ¿Y si definimos f(2) = 4? Cuéntame en comentarios 👇
-
-Creado con IA.
-
-#tuprofeindustrial #continuidad #limites #calculo`,
-    sizeMb: 1.9,
-    qcDefaultPending: true,
-  },
-
-  /* ── PAREJAS 7 Y 8 · institucionales (12 y 13 dic) ── */
-  {
-    id: "backup-pareja7-ig",
-    title: "MITO: ¿toda función es par o impar?",
-    duration: "45.0 s",
-    theme: "consola_mito",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 7 · render institucional inst-04 (1080×1920, 45 s). Auditado y con copy listo.",
-    mp4Url: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
-    mp4Name: "PAREJA7-IG-MITO-PARIDAD.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
-    coverName: "PAREJA7-IG-MITO-PARIDAD.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-04-mito-paridad.mp4",
-    copyText: `¿Toda función es par o impar? ¡FALSO! ⚠️📉
-
-Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con -f(x). La paridad es una propiedad especial, no obligatoria.
-
-🔥 Ahora tú: ¿g(x) = x³ + 1 es par, impar o ninguna? Te leo abajo.
-📲 Envíale este test de 10 segundos a tu compañero de Cálculo y guárdalo.
-💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus certámenes.
-
-Creado con IA. #tuprofeindustrial #funciones #paridad #calculo #ingenieria`,
-    sizeMb: 3.4,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja7-tt",
-    title: "MITO: ¿toda función es par o impar? (TikTok)",
-    duration: "24.8 s",
-    theme: "consola_mito",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 7 · corte TikTok con resultado pausado (Lección 70). Auditado y listo para publicar.",
-    mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=2",
-    mp4Name: "PAREJA7-TIKTOK-PARIDAD.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg",
-    coverName: "PAREJA7-TIKTOK-PARIDAD.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja7-tiktok-paridad/pareja7-tiktok-paridad/pareja7-tiktok-paridad.mp4",
-    copyText: `Mito: ¿toda función es par o impar? ¿Y g(x) = x³ + 1? ¿Par, impar o ninguna? Te leo en comentarios 👇
-
-Creado con IA.
-
-#tuprofeindustrial #paridad #funciones #calculo`,
-    sizeMb: 2.0,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja8-ig",
-    title: "Signo de una función: ¿positiva o negativa?",
-    duration: "42.7 s",
-    theme: "consola_noche",
-    status: "Inédito · Listo para publicar (IG)",
-    statusTone: "inedito",
-    note: "Pareja 8 · render institucional inst-06 (1080×1920, 42,7 s). Auditado y con copy listo.",
-    mp4Url: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
-    mp4Name: "PAREJA8-IG-SIGNO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
-    coverName: "PAREJA8-IG-SIGNO.jpg",
-    finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-06-noche-signo.mp4",
-    copyText: `Signo de una función: positiva o negativa sin adivinar 🧠📈
-
-Para f(x) = x² - 4:
-1️⃣ Encuentra los ceros: x = -2 y x = 2.
-2️⃣ Evalúa un punto de prueba en el centro: f(0) = -4 < 0.
-3️⃣ Concluye los intervalos sin probar mil valores.
-
-🔥 Ahora tú: ¿Dónde es negativa g(x) = x² - 9? Comenta el intervalo.
-📲 Guárdalo para tu certamen y compártelo por DM con tu grupo de Cálculo.
-💬 Comenta «FORMULARIO» por el PDF al DM o «TUTORÍA» para entrenar ejercicios paso a paso.
-
-Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
-    sizeMb: 3.6,
-    qcDefaultPending: true,
-  },
-  {
-    id: "backup-pareja8-tt",
-    title: "Signo de una función (TikTok)",
-    duration: "25.9 s",
-    theme: "consola_noche",
-    status: "Inédito · Listo para publicar (TikTok)",
-    statusTone: "inedito",
-    note: "Pareja 8 · corte TikTok del signo en consola noche (1080×1920, 25,9 s). Auditado y listo para publicar.",
-    mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4",
-    mp4Name: "PAREJA8-TIKTOK-SIGNO.mp4",
-    coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg",
-    coverName: "PAREJA8-TIKTOK-SIGNO.jpg",
-    finderPath: "~/Downloads/tuprofeindustrial-videos/salida/pareja8-tiktok-signo/pareja8-tiktok-signo/pareja8-tiktok-signo.mp4",
-    copyText: `Signo de una función: positiva o negativa sin adivinar ¿Dónde es negativa g(x) = x² − 9? Te leo en comentarios 👇
-
-Creado con IA.
-
-#tuprofeindustrial #signodeunafuncion #funciones #calculo`,
-    sizeMb: 2.0,
-    qcDefaultPending: true,
-  },
-];
+export const BACKUP_VIDEOS: BackupVideoItem[] = [];
 
 export const QUOTES_WA = [
   {

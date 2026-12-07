@@ -1349,7 +1349,7 @@ export function GrillaCockpitClient({
       status: "✅ Videos + Portadas v6 Listos (2/2)",
       badgeColor: "bg-blue-600 text-white font-black",
       cardBg: "bg-blue-50 border-blue-300 text-blue-950",
-      topicsSummary: "13:00 Caída Libre (Reto 50 m) · 21:00 3 Hacks sin Lápiz",
+      topicsSummary: "13:00 Caída Libre (5 kg vs 2 kg) · 21:00 Hacks sin Lápiz (% y ×11)",
       key: "lun30" as DayKey,
       readiness: {
         ready: [
@@ -1364,15 +1364,15 @@ export function GrillaCockpitClient({
       slots: [
         {
           time: "13:00",
-          title: "Caída Libre: ¿Cuál llega primero y cuál choca más rápido?",
+          title: "Física · Caída libre: ¿El más pesado llega antes? (5 kg vs 2 kg)",
           format: "Reel / TikTok + Portada v6",
-          hook: "Reto físico de 50 m vs 20 m resuelto en segundos.",
+          hook: "Galileo en vacío: la masa se cancela y ambos caen con la misma aceleración g.",
         },
         {
           time: "21:00",
-          title: "Dato Nocturno: 3 Hacks para resolver sin lápiz",
+          title: "Hacks sin lápiz: El % invertible (IG) y 32 × 11 (TikTok)",
           format: "Reel / TikTok + Portada v6",
-          hook: "Atajos visuales y numéricos que te ahorran medio certamen.",
+          hook: "16% de 50 = 50% de 16 (IG) y separación 3 _ 2 → 352 en segundos (TikTok).",
         },
       ],
     },
@@ -1382,7 +1382,7 @@ export function GrillaCockpitClient({
       status: "✅ Videos + Portadas v6 Listos (2/2)",
       badgeColor: "bg-slate-800 text-white font-black",
       cardBg: "bg-white border-slate-300 text-slate-900",
-      topicsSummary: "13:00 Ley de Hooke F = kx · 21:00 Cateto Opuesto",
+      topicsSummary: "13:00 Ley de Hooke F = kx · 21:00 Pitágoras (El Cateto que Falta)",
       key: "mar01" as DayKey,
       readiness: {
         ready: [
@@ -1396,15 +1396,15 @@ export function GrillaCockpitClient({
       slots: [
         {
           time: "13:00",
-          title: "Ley de Hooke: ¿Cuánto se estira el resorte?",
+          title: "Física · Ley de Hooke: 3 errores (IG) y ¿vuelve igual? (TikTok)",
           format: "Reel / TikTok + Portada v6",
-          hook: "De la fuerza elástica F = kx a la gráfica lineal paso a paso.",
+          hook: "Metros, extensión Δx y límite elástico permanente en resortes.",
         },
         {
           time: "21:00",
-          title: "Dato Nocturno: ¿Por qué el Cateto Opuesto cambia?",
+          title: "Pitágoras · Reto de 5 segundos: El cateto que falta (aquí se resta)",
           format: "Reel / TikTok + Portada v6",
-          hook: "Referencia angular en triángulos rectángulos sin memorizar fórmulas.",
+          hook: "Trampa clásica de sumar cuando ya tienes la hipotenusa (13 cm y 5 cm → 12 cm).",
         },
       ],
     },
@@ -1414,7 +1414,7 @@ export function GrillaCockpitClient({
       status: "✅ Videos + Portadas v6 Listos (2/2)",
       badgeColor: "bg-slate-800 text-white font-black",
       cardBg: "bg-white border-slate-300 text-slate-900",
-      topicsSummary: "13:00 Signo de f(x) · 21:00 Simetría y Paridad",
+      topicsSummary: "13:00 Signo de f(x) · 21:00 Mito de Paridad f(-x)",
       key: "mie02" as DayKey,
       readiness: {
         ready: [
@@ -1428,15 +1428,15 @@ export function GrillaCockpitClient({
       slots: [
         {
           time: "13:00",
-          title: "Cortes con los Ejes, Ceros y Signo de f(x)",
+          title: "Funciones · Signo de una función: ¿positiva o negativa?",
           format: "Reel / TikTok + Portada v6",
-          hook: "Lectura rápida de raíces y zonas positivas vs negativas.",
+          hook: "Lectura rápida de raíces y zonas f(x) > 0 vs f(x) < 0 sin adivinar.",
         },
         {
           time: "21:00",
-          title: "Dato Nocturno: Función Par vs Impar f(-x)",
+          title: "Funciones · Mito de Paridad: ¿toda función es par o impar?",
           format: "Reel / TikTok + Portada v6",
-          hook: "Simetría espejo en eje Y vs giro de 180° en el origen.",
+          hook: "f(x) = x² + x demuestra con f(-x) que la mayoría no es ni par ni impar.",
         },
       ],
     },
@@ -1446,7 +1446,7 @@ export function GrillaCockpitClient({
       status: "✅ Videos + Portadas v6 Listos (2/2)",
       badgeColor: "bg-slate-800 text-white font-black",
       cardBg: "bg-white border-slate-300 text-slate-900",
-      topicsSummary: "13:00 Mito Continuidad · 21:00 Potencias y Radicales",
+      topicsSummary: "13:00 Continuidad (El Hueco) · 21:00 Potencias (a⁰ = 1 y 2⁻³ = 1/8)",
       key: "jue03" as DayKey,
       readiness: {
         ready: [
@@ -1460,15 +1460,15 @@ export function GrillaCockpitClient({
       slots: [
         {
           time: "13:00",
-          title: "Mito: «Si no levanto el lápiz, es continua»",
+          title: "Cálculo · Continuidad: ¿cuándo se rompe una función? (El hueco)",
           format: "Reel / TikTok + Portada v6",
-          hook: "Por qué el criterio escolar falla en funciones por tramos y huecos.",
+          hook: "Por qué f(2) = 5 no basta si hay un hueco en la curva.",
         },
         {
           time: "21:00",
-          title: "Dato Nocturno: Potencias y Radicales con x",
+          title: "Dato Nocturno · Potencias: ¿Por qué a⁰ = 1? y 2⁻³ = 1/8",
           format: "Reel / TikTok + Portada v6",
-          hook: "Dominio y simplificación segura sin perder soluciones.",
+          hook: "Escalera descendente de potencias y curva exponencial y = 2ˣ.",
         },
       ],
     },
