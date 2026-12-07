@@ -166,8 +166,8 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
   lun30: {
     key: "lun30",
     shortLabel: "Lun",
-    fullLabel: "Lunes 30 Nov",
-    isoDate: "2026-11-30",
+    fullLabel: "Lunes 07 Dic",
+    isoDate: "2026-12-07",
     actions: [
       {
         id: "lun-1300-video",
@@ -175,36 +175,32 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         minutesFromMidnight: 13 * 60,
         category: "video",
         role: "matias",
-        title: "Video Funciones #1: Las 2 Prohibiciones del Dominio Real",
+        title: "Física · Caída libre: ¿El más pesado llega antes? (5 kg vs 2 kg)",
         detail:
-          "Dual · IG: consola_error (47.2s Escena Fija + Carrusel 8 láminas) | TikTok: pizarra_acrilica (31.1s Portada 0,5s).",
-        videoDownloadUrl: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-        videoLabel: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB) + TikTok (2.5 MB)",
+          "Dual · IG: consola_mito Morado (plano cartesiano) | TikTok: pizarra_cuadriculada (carrera simultánea + cancelación m).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=3",
+        videoLabel: "PAREJA3-IG-MITO-CAIDA.mp4 + PAREJA3-TIKTOK-CARRERA-AB.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
-          downloadUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
-          name: "Portada Lunes 13:00 IG",
+          url: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_error · Rojo Alerta",
-            durationTarget: "47.2 s · Escena fija + Resumen",
-            visualFocus: "Marco TPI 7.6 fijo · Micro-pulso suave en componentes + Asíntota x ≠ 5",
-            mp4Url: "/motor-assets/videos/LUNES-1300-ig-dominio-real.mp4",
-            mp4Label: "LUNES-1300-ig-dominio-real.mp4 (3.7 MB)",
-            coverUrl: "/motor-assets/portadas/LUNES-1300-ig-dominio-real.jpg",
-            coverName: "Portada IG Dominio Real",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/LUNES/1300_ig_dominio_real/lunes-1300-ig-dominio-real.mp4",
+            theme: "consola_mito · Morado",
+            durationTarget: "48 s · Mito + Plano cartesiano",
+            visualFocus: "Comparación 5 kg vs 2 kg sin aire con plano cartesiano",
+            mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=3",
+            mp4Label: "PAREJA3-IG-MITO-CAIDA.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "31.1 s · Portada 0,5 s limpia",
-            visualFocus: "Portada blanca minimalista sin cajas · 1 foco gigante f(x) = √(x−3)/(x−5)",
-            mp4Url: "/motor-assets/videos/LUNES-1300-tiktok-dominio-real.mp4",
-            mp4Label: "LUNES-1300-tiktok-dominio-real.mp4 (2.5 MB)",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/LUNES/1300_tiktok_dominio_real/lunes-1300-tiktok-dominio-real.mp4",
-            coverUrl: "/motor-assets/portadas/LUNES-1300-tiktok-dominio-real.jpg",
-            coverName: "Portada TikTok Dominio Real",
+            theme: "pizarra_cuadriculada · Morado",
+            durationTarget: "32 s · Carrera A/B + Cancelación m",
+            visualFocus: "Caída nivelada hasta 2,02 s + cancelación visual de la masa",
+            mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4?v=3",
+            mp4Label: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
           },
         },
         copies: [
@@ -212,29 +208,20 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             key: "lun1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `El error en el Paso 1 que te anula todo el ejercicio de Funciones ⚠️📐
+            text: `¿Mito o verdad? Si pesa más, cae más rápido y llega antes. Los soltamos desde veinte metros, al mismo tiempo y sin empujar: en el vacío caen en 2,02 s los dos. El peso cambia la fuerza, no la caída.
 
-Antes de graficar o derivar f(x) = √(x - 3) / (x - 5), el análisis preliminar exige revisar las 2 prohibiciones reales:
+👉 Guarda este video para tu examen.
 
-1️⃣ Raíz de índice par: lo de adentro jamás puede ser negativo.
-   x - 3 ≥ 0  ➔  x ≥ 3  ➔  Intervalo [3, +∞[
-
-2️⃣ Denominador: jamás puede valer cero.
-   x - 5 ≠ 0  ➔  x ≠ 5  (agujero / asíntota en 5)
-
-✅ Dominio exacto: Dom(f) = [3, +∞[ - {5} (o [3, 5[ ∪ ]5, +∞[).
-Si olvidas excluir el 5, pierdes puntaje completo en el examen final.
-
-✍️ RETO DE ANÁLISIS: ¿Cuál es el dominio de g(x) = √(x + 2) / (x - 4)? Te leo abajo 👇
-📲 Envíale este Reel por DM a ese compañero que siempre olvida revisar el dominio (y guárdalo para tu certamen).
-💬 Comenta «FORMULARIO» para enviarte el PDF de resumen al DM o «TUTORÍA» si buscas apoyo personalizado.
-
-Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
           },
           {
             key: "lun1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Las 2 prohibiciones sagradas del Dominio en Funciones ⚠️ En f(x) = √(x - 3)/(x - 5): raíz ≥ 0 (x ≥ 3) y denominador ≠ 0 (x ≠ 5). ¿Cuál es el dominio de √(x + 2)/(x - 4)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #matematicas`,
+            text: `¿Llega antes el de cinco kilos? Los soltamos desde veinte metros, a la vez. Casi todos apuestan por el pesado: los dos, en 2,02 segundos.
+
+👉 Guarda este video para tu prueba.
+
+Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
           },
           {
             key: "lun1300-pin",
@@ -268,34 +255,32 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Dato Nocturno: ¿Por qué dividir por cero rompe cualquier sistema?",
+        title: "Hacks sin lápiz: El % invertible (IG) y 32 × 11 (TikTok)",
         detail:
-          "Dual · IG: consola_noche Ámbar (56.9s Escena Fija) | TikTok: pizarra_acrilica (29.1s Portada limpia).",
-        videoDownloadUrl: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
-        videoLabel: "LUNES-2100-ig-dividir-por-cero.mp4 (4.4 MB) + TikTok (2.4 MB)",
+          "Dual · IG: pizarra_acrilica Azul (16% de 50 = 50% de 16) | TikTok: pizarra_cuadriculada (lupa 320 + 32).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+        videoLabel: "PAREJA6-IG-NADIE-TE-ENSENO.mp4 + PAREJA6-TIKTOK-ZOOM.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
-          downloadUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
-          name: "Portada Lunes 21:00 IG",
+          url: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_noche · Blackprint Ámbar",
-            durationTarget: "56.9 s · Escena fija + gráfica 1/x",
-            visualFocus: "Terminal oscura · Contradicción 0·c = 1 + curva 1/x",
-            mp4Url: "/motor-assets/videos/LUNES-2100-ig-dividir-por-cero.mp4",
-            mp4Label: "LUNES-2100-ig-dividir-por-cero.mp4 (4.4 MB)",
-            coverUrl: "/motor-assets/portadas/LUNES-2100-ig-dividir-por-cero.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/LUNES/2100_dato_nocturno/LUNES-2100-dato-nocturno.mp4",
+            theme: "pizarra_acrilica · Azul Plumón",
+            durationTarget: "40 s · Nadie te enseñó",
+            visualFocus: "Inversión de porcentaje a% de b = b% de a",
+            mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+            mp4Label: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "29.1 s · Portada limpia + 1/0",
-            visualFocus: "Pizarra blanca · ¿Por qué 1/0 no es infinito? + curva 1/x",
-            mp4Url: "/motor-assets/videos/LUNES-2100-tiktok-dividir-por-cero.mp4",
-            mp4Label: "LUNES-2100-tiktok-dividir-por-cero.mp4 (2.4 MB)",
-            coverUrl: "/motor-assets/portadas/LUNES-2100-tiktok-dividir-por-cero.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/LUNES/2100_dato_nocturno/LUNES-2100-tiktok-dividir-por-cero.mp4",
+            theme: "pizarra_cuadriculada · Azul Plumón",
+            durationTarget: "57 s · Lupa zoom_continuo",
+            visualFocus: "Separación de dígitos 3 _ 2 y suma 320 + 32",
+            mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
+            mp4Label: "PAREJA6-TIKTOK-ZOOM.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
           },
         },
         copies: [
@@ -303,22 +288,20 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             key: "lun2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `¿Por qué dividir por cero no da «infinito», sino que rompe el sistema? ⚡🌌
+            text: `El 16% de 50 se calcula en tres segundos si le das la vuelta: a% de b es lo mismo que b% de a, así que basta con la mitad de 16. El atajo que no enseñan en la sala y que en la PAES ahorra un cálculo por alternativa.
 
-Si 1/0 fuera un número c, entonces 0 · c tendría que dar 1. Imposible: cero por cualquier cosa es cero. Y 0/0 es peor: cualquier número cumple, así que no hay respuesta única.
+✍️ Ahora tú: ¿Cuánto es el 18% de 50, mentalmente?
 
-En la curva y = 1/x se ve el corte: por la derecha sube a +∞ y por la izquierda cae a −∞. En x = 0 no hay valor que leer, y un controlador que divide por el sensor se cae justo ahí.
+¿Con qué porcentaje te conviene invertir la cuenta? 👇
 
-👉 ¿Y (−1)/0? ¿Se va a −∞ o tampoco existe? Te leo en comentarios.
-📲 Mándaselo por DM a ese amigo que jura que 1/0 es infinito (y guárdalo para Cálculo).
-💬 Comenta «TUTORÍA» y te escribo por DM para preparar tus finales, o «FORMULARIO» por el PDF gratis.
-
-Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
+Creado con IA. #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
           },
           {
             key: "lun2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Por qué 1/0 no da infinito? 🌙 Si 1/0 fuera un número, cero por ese número daría 1. Imposible. ¿Y (−1)/0? 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #calculo #ingenieria #matematicas`,
+            text: `32 × 11 sin lápiz: separa, suma y mete al medio ⚡ ¿Con qué número lo probaste primero? 👇
+
+Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
           },
           {
             key: "lun2100-pin",
@@ -415,8 +398,8 @@ Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
   mar01: {
     key: "mar01",
     shortLabel: "Mar",
-    fullLabel: "Martes 01 Dic",
-    isoDate: "2026-12-01",
+    fullLabel: "Martes 08 Dic",
+    isoDate: "2026-12-08",
     actions: [
       {
         id: "mar-1300-video",
@@ -424,20 +407,32 @@ Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
         minutesFromMidnight: 13 * 60,
         category: "video",
         role: "matias",
-        title: "Video Funciones #2: Cortes con los Ejes, Ceros y Signo de f(x)",
+        title: "Física · Ley de Hooke: 3 errores (IG) y ¿vuelve igual? (TikTok)",
         detail:
-          "Dual · IG: consola_pasos Cian (50s + Carrusel 8 láminas) | TikTok: pizarra_acrilica (25s Blanco).",
-        videoLabel: "Pendiente de renderizar · Martes 13:00 (Dual IG + TikTok)",
+          "Dual · IG: consola_error Rojo (83.6s) | TikTok: pizarra_acrilica (78.0s deformación permanente).",
+        videoDownloadUrl: "/motor-assets/videos/COMODIN-ig-hooke.mp4?v=2",
+        videoLabel: "COMODIN-ig-hooke.mp4 + COMODIN-tiktok-hooke.mp4",
+        assetPreview: {
+          url: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
+          downloadUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
+          name: "Portada IG",
+        },
         dual: {
           ig: {
-            theme: "consola_pasos · Cian Ingeniería",
-            durationTarget: "45–55 s · Cascada + Resumen",
-            visualFocus: "Diagrama superior fijo acumulando raíces (−1, 0), (5, 0) y corte (0, −5)",
+            theme: "consola_error · Rojo Alerta",
+            durationTarget: "83.6 s · 3 Errores Hooke",
+            visualFocus: "Unidades en m, extensión Δx y límite elástico 10 cm",
+            mp4Url: "/motor-assets/videos/COMODIN-ig-hooke.mp4?v=2",
+            mp4Label: "COMODIN-ig-hooke.mp4",
+            coverUrl: "/motor-assets/portadas/COMODIN-ig-hooke.jpg",
           },
           tiktok: {
             theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "22–28 s · Atajo visual",
-            visualFocus: "Parábola limpia sobre fondo blanco pintando zonas + y − en 3 golpes",
+            durationTarget: "78.0 s · Límite elástico en vivo",
+            visualFocus: "Sobrecarga 15 cm vs carga sana 5 cm con resorte animado",
+            mp4Url: "/motor-assets/videos/COMODIN-tiktok-hooke.mp4?v=3",
+            mp4Label: "COMODIN-tiktok-hooke.mp4",
+            coverUrl: "/motor-assets/portadas/COMODIN-tiktok-hooke.jpg",
           },
         },
         copies: [
@@ -445,31 +440,22 @@ Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #matematicas`,
             key: "mar1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `Radiografía en 45 segundos: Cortes con los ejes y signo de f(x) sin adivinar 🎯📊
+            text: `Estos 3 errores arruinan una cuenta correcta con la Ley de Hooke (F = k·x) ⚠️🧲
 
-En el análisis preliminar de f(x) = x² - 4x - 5:
-1️⃣ Corte con eje Y (evalúa x = 0):
-   f(0) = -5  ➔  Punto (0, -5).
+1️⃣ Meter centímetros en lugar de metros.
+2️⃣ Usar el largo total en vez de la extensión Δx = 0,25 − 0,20 = 0,05 m.
+3️⃣ Ignorar el límite elástico (deformación permanente).
 
-2️⃣ Ceros o raíces (iguala f(x) = 0):
-   (x - 5)(x + 1) = 0  ➔  x = -1 y x = 5.
+👉 Dentro del límite: ¿qué fuerza corresponde a 8 cm de extensión con k = 200 N/m?
+📲 Mándaselo por DM a tu compañero de Física y guárdalo.
+💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus pruebas.
 
-3️⃣ Análisis de signo:
-   • Positiva f(x) > 0 afuera de las raíces: ]-∞, -1[ ∪ ]5, +∞[
-   • Negativa f(x) < 0 entre las raíces: ]-1, 5[
-
-Con esos 3 datos ya tienes el esqueleto completo de la curva antes de tocar una sola derivada.
-
-✍️ RETO: En f(x) = x² - 9, ¿en qué intervalo la función es negativa f(x) < 0? 👇
-📲 Mándaselo por DM a tu compañero de Cálculo antes del certamen y guárdalo en tu carpeta de estudio.
-💬 Comenta «FORMULARIO» para recibir el PDF gratuito por DM o «TUTORÍA» para preparar tus exámenes.
-
-Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
+Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
           },
           {
             key: "mar1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Cortes con los ejes y signo de f(x) en 45 segundos ⚡ Raíces (f(x)=0), corte Y (x=0) y dónde es positiva o negativa sin adivinar. ¿Dónde es negativa x² - 9? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #ingenieria`,
+            text: `Si sueltas el resorte, ¿siempre vuelve igual? ⚠️🧲 Con límite elástico de 10 cm, pasar a 15 cm deja deformación permanente (F = 0 N no siempre significa x = 0 cm). 🔥 Reto al final: si llegamos a 12 cm y descargamos, ¿cuánto queda? Comenta tu respuesta 👇 Creado con IA. #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
           },
           {
             key: "mar1300-pin",
@@ -503,34 +489,32 @@ Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Dato Nocturno: El Punto de Equilibrio (Ceros de Utilidad en Ingeniería)",
+        title: "Pitágoras · Reto de 5 segundos: El cateto que falta (aquí se resta)",
         detail:
-          "Dual · IG: consola_noche Ámbar (43.6s + Pulse Groove) | TikTok: pizarra_acrilica (36.8s + Scientific Thought).",
-        videoDownloadUrl: "/motor-assets/videos/MARTES-2100-ig-punto-equilibrio.mp4?v=2",
-        videoLabel: "MARTES-2100-ig-punto-equilibrio.mp4 (3.6 MB) + TikTok (3.0 MB)",
+          "Dual · IG: consola_reto Verde (37.9s) | TikTok: pizarra_acrilica (62.9s ritmo pausado).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4?v=2",
+        videoLabel: "PAREJA4-INSTAGRAM-CATETO.mp4 + PAREJA4-TIKTOK-CATETO.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/MARTES-2100-ig-punto-equilibrio.jpg",
-          downloadUrl: "/motor-assets/portadas/MARTES-2100-ig-punto-equilibrio.jpg",
-          name: "Portada Martes 21:00 IG",
+          url: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_noche · Blackprint Ámbar",
-            durationTarget: "43.6 s · Barrido vivo de áreas + Outro 2 s",
-            visualFocus: "Plano vivo: pinta pérdida en rojo [0,5], equilibrio en 5 y ganancia [5,10]",
-            mp4Url: "/motor-assets/videos/MARTES-2100-ig-punto-equilibrio.mp4?v=2",
-            mp4Label: "MARTES-2100-ig-punto-equilibrio.mp4 (3.6 MB)",
-            coverUrl: "/motor-assets/portadas/MARTES-2100-ig-punto-equilibrio.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MARTES/2100_dato_nocturno/MARTES-2100-ig-punto-equilibrio.mp4",
+            theme: "consola_reto · Verde",
+            durationTarget: "37.9 s · ¿El 80% falla?",
+            visualFocus: "Triángulo 13 cm y 5 cm → 12 cm + reto 6 y 8 cm",
+            mp4Url: "/motor-assets/videos/PAREJA4-INSTAGRAM-CATETO.mp4?v=2",
+            mp4Label: "PAREJA4-INSTAGRAM-CATETO.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA4-INSTAGRAM-CATETO.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "36.8 s · Barrido vivo de áreas + Outro 1 s",
-            visualFocus: "Plano vivo: pinta pérdida en rojo [0,5], equilibrio en 5 y ganancia en azul [5,10]",
-            mp4Url: "/motor-assets/videos/MARTES-2100-tiktok-punto-equilibrio.mp4?v=2",
-            mp4Label: "MARTES-2100-tiktok-punto-equilibrio.mp4 (3.0 MB)",
-            coverUrl: "/motor-assets/portadas/MARTES-2100-tiktok-punto-equilibrio.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MARTES/2100_dato_nocturno/MARTES-2100-tiktok-punto-equilibrio.mp4",
+            theme: "pizarra_acrilica · Verde",
+            durationTarget: "62.9 s · Ejemplo 3-4-5 + Reto 5 s",
+            visualFocus: "Ejemplo paso a paso + cuenta regresiva 5 s (5-12-13)",
+            mp4Url: "/motor-assets/videos/PAREJA4-TIKTOK-CATETO.mp4?v=2",
+            mp4Label: "PAREJA4-TIKTOK-CATETO.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA4-TIKTOK-CATETO.jpg",
           },
         },
         copies: [
@@ -538,25 +522,26 @@ Creado con IA. #tuprofeindustrial #funciones #algebra #calculo #universidad`,
             key: "mar2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `¿Para qué sirve encontrar los ceros de una función en la vida real? 🏭📈
+            text: `¿Puedes resolverlo mentalmente en 5 segundos?
+El 80 % suma los dos lados cuando ya tiene la hipotenusa (13 cm y 5 cm) y cae en la trampa.
 
-Como Ingeniero Industrial, cada vez que evalúas un negocio analizas la función de Utilidad U(q) = Ingresos(q) - Costos(q):
-• Si U(q) < 0 (bajo el eje X): zona de pérdida operativa.
-• Si U(q) = 0 (raíz o cero de la función): PUNTO DE EQUILIBRIO (Break-Even).
-• Si U(q) > 0 (sobre el eje X): zona de rentabilidad real.
+🔥 Tu reto al final: si los catetos miden 6 cm y 8 cm, ¿cuánto mide la hipotenusa? Comenta tu resultado sin mirar.
 
-Analizar el signo de una función no es rellenar una tabla en la pizarra: es decidir si un proyecto vive o quiebra.
+👉 Guárdalo para tu próxima prueba.
 
-💬 ¿Conocías esta conexión directa entre Cálculo y gestión industrial?
-📲 Envíale este Dato Nocturno por DM a un compañero de Ingeniería o negocios.
-💬 Comenta «TUTORÍA» para coordinar tus clases de Matemática e Ingeniería por DM (o «FORMULARIO» por el PDF).
-
-Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #negocios`,
+Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
           },
           {
             key: "mar2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Para esto sirven las raíces y el signo de una función en Ingeniería Industrial 🏭📈 Cuando U(q) = 0 cruzas el Punto de Equilibrio y pasas de perder a ganar. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #matematicas`,
+            text: `¿El 80 % falla aquí: sumas o restas cuando ya tienes la hipotenusa?
+Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 cm y 5 cm).
+
+🔥 Comenta si sacaste el cateto antes que terminara la cuenta regresiva.
+
+👉 Guárdalo para practicar.
+
+Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
           },
           {
             key: "mar2100-pin",
@@ -611,8 +596,8 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
   mie02: {
     key: "mie02",
     shortLabel: "Mié",
-    fullLabel: "Miércoles 02 Dic",
-    isoDate: "2026-12-02",
+    fullLabel: "Miércoles 09 Dic",
+    isoDate: "2026-12-09",
     actions: [
       {
         id: "mie-1300-video",
@@ -620,36 +605,32 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
         minutesFromMidnight: 13 * 60,
         category: "video",
         role: "matias",
-        title: "Video Funciones #3: Mito del Recorrido (Imagen) y Proyección al Eje Y",
+        title: "Funciones · Signo de una función: ¿positiva o negativa?",
         detail:
-          "Dual · IG: consola_mito (49.8s + Carrusel 9 láminas con Acertijo) | TikTok: pizarra_acrilica morado (34.4s ¿Sabías que...?).",
-        videoDownloadUrl: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4?v=9",
-        videoLabel: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.3 MB) + TikTok (3.0 MB)",
+          "Dual · IG: consola_noche Ámbar (42.7s) | TikTok: consola_noche (25.9s).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
+        videoLabel: "PAREJA8-IG-SIGNO.mp4 + PAREJA8-TIKTOK-SIGNO.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
-          downloadUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
-          name: "Portada Miércoles 13:00 IG",
+          url: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_mito · Morado Contraste",
-            durationTarget: "49.8 s · Barrido completo Dom/Rec + Outro 2 s",
-            visualFocus: "f(x) = (x − 2)² + 3 barriendo todo el dominio y proyectando [3, +∞[ en Y",
-            mp4Url: "/motor-assets/videos/MIERCOLES-1300-ig-mito-recorrido.mp4?v=9",
-            mp4Label: "MIERCOLES-1300-ig-mito-recorrido.mp4 (4.3 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-ig-mito-recorrido.jpg?v=2",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-ig-mito-recorrido.mp4",
-            qcDefaultPending: true,
+            theme: "consola_noche · Ámbar",
+            durationTarget: "42.7 s · Mapa de signos",
+            visualFocus: "Ceros en -2 y 2 + punto de prueba f(0) = -4 < 0",
+            mp4Url: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
+            mp4Label: "PAREJA8-IG-SIGNO.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Morado Alto Impacto",
-            durationTarget: "34.4 s · ¿Sabías que...? + Barrido Dom/Rec + Outro 1 s",
-            visualFocus: "Portada ¿SABÍAS QUE...? morada + barrido completo Dom/Rec en V(2; 3)",
-            mp4Url: "/motor-assets/videos/MIERCOLES-1300-tiktok-recorrido.mp4?v=9",
-            mp4Label: "MIERCOLES-1300-tiktok-recorrido.mp4 (3.0 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-1300-tiktok-recorrido.jpg?v=2",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/1300_mito_recorrido/MIERCOLES-1300-tiktok-recorrido.mp4",
-            qcDefaultPending: true,
+            theme: "consola_noche · Ámbar",
+            durationTarget: "25.9 s · Corte directo",
+            visualFocus: "Recta de signos + parábola f(x) = x² - 4",
+            mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4",
+            mp4Label: "PAREJA8-TIKTOK-SIGNO.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg",
           },
         },
         copies: [
@@ -657,25 +638,27 @@ Creado con IA. #tuprofeindustrial #ingenieriaindustrial #funciones #calculo #neg
             key: "mie1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `MITO: «Si el dominio es todo ℝ, entonces el recorrido también es todo ℝ» ❌🟣
+            text: `Signo de una función: positiva o negativa sin adivinar 🧠📈
 
-Mira qué pasa con f(x) = (x − 2)² + 3 aunque no tenga raíz ni fracción:
-1️⃣ Todo cuadrado real cumple (x − 2)² ≥ 0.
-2️⃣ Sumamos 3: (x − 2)² + 3 ≥ 3  ➔  y ≥ 3.
-3️⃣ El vértice V(2; 3) proyecta su altura mínima al eje Y: de 3 al infinito.
+Para f(x) = x² - 4:
+1️⃣ Encuentra los ceros: x = -2 y x = 2.
+2️⃣ Evalúa un punto de prueba en el centro: f(0) = -4 < 0.
+3️⃣ Concluye los intervalos sin probar mil valores.
 
-✅ Recorrido exacto: Rec(f) = [3, +∞[.
+🔥 Ahora tú: ¿Dónde es negativa g(x) = x² - 9? Comenta el intervalo.
+📲 Guárdalo para tu certamen y compártelo por DM con tu grupo de Cálculo.
+💬 Comenta «FORMULARIO» por el PDF al DM o «TUTORÍA» para entrenar ejercicios paso a paso.
 
-🧠 ACERTIJO (Lámina 8 del carrusel): ¿Cuál es el recorrido exacto de g(x) = −(x − 1)² + 4? 👇
-📲 Envíale este video por DM a tu grupo de estudio para que nadie caiga en este mito (y guárdalo para tu certamen).
-💬 Comenta «FORMULARIO» y te mando el resumen en PDF al DM, o «TUTORÍA» para reforzar funciones paso a paso.
-
-Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
+Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "mie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Sabías que f(x) = (x − 2)² + 3 prohíbe infinitos números aunque no tenga raíz ni fracción? ❌ Rebota en V(2; 3): su recorrido parte en [3, +∞[. ¿Cuál es el recorrido de g(x) = −(x − 1)² + 4? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #ingenieria`,
+            text: `Signo de una función: positiva o negativa sin adivinar ¿Dónde es negativa g(x) = x² − 9? Te leo en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #signodeunafuncion #funciones #calculo`,
           },
           {
             key: "mie1300-pin",
@@ -709,36 +692,32 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Dato Nocturno: ¿Por qué no toda función tiene marcha atrás? (Inyectividad)",
+        title: "Funciones · Mito de Paridad: ¿toda función es par o impar?",
         detail:
-          "Dual · IG: consola_noche Blackprint (44.5s + Analytical Mind) | TikTok: pizarra_acrilica (34.2s + Clockwork Teaser).",
-        videoDownloadUrl: "/motor-assets/videos/MIERCOLES-2100-ig-inyectividad.mp4",
-        videoLabel: "MIERCOLES-2100-ig-inyectividad.mp4 (4.0 MB) + TikTok (3.0 MB)",
+          "Dual · IG: consola_mito Morado (45.0s) | TikTok: consola_mito (26.6s).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
+        videoLabel: "PAREJA7-IG-MITO-PARIDAD.mp4 + PAREJA7-TIKTOK-PARIDAD.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/MIERCOLES-2100-ig-inyectividad.jpg",
-          downloadUrl: "/motor-assets/portadas/MIERCOLES-2100-ig-inyectividad.jpg",
-          name: "Portada Miércoles 21:00 IG",
+          url: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_noche · Blackprint Ámbar",
-            durationTarget: "44.5 s · Recta horizontal viva + Outro 2 s",
-            visualFocus: "Recta horizontal cortando 2 veces en rojo y 1 vez en verde (x ≥ 0 + √x)",
-            mp4Url: "/motor-assets/videos/MIERCOLES-2100-ig-inyectividad.mp4",
-            mp4Label: "MIERCOLES-2100-ig-inyectividad.mp4 (4.0 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-2100-ig-inyectividad.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/2100_dato_nocturno/MIERCOLES-2100-ig-inyectividad.mp4",
-            qcDefaultPending: true,
+            theme: "consola_mito · Morado",
+            durationTarget: "45.0 s · Test f(-x)",
+            visualFocus: "f(x) = x² + x → ni par ni impar + reto x³ + 1",
+            mp4Url: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
+            mp4Label: "PAREJA7-IG-MITO-PARIDAD.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Blanco Limpio",
-            durationTarget: "34.2 s · Por qué √9 = 3 + Outro 1 s",
-            visualFocus: "Foco limpio √9 = 3 y prueba viva de la recta horizontal sobre fondo blanco",
-            mp4Url: "/motor-assets/videos/MIERCOLES-2100-tiktok-inyectividad.mp4",
-            mp4Label: "MIERCOLES-2100-tiktok-inyectividad.mp4 (3.0 MB)",
-            coverUrl: "/motor-assets/portadas/MIERCOLES-2100-tiktok-inyectividad.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/MIERCOLES/2100_dato_nocturno/MIERCOLES-2100-tiktok-inyectividad.mp4",
-            qcDefaultPending: true,
+            theme: "consola_mito · Morado",
+            durationTarget: "26.6 s · Corte directo",
+            visualFocus: "Evaluación f(-x) = x² - x ≠ ±f(x) sobre gráfica",
+            mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=2",
+            mp4Label: "PAREJA7-TIKTOK-PARIDAD.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg",
           },
         },
         copies: [
@@ -746,23 +725,24 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #algebra #universidad`,
             key: "mie2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `¿Por qué tu calculadora solo te devuelve UN valor al invertir x² o sen(x)? ⚡🔍
+            text: `¿Toda función es par o impar? ¡FALSO! ⚠️📉
 
-Si sabes que y = x² vale 9, ¿de dónde vino? ¿De x = 3 o de x = -3?
-Como dos entradas distintas producen la misma salida, la recta horizontal corta la curva dos veces: NO es inyectiva (unívoca) en todos los reales.
+Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con -f(x). La paridad es una propiedad especial, no obligatoria.
 
-En ingeniería de control y sensores, un sistema ambiguo no se puede invertir sin antes RESTRINGIR SU DOMINIO a una sola rama monótona (por ejemplo, x ≥ 0).
+🔥 Ahora tú: ¿g(x) = x³ + 1 es par, impar o ninguna? Te leo abajo.
+📲 Envíale este test de 10 segundos a tu compañero de Cálculo y guárdalo.
+💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus certámenes.
 
-💬 ¿Te habían explicado así por qué se restringe el dominio antes de calcular f⁻¹(x)?
-📲 Compártelo por DM con ese compañero que sufre sacando funciones inversas.
-💬 Comenta «TUTORÍA» y te contacto por DM para preparar Cálculo o Álgebra (o «FORMULARIO» por el PDF gratis).
-
-Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
+Creado con IA. #tuprofeindustrial #funciones #paridad #calculo #ingenieria`,
           },
           {
             key: "mie2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Por qué una función pierde su marcha atrás si falla la prueba de la recta horizontal? ⚡ Así funciona la inyectividad y la restricción de dominio en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
+            text: `Mito: ¿toda función es par o impar? ¿Y g(x) = x³ + 1? ¿Par, impar o ninguna? Te leo en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #paridad #funciones #calculo`,
           },
           {
             key: "mie2100-pin",
@@ -860,8 +840,8 @@ Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
   jue03: {
     key: "jue03",
     shortLabel: "Jue",
-    fullLabel: "Jueves 03 Dic",
-    isoDate: "2026-12-03",
+    fullLabel: "Jueves 10 Dic",
+    isoDate: "2026-12-10",
     actions: [
       {
         id: "jue-1300-video",
@@ -869,36 +849,32 @@ Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
         minutesFromMidnight: 13 * 60,
         category: "video",
         role: "matias",
-        title: "Video Funciones #4: Simetría y Paridad f(-x) para ahorrar medio examen",
+        title: "Cálculo · Continuidad: ¿cuándo se rompe una función? (El hueco)",
         detail:
-          "Dual · IG: consola_pasos Cian (45.1s + Carrusel 9 láminas con Acertijo) | TikTok: pizarra_acrilica Cian (33.1s).",
-        videoDownloadUrl: "/motor-assets/videos/JUEVES-1300-ig-paridad.mp4",
-        videoLabel: "JUEVES-1300-ig-paridad.mp4 (4.1 MB) + TikTok (2.7 MB)",
+          "Dual · IG: consola_pasos Cian (44.3s) | TikTok: consola_pasos (26s).",
+        videoDownloadUrl: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
+        videoLabel: "PAREJA5R-IG-CONTINUIDAD.mp4 + PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/JUEVES-1300-ig-paridad.jpg",
-          downloadUrl: "/motor-assets/portadas/JUEVES-1300-ig-paridad.jpg",
-          name: "Portada Jueves 13:00 IG",
+          url: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
+          downloadUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_pasos · Cian Ingeniería",
-            durationTarget: "45.1 s · Paso a paso + Resumen + Outro 2 s",
-            visualFocus: "Espejo eje Y en x⁴−4x² vs áreas opuestas que se anulan en x³−3x",
-            mp4Url: "/motor-assets/videos/JUEVES-1300-ig-paridad.mp4",
-            mp4Label: "JUEVES-1300-ig-paridad.mp4 (4.1 MB)",
-            coverUrl: "/motor-assets/portadas/JUEVES-1300-ig-paridad.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/1300_paridad/JUEVES-1300-ig-paridad.mp4",
-            qcDefaultPending: true,
+            theme: "consola_pasos · Cian",
+            durationTarget: "44.3 s · 3 condiciones",
+            visualFocus: "Discontinuidad evitable en f(x) = (x² - 4)/(x - 2)",
+            mp4Url: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
+            mp4Label: "PAREJA5R-IG-CONTINUIDAD.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Cian Alto Impacto",
-            durationTarget: "33.1 s · Test f(−x) + Outro 1 s",
-            visualFocus: "Portada curva W cian + comparación viva Par vs Impar (integral = 0)",
-            mp4Url: "/motor-assets/videos/JUEVES-1300-tiktok-paridad.mp4",
-            mp4Label: "JUEVES-1300-tiktok-paridad.mp4 (2.7 MB)",
-            coverUrl: "/motor-assets/portadas/JUEVES-1300-tiktok-paridad.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/1300_paridad/JUEVES-1300-tiktok-paridad.mp4",
-            qcDefaultPending: true,
+            theme: "consola_pasos · Cian",
+            durationTarget: "26.0 s · El hueco en x = 2",
+            visualFocus: "Límites laterales = 4 con hueco en x = 2",
+            mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4?v=2",
+            mp4Label: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+            coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
           },
         },
         copies: [
@@ -906,28 +882,22 @@ Creado con IA. #tuprofeindustrial #funciones #ingenieria #calculo #matematicas`,
             key: "jue1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `El atajo de Ingeniería que te ahorra la mitad del análisis de una función ⚡🪞
+            text: `Cómo saber si una función es continua en un punto: valor, límite y límites laterales que coinciden. Con f(x) = (x² − 4)/(x − 2), el límite en x = 2 vale 4 pero f(2) no existe: es una discontinuidad evitable. Contenido creado con IA y voz sintética.
 
-Antes de tabular o integrar en [-a, a], haz el test preliminar evaluando f(-x):
+✍️ Ahora tú: ¿Y en f(x) = 1/(x − 1), qué pasa en x = 1?
 
-🔹 FUNCIÓN PAR: f(-x) = f(x)
-   El eje Y actúa como espejo exacto (ej. f(x) = x⁴ - 4x²). Analizas x ≥ 0 y reflejas.
+¿Lo resolviste igual? 👇
 
-🔸 FUNCIÓN IMPAR: f(-x) = -f(x)
-   Simetría de rotación de 180° respecto al origen (ej. f(x) = x³ - 3x). ¡Incluso su integral en [-a, a] da 0 al instante!
-
-⚠️ Si no cumple ninguna (ej. x² + x), no es ni par ni impar.
-
-✍️ RETO: ¿La función f(x) = x³ / (x² + 1) es Par, Impar o ninguna? Coméntalo 👇
-📲 Compártelo por DM con ese compañero que hace integrales largas de más y guárdalo para tu examen.
-💬 Comenta «FORMULARIO» para enviarte el PDF maestro al DM o «TUTORÍA» si quieres entrenar tus ramos.
-
-Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+#tuprofeindustrial #continuidad #limites #calculo #ingenieria`,
           },
           {
             key: "jue1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `El test de 10 segundos f(-x) que te ahorra medio examen de Cálculo ⚡ Par = espejo en Y; Impar = giro en el origen. ¿Qué es f(x) = x³/(x² + 1)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+            text: `El hueco que rompe la gráfica: continuidad en un punto ¿Y si definimos f(2) = 4? Cuéntame en comentarios 👇
+
+Creado con IA.
+
+#tuprofeindustrial #continuidad #limites #calculo`,
           },
           {
             key: "jue1300-pin",
@@ -961,36 +931,32 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Tiro Parabólico: ¿Por qué 45° no siempre le achunta al blanco? (35°)",
+        title: "Dato Nocturno · Potencias: ¿Por qué a⁰ = 1? y 2⁻³ = 1/8",
         detail:
-          "Dual · IG: consola_pasos Cian (63.0s + Paso a paso ángulo θ) | TikTok: pizarra_acrilica Cian (54.3s · 24 ángulos).",
-        videoDownloadUrl: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4?v=4",
-        videoLabel: "JUEVES-2100-ig-angulo.mp4 (5.1 MB) + TikTok (4.4 MB)",
+          "Dual · IG: consola_noche (55.5s a⁰ = 1) | TikTok: consola_noche (59.0s 2⁻³ = 1/8).",
+        videoDownloadUrl: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4",
+        videoLabel: "NOCTURNO-01-elevado-a-cero.mp4 + NOCTURNO-02-exponente-negativo.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
-          downloadUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
-          name: "Portada Jueves 21:00 IG",
+          url: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
+          downloadUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
+          name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_pasos · Cian Ingeniería",
-            durationTarget: "63.0 s · Despeje arcsin + Outro 2 s",
-            visualFocus: "Trayectoria a 24 m/s hacia blanco a 55 m (34,68° ≈ 35°)",
-            mp4Url: "/motor-assets/videos/JUEVES-2100-ig-angulo.mp4?v=4",
-            mp4Label: "JUEVES-2100-ig-angulo.mp4 (5.1 MB)",
-            coverUrl: "/motor-assets/portadas/JUEVES-2100-ig-angulo.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/2100_angulo/JUEVES-2100-ig-angulo.mp4",
-            qcDefaultPending: true,
+            theme: "consola_noche · Ámbar",
+            durationTarget: "55.5 s · Escalera de potencias",
+            visualFocus: "Curva 2ˣ pasando por (0, 1)",
+            mp4Url: "/motor-assets/videos/NOCTURNO-01-elevado-a-cero.mp4",
+            mp4Label: "NOCTURNO-01-elevado-a-cero.mp4",
+            coverUrl: "/motor-assets/portadas/NOCTURNO-01-elevado-a-cero.jpg",
           },
           tiktok: {
-            theme: "pizarra_acrilica · Cian Alto Impacto",
-            durationTarget: "54.3 s · Prueba de 24 ángulos + 35°",
-            visualFocus: "45° pasa de largo; barrido vivo hasta acertar en 35°",
-            mp4Url: "/motor-assets/videos/JUEVES-2100-tiktok-angulo.mp4",
-            mp4Label: "JUEVES-2100-tiktok-angulo.mp4 (4.4 MB)",
-            coverUrl: "/motor-assets/portadas/JUEVES-2100-tiktok-angulo.jpg",
-            finderPath: "~/Documents/tuprofeindustrial/Publicar/JUEVES/2100_angulo/JUEVES-2100-tiktok-angulo.mp4",
-            qcDefaultPending: true,
+            theme: "consola_noche · Ámbar",
+            durationTarget: "59.0 s · Exponente negativo",
+            visualFocus: "Área positiva x < 0 para 2⁻³ = 1/8",
+            mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4",
+            mp4Label: "NOCTURNO-02-exponente-negativo.mp4",
+            coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg",
           },
         },
         copies: [
@@ -998,20 +964,28 @@ Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
             key: "jue2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `¿Por qué 45° llega más lejos, pero NO le achunta al blanco? 🎯🚀
+            text: `¿Por qué cualquier número elevado a cero da 1 y no cero? 🌙⚡
 
-Si lanzas a 24 m/s hacia un blanco a 55 m, despejar sin(2θ) = d·g / v₀² te da el ángulo exacto al primer intento: 34,68° (≈ 35°), sin probar 24 tiros a ciegas.
+En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendente de potencias y la curva exponencial y = 2ˣ.
 
-👉 Hay otro ángulo que llega exactamente al mismo punto: ¿cuál es? Te leo abajo.
-📲 Envíale este tiro parabólico por DM a un compañero de Física o PAES y guárdalo para tu prueba.
-💬 Comenta «TUTORÍA» para entrenar Física y Cálculo por DM (o «FORMULARIO» por el PDF gratis).
+👉 Ahora tú: ¿Cuánto da (-3)⁰ y cuánto da -3⁰? Te leo en comentarios.
+📲 Envíale esta demostración por DM a un compañero y guárdala.
+💬 Comenta «TUTORÍA» para preparar certámenes o nivelación (o «FORMULARIO» por el PDF al DM).
 
-Creado con IA. #tuprofeindustrial #fisica #tiroparabolico #paes #ingenieria`,
+Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
           },
           {
             key: "jue2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `A 45° llegas más lejos, pero no le achuntas al blanco 🎯 Con 24 m/s y el blanco a 55 m, la pantalla prueba 24 ángulos y se queda con 35°. ¿Cuál es el otro ángulo que llega al mismo punto? 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #fisica #tiroparabolico #paes`,
+            text: `¿Por qué un exponente negativo NO da un número negativo? 🌙⚡
+
+2⁻³ no es -8: dividir entre la base invierte la operación y da 1/8.
+
+👉 ¿Cuánto es (-2)⁻³ y cuánto es -(2)⁻³? Te leo en comentarios.
+📲 Mándaselo por DM a ese compañero que aún duda con los exponentes negativos.
+💬 Comenta «TUTORÍA» y te escribo al DM para reforzar tus ramos (o «FORMULARIO» por el PDF gratis).
+
+Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
           },
           {
             key: "jue2100-pin",
@@ -1109,8 +1083,8 @@ Creado con IA. #tuprofeindustrial #fisica #tiroparabolico #paes #ingenieria`,
   vie04: {
     key: "vie04",
     shortLabel: "Vie",
-    fullLabel: "Viernes 04 Dic",
-    isoDate: "2026-12-04",
+    fullLabel: "Viernes 11 Dic",
+    isoDate: "2026-12-11",
     actions: [
       {
         id: "vie-1300-video",
@@ -1281,8 +1255,8 @@ Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #modelosmatema
   sab05: {
     key: "sab05",
     shortLabel: "Sáb",
-    fullLabel: "Sábado 05 Dic",
-    isoDate: "2026-12-05",
+    fullLabel: "Sábado 12 Dic",
+    isoDate: "2026-12-12",
     actions: [
       {
         id: "sab-1300-video",
@@ -1452,8 +1426,8 @@ Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
   dom06: {
     key: "dom06",
     shortLabel: "Dom",
-    fullLabel: "Domingo 06 Dic",
-    isoDate: "2026-12-06",
+    fullLabel: "Domingo 13 Dic",
+    isoDate: "2026-12-13",
     actions: [
       {
         id: "dom-1300-video",
