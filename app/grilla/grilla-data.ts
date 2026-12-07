@@ -1765,9 +1765,9 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
     title: "Continuidad: ¿cuándo se rompe una función?",
     duration: "44.3 s",
     theme: "consola_pasos",
-    status: "Inédito · Por revisar (IG)",
+    status: "Inédito · Listo para publicar (IG)",
     statusTone: "inedito",
-    note: "Pareja 5R · render de continuidad en consola paso a paso (1080×1920, 44,3 s). Reemplaza la pareja 1/0 ya publicada; entra a Control de Calidad sin aprobar.",
+    note: "Pareja 5R · render de continuidad en consola paso a paso (1080×1920, 44,3 s). Auditado visualmente y listo para publicar.",
     mp4Url: "/motor-assets/videos/PAREJA5R-IG-CONTINUIDAD.mp4",
     mp4Name: "PAREJA5R-IG-CONTINUIDAD.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA5R-IG-CONTINUIDAD.jpg",
@@ -1788,10 +1788,10 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
     title: "El hueco que rompe la gráfica",
     duration: "21.1 s",
     theme: "consola_pasos",
-    status: "Inédito · Por revisar (TikTok)",
+    status: "Inédito · Listo para publicar (TikTok)",
     statusTone: "inedito",
-    note: "Pareja 5R · corte TikTok de continuidad en consola paso a paso (1080×1920, 21,1 s). Entra a Control de Calidad sin aprobar.",
-    mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+    note: "Pareja 5R · corte TikTok sin mención cruzada (Lección 70). Auditado y listo para publicar.",
+    mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4?v=2",
     mp4Name: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
     coverName: "PAREJA5R-TIKTOK-CONTINUIDAD.jpg",
@@ -1811,15 +1811,23 @@ Creado con IA.
     title: "MITO: ¿toda función es par o impar?",
     duration: "45.0 s",
     theme: "consola_mito",
-    status: "Inédito · Render listo, falta copy (IG)",
-    statusTone: "parcial",
-    note: "Pareja 7 · render institucional inst-04 (1080×1920, 45 s). El guion no trae copy de publicación, así que la tarjeta queda en QC pendiente y sin texto para publicar.",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 7 · render institucional inst-04 (1080×1920, 45 s). Auditado y con copy listo.",
     mp4Url: "/motor-assets/videos/PAREJA7-IG-MITO-PARIDAD.mp4",
     mp4Name: "PAREJA7-IG-MITO-PARIDAD.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA7-IG-MITO-PARIDAD.jpg",
     coverName: "PAREJA7-IG-MITO-PARIDAD.jpg",
     finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-04-mito-paridad.mp4",
-    copyText: "",
+    copyText: `¿Toda función es par o impar? ¡FALSO! ⚠️📉
+
+Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con -f(x). La paridad es una propiedad especial, no obligatoria.
+
+🔥 Ahora tú: ¿g(x) = x³ + 1 es par, impar o ninguna? Te leo abajo.
+📲 Envíale este test de 10 segundos a tu compañero de Cálculo y guárdalo.
+💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus certámenes.
+
+Creado con IA. #tuprofeindustrial #funciones #paridad #calculo #ingenieria`,
     sizeMb: 3.4,
     qcDefaultPending: true,
   },
@@ -1828,10 +1836,10 @@ Creado con IA.
     title: "MITO: ¿toda función es par o impar? (TikTok)",
     duration: "24.8 s",
     theme: "consola_mito",
-    status: "Inédito · Por revisar (TikTok)",
+    status: "Inédito · Listo para publicar (TikTok)",
     statusTone: "inedito",
-    note: "Pareja 7 · corte TikTok del mito de paridad en consola mito (1080×1920, 24,8 s). Entra a Control de Calidad sin aprobar.",
-    mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4",
+    note: "Pareja 7 · corte TikTok con resultado pausado (Lección 70). Auditado y listo para publicar.",
+    mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=2",
     mp4Name: "PAREJA7-TIKTOK-PARIDAD.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg",
     coverName: "PAREJA7-TIKTOK-PARIDAD.jpg",
@@ -1849,15 +1857,26 @@ Creado con IA.
     title: "Signo de una función: ¿positiva o negativa?",
     duration: "42.7 s",
     theme: "consola_noche",
-    status: "Inédito · Render listo, falta copy (IG)",
-    statusTone: "parcial",
-    note: "Pareja 8 · render institucional inst-06 (1080×1920, 42,7 s). El guion no trae copy de publicación, así que la tarjeta queda en QC pendiente y sin texto para publicar.",
+    status: "Inédito · Listo para publicar (IG)",
+    statusTone: "inedito",
+    note: "Pareja 8 · render institucional inst-06 (1080×1920, 42,7 s). Auditado y con copy listo.",
     mp4Url: "/motor-assets/videos/PAREJA8-IG-SIGNO.mp4",
     mp4Name: "PAREJA8-IG-SIGNO.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA8-IG-SIGNO.jpg",
     coverName: "PAREJA8-IG-SIGNO.jpg",
     finderPath: "~/Documents/tuprofeindustrial/Institucion_6_Estilos/inst-06-noche-signo.mp4",
-    copyText: "",
+    copyText: `Signo de una función: positiva o negativa sin adivinar 🧠📈
+
+Para f(x) = x² - 4:
+1️⃣ Encuentra los ceros: x = -2 y x = 2.
+2️⃣ Evalúa un punto de prueba en el centro: f(0) = -4 < 0.
+3️⃣ Concluye los intervalos sin probar mil valores.
+
+🔥 Ahora tú: ¿Dónde es negativa g(x) = x² - 9? Comenta el intervalo.
+📲 Guárdalo para tu certamen y compártelo por DM con tu grupo de Cálculo.
+💬 Comenta «FORMULARIO» por el PDF al DM o «TUTORÍA» para entrenar ejercicios paso a paso.
+
+Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
     sizeMb: 3.6,
     qcDefaultPending: true,
   },
@@ -1866,9 +1885,9 @@ Creado con IA.
     title: "Signo de una función (TikTok)",
     duration: "25.9 s",
     theme: "consola_noche",
-    status: "Inédito · Por revisar (TikTok)",
+    status: "Inédito · Listo para publicar (TikTok)",
     statusTone: "inedito",
-    note: "Pareja 8 · corte TikTok del signo en consola noche (1080×1920, 25,9 s). Entra a Control de Calidad sin aprobar.",
+    note: "Pareja 8 · corte TikTok del signo en consola noche (1080×1920, 25,9 s). Auditado y listo para publicar.",
     mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4",
     mp4Name: "PAREJA8-TIKTOK-SIGNO.mp4",
     coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg",
