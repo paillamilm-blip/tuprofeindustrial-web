@@ -1939,6 +1939,75 @@ export function GrillaCockpitClient({
                         const ttReady = !ttPend && !isTtDone;
                         const anyReady = igReady || ttReady;
 
+                        if (dual?.ig && dual?.tiktok) {
+                          const igTarget = resolveMotorFinderPath(
+                            dual.ig.finderPath,
+                            dual.ig.mp4Url
+                          );
+                          const ttTarget = resolveMotorFinderPath(
+                            dual.tiktok.finderPath,
+                            dual.tiktok.mp4Url
+                          );
+                          return (
+                            <>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (igPend) {
+                                    setShowQcPanel(true);
+                                    return;
+                                  }
+                                  handleOpenFinder(igTarget);
+                                }}
+                                className={`cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg font-black text-[9.5px] flex items-center gap-1 shadow-2xs active:scale-95 transition ${
+                                  igPend
+                                    ? "bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950"
+                                    : isIgDone
+                                      ? "bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-900"
+                                      : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                                }`}
+                                title={
+                                  igPend
+                                    ? "Aprobar IG en Control de Calidad"
+                                    : "Abrir video de Instagram en Finder"
+                                }
+                              >
+                                <span>
+                                  {igPend ? "🔍 QC IG" : isIgDone ? "📂 IG ✓" : "📂 Subir IG"}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (ttPend) {
+                                    setShowQcPanel(true);
+                                    return;
+                                  }
+                                  handleOpenFinder(ttTarget);
+                                }}
+                                className={`cursor-pointer touch-manipulation px-2 py-0.5 rounded-lg font-black text-[9.5px] flex items-center gap-1 shadow-2xs active:scale-95 transition ${
+                                  ttPend
+                                    ? "bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950"
+                                    : isTtDone
+                                      ? "bg-slate-200 hover:bg-slate-300 border border-slate-300 text-slate-900"
+                                      : "bg-slate-900 hover:bg-slate-800 text-white"
+                                }`}
+                                title={
+                                  ttPend
+                                    ? "Aprobar TikTok en Control de Calidad"
+                                    : "Abrir video de TikTok en Finder"
+                                }
+                              >
+                                <span>
+                                  {ttPend ? "🔍 QC TT" : isTtDone ? "📂 TT ✓" : "📂 Subir TT"}
+                                </span>
+                              </button>
+                            </>
+                          );
+                        }
+
                         if (!anyReady && (igPend || ttPend)) {
                           return (
                             <button
