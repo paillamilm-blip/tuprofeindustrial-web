@@ -1014,7 +1014,7 @@ export function GrillaCockpitClient({
       : inventoryVideos.filter((v) => v.status === inventoryFilter);
 
   const handleCopyPlatformText = async (
-    platform: "instagram" | "tiktok" | "facebook" | "whatsapp" | "pinned",
+    platform: "instagram" | "tiktok" | "youtube" | "facebook" | "whatsapp" | "pinned",
     block: VideoBlock
   ) => {
     const copies = block.mainAction.copies ?? [];
@@ -1039,6 +1039,23 @@ export function GrillaCockpitClient({
     if (platform === "tiktok") {
       text = tkCopy.text;
       label = "Copy TikTok";
+    } else if (platform === "youtube") {
+      const ytCopy = copies.find((c) => c.key.endsWith("-yt"));
+      if (ytCopy) {
+        text = ytCopy.text;
+      } else {
+        const ytTags = (igCopy.text.match(/#\S+/g) ?? ["#tuprofeindustrial", "#matematicas", "#fisica"]).slice(0, 5);
+        text = [
+          `Título: ${cleanTopic}`,
+          "",
+          cleanTkForGroup || igCopy.text.replace(/#\S+/g, "").trim(),
+          "",
+          "Suscríbete para más ejercicios paso a paso.",
+          "",
+          ytTags.join(" "),
+        ].join("\n");
+      }
+      label = "Copy YouTube";
     } else if (platform === "facebook") {
       text = [
         `👋 ¡Hola grupo! Les comparto este material corto sobre ${cleanTopic} para que no pierdan puntos en pruebas o certámenes:`,
@@ -2062,6 +2079,19 @@ export function GrillaCockpitClient({
                       >
                         <span>
                           {copiedKey === `${block.id}_quickcopy_tiktok` ? "🎵 TT ✓" : "🎵 TT"}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopyPlatformText("youtube", block);
+                        }}
+                        className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-lg bg-red-600 text-white font-black text-[9.5px] flex items-center gap-0.5 shadow-2xs hover:bg-red-700 active:scale-95 transition"
+                        title="Copiar en 1 clic título, descripción y tags para YouTube Shorts"
+                      >
+                        <span>
+                          {copiedKey === `${block.id}_quickcopy_youtube` ? "▶️ YT ✓" : "▶️ YT"}
                         </span>
                       </button>
                       <button
