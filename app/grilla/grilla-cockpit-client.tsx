@@ -740,6 +740,16 @@ export function GrillaCockpitClient({
     await handleCopy(`qcnote_${qcKey}`, payload);
   };
 
+  const resolveMotorFinderPath = (explicitPath?: string, mp4Url?: string): string | undefined => {
+    if (explicitPath) return explicitPath;
+    if (!mp4Url) return undefined;
+    const clean = mp4Url.split("?")[0];
+    if (clean.startsWith("/motor-assets/")) {
+      return `~/Downloads/tuprofeindustrial-web/public${clean}`;
+    }
+    return undefined;
+  };
+
   const handleOpenFinder = async (finderPath?: string) => {
     if (!finderPath) {
       showToast("⚠️ Sin ruta local asignada");
@@ -1918,9 +1928,10 @@ export function GrillaCockpitClient({
                           )
                         );
                         const folderTarget =
-                          dual?.ig?.finderPath ??
-                          dual?.tiktok?.finderPath ??
-                          block.mainAction.finderPath ??
+                          resolveMotorFinderPath(
+                            dual?.ig?.finderPath ?? dual?.tiktok?.finderPath ?? block.mainAction.finderPath,
+                            dual?.ig?.mp4Url ?? dual?.tiktok?.mp4Url ?? block.mainAction.videoDownloadUrl
+                          ) ??
                           `~/Documents/tuprofeindustrial/Publicar/${carpetaDelDia(
                             currentDayData.isoDate
                           )}`;
@@ -2447,7 +2458,11 @@ export function GrillaCockpitClient({
                                   <div className="grid grid-cols-2 gap-1">
                                     <button
                                       type="button"
-                                      onClick={() => handleOpenFinder(dual.ig.finderPath)}
+                                      onClick={() =>
+                                        handleOpenFinder(
+                                          resolveMotorFinderPath(dual.ig?.finderPath, dual.ig?.mp4Url)
+                                        )
+                                      }
                                       className="cursor-pointer py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-[10px] flex items-center justify-center gap-1"
                                     >
                                       <span>📂 Finder</span>
@@ -2550,7 +2565,14 @@ export function GrillaCockpitClient({
                                   <div className="grid grid-cols-2 gap-1">
                                     <button
                                       type="button"
-                                      onClick={() => handleOpenFinder(dual.tiktok.finderPath)}
+                                      onClick={() =>
+                                        handleOpenFinder(
+                                          resolveMotorFinderPath(
+                                            dual.tiktok?.finderPath,
+                                            dual.tiktok?.mp4Url
+                                          )
+                                        )
+                                      }
                                       className="cursor-pointer py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center justify-center gap-1"
                                     >
                                       <span>📂 Finder</span>
@@ -3211,7 +3233,9 @@ export function GrillaCockpitClient({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => handleOpenFinder(item.finderPath)}
+                        onClick={() =>
+                          handleOpenFinder(resolveMotorFinderPath(item.finderPath, item.mp4Url))
+                        }
                         className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
                       >
                         <span>📂 Abrir en Finder</span>
@@ -3366,7 +3390,9 @@ export function GrillaCockpitClient({
                       <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => handleOpenFinder(item.finderPath)}
+                          onClick={() =>
+                          handleOpenFinder(resolveMotorFinderPath(item.finderPath, item.mp4Url))
+                        }
                           className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
                         >
                           <span>📂 Abrir en Finder</span>
