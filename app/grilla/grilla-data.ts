@@ -212,7 +212,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
 
 👉 Guarda este video para tu examen.
 
-Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
+#ejerciciosresuelto #tuprofeindustrial #fisica #ingenieria #chile`,
           },
           {
             key: "lun1300-tk",
@@ -221,7 +221,7 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
 
 👉 Guarda este video para tu prueba.
 
-Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
+#ejerciciosresuelto #tuprofeindustrial #fisica #ingenieria #chile`,
           },
           {
             key: "lun1300-pin",
@@ -294,14 +294,14 @@ Creado con IA. #tuprofeindustrial #fisica #ingenieria #chile`,
 
 ¿Con qué porcentaje te conviene invertir la cuenta? 👇
 
-Creado con IA. #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
+#ejerciciosresuelto #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
           },
           {
             key: "lun2100-tk",
             label: "📱 Copy Corto TikTok",
             text: `32 × 11 sin lápiz: separa, suma y mete al medio ⚡ ¿Con qué número lo probaste primero? 👇
 
-Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
+#ejerciciosresuelto #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
           },
           {
             key: "lun2100-pin",
@@ -413,12 +413,12 @@ Creado con IA. #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
 📲 Mándaselo por DM a tu compañero de Física y guárdalo.
 💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus pruebas.
 
-Creado con IA. #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
+#ejerciciosresuelto #tuprofeindustrial #fisica #leydehooke #ingenieria #chile`,
           },
           {
             key: "mar1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Si sueltas el resorte, ¿siempre vuelve igual? ⚠️🧲 Con límite elástico de 10 cm, pasar a 15 cm deja deformación permanente (F = 0 N no siempre significa x = 0 cm). 🔥 Reto al final: si llegamos a 12 cm y descargamos, ¿cuánto queda? Comenta tu respuesta 👇 Creado con IA. #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
+            text: `Si sueltas el resorte, ¿siempre vuelve igual? ⚠️🧲 Con límite elástico de 10 cm, pasar a 15 cm deja deformación permanente (F = 0 N no siempre significa x = 0 cm). 🔥 Reto al final: si llegamos a 12 cm y descargamos, ¿cuánto queda? Comenta tu respuesta 👇 #ejerciciosresuelto #tuprofeindustrial #fisica #leydehooke #paes #ingenieria`,
           },
           {
             key: "mar1300-pin",
@@ -492,7 +492,7 @@ El 80 % suma los dos lados cuando ya tiene la hipotenusa (13 cm y 5 cm) y cae en
 
 👉 Guárdalo para tu próxima prueba.
 
-Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
+#ejerciciosresuelto #tuprofeindustrial #matematicas #paes #pitagoras`,
           },
           {
             key: "mar2100-tk",
@@ -504,7 +504,7 @@ Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 c
 
 👉 Guárdalo para practicar.
 
-Creado con IA. #tuprofeindustrial #matematicas #paes #pitagoras`,
+#ejerciciosresuelto #tuprofeindustrial #matematicas #paes #pitagoras`,
           },
           {
             key: "mar2100-pin",
@@ -617,14 +617,14 @@ Para f(x) = x² - 4:
 📲 Guárdalo para tu certamen y compártelo por DM con tu grupo de Cálculo.
 💬 Comenta «FORMULARIO» por el PDF al DM o «TUTORÍA» para entrenar ejercicios paso a paso.
 
-Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+#ejerciciosresuelto #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "mie1300-tk",
             label: "📱 Copy Corto TikTok",
             text: `Signo de una función: positiva o negativa sin adivinar ¿Dónde es negativa g(x) = x² − 9? Te leo en comentarios 👇
 
-Creado con IA.
+#ejerciciosresuelto
 
 #tuprofeindustrial #signodeunafuncion #funciones #calculo`,
           },
@@ -701,14 +701,14 @@ Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con
 📲 Envíale este test de 10 segundos a tu compañero de Cálculo y guárdalo.
 💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» si quieres preparar tus certámenes.
 
-Creado con IA. #tuprofeindustrial #funciones #paridad #calculo #ingenieria`,
+#ejerciciosresuelto #tuprofeindustrial #funciones #paridad #calculo #ingenieria`,
           },
           {
             key: "mie2100-tk",
             label: "📱 Copy Corto TikTok",
             text: `Mito: ¿toda función es par o impar? ¿Y g(x) = x³ + 1? ¿Par, impar o ninguna? Te leo en comentarios 👇
 
-Creado con IA.
+#ejerciciosresuelto
 
 #tuprofeindustrial #paridad #funciones #calculo`,
           },
@@ -812,7 +812,7 @@ Creado con IA.
             key: "jue1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `Cómo saber si una función es continua en un punto: valor, límite y límites laterales que coinciden. Con f(x) = (x² − 4)/(x − 2), el límite en x = 2 vale 4 pero f(2) no existe: es una discontinuidad evitable. Contenido creado con IA y voz sintética.
+            text: `Cómo saber si una función es continua en un punto: valor, límite y límites laterales que coinciden. Con f(x) = (x² − 4)/(x − 2), el límite en x = 2 vale 4 pero f(2) no existe: es una discontinuidad evitable. #ejerciciosresuelto
 
 ✍️ Ahora tú: ¿Y en f(x) = 1/(x − 1), qué pasa en x = 1?
 
@@ -825,7 +825,7 @@ Creado con IA.
             label: "📱 Copy Corto TikTok",
             text: `El hueco que rompe la gráfica: continuidad en un punto ¿Y si definimos f(2) = 4? Cuéntame en comentarios 👇
 
-Creado con IA.
+#ejerciciosresuelto
 
 #tuprofeindustrial #continuidad #limites #calculo`,
           },
@@ -902,7 +902,7 @@ En el Dato Nocturno de hoy: demostración paso a paso con la escalera descendent
 📲 Envíale esta demostración por DM a un compañero y guárdala.
 💬 Comenta «TUTORÍA» para preparar certámenes o nivelación (o «FORMULARIO» por el PDF al DM).
 
-Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
+#ejerciciosresuelto #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
           },
           {
             key: "jue2100-tk",
@@ -915,7 +915,7 @@ Creado con IA. #tuprofeindustrial #datosnocturnos #ingenieria #calculo #chile`,
 📲 Mándaselo por DM a ese compañero que aún duda con los exponentes negativos.
 💬 Comenta «TUTORÍA» y te escribo al DM para reforzar tus ramos (o «FORMULARIO» por el PDF gratis).
 
-Creado con IA. #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
+#ejerciciosresuelto #tuprofeindustrial #datosnocturnos #matematica #calculo #ingenieria`,
           },
           {
             key: "jue2100-pin",
@@ -1036,12 +1036,12 @@ En el análisis preliminar siempre se lee de IZQUIERDA A DERECHA siguiendo la pe
 📲 Mándaselo por DM a un compañero de carrera para ver si acierta el reto (y guárdalo para repasar).
 💬 Comenta «FORMULARIO» por el PDF gratuito al DM o «TUTORÍA» para asegurar tu nota final.
 
-Creado con IA. #tuprofeindustrial #calculo #funciones #derivadas #universidad`,
+#ejerciciosresuelto #tuprofeindustrial #calculo #funciones #derivadas #universidad`,
           },
           {
             key: "vie1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `No confundas f(x) > 0 con «f(x) crece» ⚠️📈 Mira cómo la tangente revela dónde crece, decrece y alcanza su máximo -x³ + 3x. ¿Desde qué x crece x² - 6x + 8? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #calculo #funciones #ingenieria #universidad`,
+            text: `No confundas f(x) > 0 con «f(x) crece» ⚠️📈 Mira cómo la tangente revela dónde crece, decrece y alcanza su máximo -x³ + 3x. ¿Desde qué x crece x² - 6x + 8? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 #ejerciciosresuelto #tuprofeindustrial #calculo #funciones #ingenieria #universidad`,
           },
           {
             key: "vie1300-pin",
@@ -1123,12 +1123,12 @@ Saber detectar ese punto de inflexión separa a quien proyecta en papel de quien
 📲 Envíale esta Curva en S por DM a un compañero de carrera.
 💬 Comenta «TUTORÍA» y te envío info al DM sobre tutorías personalizadas (o «FORMULARIO» por el PDF gratuito).
 
-Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #modelosmatematicos`,
+#ejerciciosresuelto #tuprofeindustrial #ingenieria #calculo #funciones #modelosmatematicos`,
           },
           {
             key: "vie2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Nada crece al infinito en el mundo real ⚡📈 Así funciona la Curva en S (función logística), su punto de inflexión y su techo horizontal en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
+            text: `Nada crece al infinito en el mundo real ⚡📈 Así funciona la Curva en S (función logística), su punto de inflexión y su techo horizontal en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 #ejerciciosresuelto #tuprofeindustrial #ingenieria #calculo #funciones #ciencia`,
           },
           {
             key: "vie2100-pin",
@@ -1206,12 +1206,12 @@ Un solo corchete mal puesto cambia toda la geometría de la función.
 📲 Envíale esta trampa por DM a tu compañero antes del examen final y guárdalo como recordatorio.
 💬 Comenta «FORMULARIO» para recibir el PDF de funciones al DM o «TUTORÍA» si necesitas apoyo personalizado.
 
-Creado con IA. #tuprofeindustrial #logaritmos #funciones #calculo #universidad`,
+#ejerciciosresuelto #tuprofeindustrial #logaritmos #funciones #calculo #universidad`,
           },
           {
             key: "sab1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¡No pongas ≥ 0 dentro de un logaritmo! 🚨 En ln(x - 2) el argumento es estrictamente > 0 ➔ ]2, +∞[ con asíntota en x = 2. ¿Cuál es el dominio de ln(6 - 2x)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #logaritmos #calculo #universidad`,
+            text: `¡No pongas ≥ 0 dentro de un logaritmo! 🚨 En ln(x - 2) el argumento es estrictamente > 0 ➔ ]2, +∞[ con asíntota en x = 2. ¿Cuál es el dominio de ln(6 - 2x)? 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 #ejerciciosresuelto #tuprofeindustrial #funciones #logaritmos #calculo #universidad`,
           },
           {
             key: "sab1300-pin",
@@ -1294,12 +1294,12 @@ Cuando la realidad se multiplica por 10, el logaritmo avanza apenas +1 paso.
 📲 Mándaselo por DM a alguien en Chile que siempre pregunta cómo funciona la escala sísmica.
 💬 Comenta «TUTORÍA» para dominar Cálculo, Física e Ingeniería (o «FORMULARIO» para recibir el PDF al DM).
 
-Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
+#ejerciciosresuelto #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
           },
           {
             key: "sab2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Por qué pasar de un sismo 7 a un 8 libera casi 32 veces más energía 🌍⚡ Así comprime la realidad una función logarítmica en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
+            text: `Por qué pasar de un sismo 7 a un 8 libera casi 32 veces más energía 🌍⚡ Así comprime la realidad una función logarítmica en ingeniería. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 #ejerciciosresuelto #tuprofeindustrial #ingenieria #logaritmos #fisica #chile`,
           },
           {
             key: "sab2100-pin",
@@ -1374,12 +1374,12 @@ Antes de calcular una sola derivada en tu examen final, pasa tu función por est
 📲 Envíale este checklist de 5 pasos por DM a tu compañero de Ingeniería y guárdalo para tus finales y primer día en la U.
 💬 Comenta «FORMULARIO» para mandarte el PDF completo al DM o «TUTORÍA» si quieres entrar blindado a tus exámenes.
 
-Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #examenesfinales`,
+#ejerciciosresuelto #tuprofeindustrial #funciones #calculo #ingenieria #examenesfinales`,
           },
           {
             key: "dom1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `El Checklist de 5 pasos para analizar CUALQUIER función antes de derivar 🏆📐 1) Dominio 2) Cortes 3) Paridad 4) Asíntotas 5) Monotonía y Recorrido. ¡Guárdalo! 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 Creado con IA. #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
+            text: `El Checklist de 5 pasos para analizar CUALQUIER función antes de derivar 🏆📐 1) Dominio 2) Cortes 3) Paridad 4) Asíntotas 5) Monotonía y Recorrido. ¡Guárdalo! 📲 Mándaselo a un compañero y comenta «FORMULARIO» o «TUTORÍA» 👇 #ejerciciosresuelto #tuprofeindustrial #funciones #calculo #ingenieria #universidad`,
           },
           {
             key: "dom1300-pin",
@@ -1461,12 +1461,12 @@ Estudiar como ingeniero no es meter horas brutas: es optimizar la pendiente con 
 📲 Envíale esto por DM a ese compañero que planea pasar de largo antes del certamen.
 💬 Comenta «TUTORÍA» y armamos tu plan de estudio por DM (o «FORMULARIO» para enviarte el PDF gratuito).
 
-Creado con IA. #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
+#ejerciciosresuelto #tuprofeindustrial #ingenieria #estudio #universidad #calculo`,
           },
           {
             key: "dom2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `Por qué trasnochar antes de un examen hunde tu rendimiento según el Cálculo 🧠📉 Mira cómo cae la pendiente en la curva de rendimientos decrecientes. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 Creado con IA. #tuprofeindustrial #ingenieria #universidad #calculo #estudio`,
+            text: `Por qué trasnochar antes de un examen hunde tu rendimiento según el Cálculo 🧠📉 Mira cómo cae la pendiente en la curva de rendimientos decrecientes. 📲 Envíalo por DM a un compañero y comenta «TUTORÍA» o «FORMULARIO» 👇 #ejerciciosresuelto #tuprofeindustrial #ingenieria #universidad #calculo #estudio`,
           },
           {
             key: "dom2100-pin",
