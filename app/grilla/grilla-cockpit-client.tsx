@@ -1048,6 +1048,11 @@ export function GrillaCockpitClient({
     waiting: scopedInventory.filter((v) => v.status === "waiting").length,
     uploaded: scopedInventory.filter((v) => v.status === "uploaded").length,
   };
+  const weekPendingCount = inventoryVideos.filter((v) => v.status !== "uploaded").length;
+  const dayPendingCount = inventoryVideos.filter(
+    (v) => v.dayKey === selectedDay && v.status !== "uploaded"
+  ).length;
+  const scopedPendingCount = scopedCounts.qc + scopedCounts.waiting;
   const activeQueueItems = scopedInventory.filter((v) => v.status === queueTab);
 
   const handleCopyPlatformText = async (
@@ -3297,8 +3302,8 @@ export function GrillaCockpitClient({
           }`}
         >
           <span>
-            🎬 Videos · {scopedCounts.qc} QC · {scopedCounts.waiting} listos ·{" "}
-            {scopedCounts.uploaded} subidos
+            🎬 Videos · Quedan {scopedPendingCount} ({scopedCounts.qc} QC · {scopedCounts.waiting}{" "}
+            listos) · {scopedCounts.uploaded} subidos
           </span>
           <ChevronDown
             className={`w-4 h-4 text-slate-500 transition-transform ${showQcPanel ? "rotate-180" : ""}`}
@@ -3307,7 +3312,7 @@ export function GrillaCockpitClient({
 
         {showQcPanel && (
           <div className="bg-white border border-slate-200 rounded-2xl p-2.5 space-y-2.5 shadow-2xs">
-            {/* Alcance: Solo día seleccionado vs Toda la semana */}
+            {/* Alcance: Solo día seleccionado vs Toda la semana (inventario - subidos) */}
             <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
               <button
                 type="button"
@@ -3318,7 +3323,7 @@ export function GrillaCockpitClient({
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                Solo {daysData[selectedDay]?.shortLabel ?? "hoy"}
+                Solo {daysData[selectedDay]?.shortLabel ?? "hoy"} ({dayPendingCount})
               </button>
               <button
                 type="button"
@@ -3329,7 +3334,7 @@ export function GrillaCockpitClient({
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                Toda la semana
+                Toda la semana ({weekPendingCount})
               </button>
             </div>
 
