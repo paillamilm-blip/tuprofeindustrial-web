@@ -1947,6 +1947,8 @@ export function GrillaCockpitClient({
               const dual = block.mainAction.dual;
               const isIgDone = !!completedMap[`${block.id}_ig`];
               const isTtDone = !!completedMap[`${block.id}_tt`];
+              const isYtDone = !!completedMap[`${block.id}_yt`];
+              const isFbDone = !!completedMap[`${block.id}_fb`];
               const isVideoDone = dual
                 ? isIgDone && isTtDone
                 : !!completedMap[block.mainAction.id];
@@ -2074,6 +2076,44 @@ export function GrillaCockpitClient({
                                   }
                                 >
                                   <span>TT {ttPend ? "🔍" : isTtDone ? "✓" : "✅"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleTask(`${block.id}_yt`);
+                                  }}
+                                  className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                                    isYtDone
+                                      ? "bg-emerald-600 border-emerald-600 text-white"
+                                      : "bg-slate-50 border-slate-300 text-slate-700 hover:border-slate-400"
+                                  }`}
+                                  title={
+                                    isYtDone
+                                      ? "YouTube Shorts subido · tocar para desmarcar"
+                                      : "Marcar YouTube Shorts subido"
+                                  }
+                                >
+                                  <span>YT {isYtDone ? "✓" : "○"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleTask(`${block.id}_fb`);
+                                  }}
+                                  className={`cursor-pointer touch-manipulation px-1.5 py-1 rounded-lg font-black text-[9.5px] border flex items-center gap-0.5 shadow-2xs transition active:scale-95 ${
+                                    isFbDone
+                                      ? "bg-emerald-600 border-emerald-600 text-white"
+                                      : "bg-slate-50 border-slate-300 text-slate-700 hover:border-slate-400"
+                                  }`}
+                                  title={
+                                    isFbDone
+                                      ? "Facebook Reel subido · tocar para desmarcar"
+                                      : "Marcar Facebook Reel subido"
+                                  }
+                                >
+                                  <span>FB {isFbDone ? "✓" : "○"}</span>
                                 </button>
                               </>
                             );
