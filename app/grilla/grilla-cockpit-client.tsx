@@ -430,6 +430,41 @@ export function GrillaCockpitClient({
       return next;
     });
   };
+  const [videoMetrics, setVideoMetrics] = useState<
+    Record<string, { views: string; saves: string; comments: string }>
+  >({});
+  useEffect(() => {
+    try {
+      const savedMetrics = localStorage.getItem("tpi_video_metrics_v1");
+      if (savedMetrics) {
+        setVideoMetrics(
+          JSON.parse(savedMetrics) as Record<
+            string,
+            { views: string; saves: string; comments: string }
+          >
+        );
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+  const updateVideoMetric = (
+    qcKey: string,
+    field: "views" | "saves" | "comments",
+    val: string
+  ) => {
+    const clean = val.replace(/[^0-9]/g, "");
+    setVideoMetrics((prev) => {
+      const cur = prev[qcKey] ?? { views: "", saves: "", comments: "" };
+      const next = { ...prev, [qcKey]: { ...cur, [field]: clean } };
+      try {
+        localStorage.setItem("tpi_video_metrics_v1", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const [showDmFunnelPanel, setShowDmFunnelPanel] = useState(false);
   const [showExtras, setShowExtras] = useState(false);
 
@@ -3725,45 +3760,123 @@ export function GrillaCockpitClient({
                 ))}
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                {activeQueueItems.map((item) => (
-                  <div
-                    key={`queue_${item.qcKey}`}
-                    className="py-2 px-1 flex items-center justify-between gap-2 text-xs"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (item.dayKey) {
-                          setDayOverride(item.dayKey);
-                          setViewMode("diario");
-                        }
-                      }}
-                      className="min-w-0 flex-1 text-left cursor-pointer"
-                    >
-                      <div className="font-semibold text-slate-900 truncate">{item.subtitle}</div>
-                      <div className="text-[10px] text-slate-400 truncate">{item.title}</div>
-                    </button>
-
-                    <div className="flex items-center gap-1 shrink-0">
-                      <a
-                        href={assetUrl(item.mp4Url)}
-                        download
-                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-semibold text-[10px] flex items-center gap-1"
-                      >
-                        <Download className="w-3 h-3" />
-                        <span>MP4</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, false)}
-                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
-                      >
-                        ✓
-                      </button>
+              <div className="space-y-2">
+                {(() => {
+                  const totals = activeQueueItems.reduce(
+                    (acc, item) => {
+                      const m = videoMetrics[item.qcKey];
+                      acc.views += Number(m?.views || 0);
+                      acc.saves += Number(m?.saves || 0);
+                      acc.comments += Number(m?.comments || 0);
+                      return acc;
+                    },
+                    { views: 0, saves: 0, comments: 0 }
+                  );
+                  if (totals.views + totals.saves + totals.comments === 0) return null;
+                  return (
+                    <div className="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-700 flex items-center justify-between">
+                      <span>📊 Métricas ({activeQueueItems.length} subidos)</span>
+                      <span>
+                        👁 {totals.views.toLocaleString("es-CL")} · 🔖 {totals.saves} · 💬{" "}
+                        {totals.comments}
+                      </span>
                     </div>
-                  </div>
-                ))}
+                  );
+                })()}
+                <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+                  {activeQueueItems.map((item) => {
+                    const m = videoMetrics[item.qcKey] ?? {
+                      views: "",
+                      saves: "",
+                      comments: "",
+                    };
+                    return (
+                      <div key={`queue_${item.qcKey}`} className="py-2 px-1 space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (item.dayKey) {
+                                setDayOverride(item.dayKey);
+                                setViewMode("diario");
+                              }
+                            }}
+                            className="min-w-0 flex-1 text-left cursor-pointer"
+                          >
+                            <div className="font-semibold text-slate-900 truncate">
+                              {item.subtitle}
+                            </div>
+                            <div className="text-[10px] text-slate-400 truncate">
+                              {item.title}
+                            </div>
+                          </button>
+
+                          <div className="flex items-center gap-1 shrink-0">
+                            <a
+                              href={assetUrl(item.mp4Url)}
+                              download
+                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-semibold text-[10px] flex items-center gap-1"
+                            >
+                              <Download className="w-3 h-3" />
+                              <span>MP4</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                toggleInventoryUploaded(item.dayKey, item.taskId, false)
+                              }
+                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
+                            >
+                              ✓
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-1">
+                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                            <span>👁</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder="Vistas"
+                              value={m.views}
+                              onChange={(e) =>
+                                updateVideoMetric(item.qcKey, "views", e.target.value)
+                              }
+                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                            <span>🔖</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder="Guard."
+                              value={m.saves}
+                              onChange={(e) =>
+                                updateVideoMetric(item.qcKey, "saves", e.target.value)
+                              }
+                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                            <span>💬</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              placeholder="Coment."
+                              value={m.comments}
+                              onChange={(e) =>
+                                updateVideoMetric(item.qcKey, "comments", e.target.value)
+                              }
+                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
