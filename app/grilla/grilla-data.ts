@@ -599,6 +599,7 @@ Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 c
             mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4?v=cuaderno",
             mp4Label: "PAREJA8-TIKTOK-SIGNO.mp4",
             coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg?v=cuaderno",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -686,6 +687,7 @@ Para f(x) = x² - 4:
             mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=cuaderno",
             mp4Label: "PAREJA7-TIKTOK-PARIDAD.mp4",
             coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg?v=cuaderno",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -805,6 +807,7 @@ Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con
             mp4Url: "/motor-assets/videos/PAREJA5R-TIKTOK-CONTINUIDAD.mp4?v=cuaderno",
             mp4Label: "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
             coverUrl: "/motor-assets/portadas/PAREJA5R-TIKTOK-CONTINUIDAD.jpg?v=cuaderno",
+            qcDefaultPending: true,
           },
         },
         copies: [
@@ -887,6 +890,7 @@ Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con
             mp4Url: "/motor-assets/videos/NOCTURNO-02-exponente-negativo.mp4?v=cuaderno",
             mp4Label: "NOCTURNO-02-exponente-negativo.mp4",
             coverUrl: "/motor-assets/portadas/NOCTURNO-02-exponente-negativo.jpg?v=cuaderno",
+            qcDefaultPending: true,
           },
         },
         copies: [
