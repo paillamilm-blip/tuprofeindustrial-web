@@ -26,8 +26,9 @@ async function GrillaServerGate() {
   const configuredPin = process.env.GRILLA_PIN;
   const pinProtected = isGrillaPinConfigured(configuredPin);
 
+  let sessionToken: string | undefined;
   if (pinProtected) {
-    const sessionToken = cookieStore.get(GRILLA_SESSION_COOKIE)?.value;
+    sessionToken = cookieStore.get(GRILLA_SESSION_COOKIE)?.value;
     const isUnlocked = verifyGrillaSessionToken(
       sessionToken,
       configuredPin!,
@@ -50,6 +51,7 @@ async function GrillaServerGate() {
       simulacroM1Pdf={SIMULACRO_M1_PDF}
       syncedData={syncedDataRaw as SyncedGrillaData}
       isPinProtected={pinProtected}
+      mediaToken={pinProtected ? (sessionToken ?? "") : ""}
       serverTimeKey={claveDeTiempo()}
     />
   );

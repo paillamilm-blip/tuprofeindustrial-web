@@ -28,6 +28,11 @@ test("proxy cierra motor-assets en Vercel sin la sesión de /grilla", () => {
       req({ cookie: `${GRILLA_SESSION_COOKIE}=${encodeURIComponent(token)}` })
     );
     assert.equal(res.status, 200);
+
+    const resToken = proxy(
+      new Request(`https://tuprofeindustrial-web.vercel.app/motor-assets/videos/x.mp4?token=${encodeURIComponent(token)}`) as any
+    );
+    assert.equal(resToken.status, 200);
   } finally {
     delete process.env.VERCEL;
     delete process.env.GRILLA_PIN;

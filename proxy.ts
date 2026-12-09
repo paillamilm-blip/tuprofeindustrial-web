@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { hasValidGrillaCookie, isGrillaPinConfigured } from "@/lib/grilla-auth";
+import { hasValidGrillaCookie, isGrillaPinConfigured, verifyGrillaSessionToken } from "@/lib/grilla-auth";
 
 export const config = {
   matcher: ["/motor-assets/:path*"],
@@ -15,7 +15,12 @@ export const config = {
 export function proxy(req: NextRequest) {
   const pin = process.env.GRILLA_PIN ?? "";
   if (!process.env.VERCEL || !isGrillaPinConfigured(pin)) return NextResponse.next();
-  if (hasValidGrillaCookie(req.headers.get("cookie"), pin, process.env.GRILLA_SESSION_SECRET ?? "")) {
+  const secret = process.env.GRILLA_SESSION_SECRET ?? "";
+  if (hasValidGrillaCookie(req.headers.get("cookie"), pin, secret)) {
+    return NextResponse.next();
+  }
+  const tokenParam = new URL(req.url).searchParams.get("token") ?? undefined;
+  if (verifyGrillaSessionToken(tokenParam, pin, secret)) {
     return NextResponse.next();
   }
   return new NextResponse("Unauthorized", { status: 401 });

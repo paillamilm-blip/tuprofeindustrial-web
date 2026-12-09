@@ -99,6 +99,7 @@ interface GrillaCockpitClientProps {
   simulacroM1Pdf: string;
   syncedData: SyncedGrillaData;
   isPinProtected: boolean;
+  mediaToken?: string;
   /** "2026-12-02|0977|16:17" calculado en el servidor: la primera pintura ya cae en el día de hoy. */
   serverTimeKey: string;
 }
@@ -372,8 +373,14 @@ export function GrillaCockpitClient({
   superprofUrl,
   syncedData,
   isPinProtected,
+  mediaToken = "",
   serverTimeKey,
 }: GrillaCockpitClientProps) {
+  const assetUrl = (u?: string): string | undefined => {
+    if (!u || !mediaToken || !u.startsWith("/motor-assets/")) return u;
+    const sep = u.includes("?") ? "&" : "?";
+    return `${u}${sep}token=${encodeURIComponent(mediaToken)}`;
+  };
   // La semana se lee de DAYS_DATA: cada día ya trae su fecha, así que escribir una semana nueva
   // mueve solo el ancla de "hoy", el rango de la cabecera y la carpeta de Publicar/.
   const dias = useMemo(() => diasDeSemana(daysData), [daysData]);
@@ -2541,8 +2548,8 @@ export function GrillaCockpitClient({
                                     controls
                                     playsInline
                                     preload="metadata"
-                                    poster={dual.ig.coverUrl}
-                                    src={dual.ig.mp4Url}
+                                    poster={assetUrl(dual.ig.coverUrl)}
+                                    src={assetUrl(dual.ig.mp4Url)}
                                     className="w-full max-h-60 rounded-lg bg-black object-contain border border-slate-800"
                                   />
                                 ) : (
@@ -2648,8 +2655,8 @@ export function GrillaCockpitClient({
                                     controls
                                     playsInline
                                     preload="metadata"
-                                    poster={dual.tiktok.coverUrl}
-                                    src={dual.tiktok.mp4Url}
+                                    poster={assetUrl(dual.tiktok.coverUrl)}
+                                    src={assetUrl(dual.tiktok.mp4Url)}
                                     className="w-full max-h-60 rounded-lg bg-slate-100 object-contain border border-slate-200"
                                   />
                                 ) : (
@@ -2748,7 +2755,7 @@ export function GrillaCockpitClient({
                                 controls
                                 playsInline
                                 preload="metadata"
-                                src={block.mainAction.videoDownloadUrl}
+                                src={assetUrl(block.mainAction.videoDownloadUrl)}
                                 className="w-full max-h-52 object-contain bg-black"
                               />
                             ) : (
@@ -3187,8 +3194,8 @@ export function GrillaCockpitClient({
               controls
               playsInline
               preload="metadata"
-              poster={quickView.portadaUrl}
-              src={quickView.mp4Url}
+              poster={assetUrl(quickView.portadaUrl)}
+              src={assetUrl(quickView.mp4Url)}
               className="w-full max-h-[52dvh] rounded-lg bg-black object-contain border border-slate-200"
             />
 
@@ -3481,8 +3488,8 @@ export function GrillaCockpitClient({
                         controls
                         playsInline
                         preload="metadata"
-                        poster={item.coverUrl}
-                        src={item.mp4Url}
+                        poster={assetUrl(item.coverUrl)}
+                        src={assetUrl(item.mp4Url)}
                         className="w-full max-h-64 rounded-lg bg-black object-contain border border-slate-200"
                       />
 
@@ -3874,7 +3881,7 @@ export function GrillaCockpitClient({
                     controls
                     playsInline
                     preload="metadata"
-                    src={inspectedBlock.mainAction.videoDownloadUrl}
+                    src={assetUrl(inspectedBlock.mainAction.videoDownloadUrl)}
                     className="w-full max-h-48 rounded-xl bg-black border border-slate-300"
                   />
                 )}
