@@ -397,7 +397,8 @@ export function GrillaCockpitClient({
   });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [qcPanelManual, setQcPanelManual] = useState<boolean | null>(null);
-  const [queueTab, setQueueTab] = useState<"qc" | "waiting" | "uploaded">("qc");
+  const [queueTab, setQueueTab] = useState<"all" | "qc" | "waiting" | "uploaded">("all");
+  const [expandedQcKey, setExpandedQcKey] = useState<string | null>(null);
   const [qcOnlySelectedDay, setQcOnlySelectedDay] = useState(false);
   const [backupAssignments, setBackupAssignments] = useState<
     Record<string, { dayKey: DayKey; time: string }>
@@ -1152,7 +1153,10 @@ export function GrillaCockpitClient({
     (v) => v.dayKey === selectedDay && v.status !== "uploaded"
   ).length;
   const scopedPendingCount = scopedCounts.qc + scopedCounts.waiting;
-  const activeQueueItems = scopedInventory.filter((v) => v.status === queueTab);
+  const activeQueueItems =
+    queueTab === "all"
+      ? scopedInventory
+      : scopedInventory.filter((v) => v.status === queueTab);
 
   const daySemaphoreByKey = useMemo(() => {
     const map = {} as Record<DayKey, "green" | "amber" | "red">;
@@ -1846,6 +1850,9 @@ export function GrillaCockpitClient({
           >
             <Clock className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Plan Diario</span>
+            <span className="font-mono text-[10px] opacity-85 shrink-0">
+              · {checklistPercent}% · {completedSubproductsCount}/{totalSubproducts}
+            </span>
           </button>
           <button
             type="button"
@@ -1907,23 +1914,23 @@ export function GrillaCockpitClient({
               );
             })}
           </div>
-
-          <span className="font-mono text-[11px] font-black text-emerald-700 shrink-0">
-            {checklistPercent}% · {completedSubproductsCount}/{totalSubproducts}
-          </span>
-        </div>
-
-        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-500 bg-emerald-500"
-            style={{ width: `${Math.max(4, checklistPercent)}%` }}
-          />
         </div>
       </section>
 
       {/* 3. VISTA DIARIA: LISTADO PLEGABLE UNIFICADO */}
       {viewMode === "diario" ? (
-        <section className="shrink-0">
+        <section className="shrink-0 space-y-2">
+          <div className="bg-white rounded-xl px-2.5 py-1.5 border border-slate-200 shadow-2xs flex items-center gap-2">
+            <div className="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div
+                className="h-full rounded-full transition-all duration-500 bg-emerald-500"
+                style={{ width: `${Math.max(4, checklistPercent)}%` }}
+              />
+            </div>
+            <span className="font-mono text-[10.5px] font-black text-emerald-700 shrink-0">
+              {checklistPercent}% · {completedSubproductsCount}/{totalSubproducts}
+            </span>
+          </div>
           <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden shadow-xs divide-y divide-slate-200">
             {/* CABECERA DEL LISTADO UNIFICADO */}
             <div className="px-3 py-2 bg-slate-50 flex items-center justify-between text-[10.5px] font-black text-slate-700 uppercase">
@@ -3421,31 +3428,33 @@ export function GrillaCockpitClient({
         </div>
       ) : null}
 
-      {/* 3B. FLUJO UNIFICADO: EN QC → LISTOS → SUBIDOS */}
+      {/* 3B. QC & INVENTARIO UNIFICADO (LISTA MINIMALISTA CON SEMÁFORO) */}
       <div className="shrink-0 space-y-2">
         <button
           type="button"
           onClick={() => setShowQcPanel((v) => !v)}
           className={`cursor-pointer touch-manipulation w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-between shadow-2xs transition border ${
             scopedCounts.qc > 0
-              ? "bg-amber-50 border-amber-300 text-amber-950"
+              ? "bg-rose-50/70 border-rose-200 text-rose-950"
               : scopedCounts.waiting > 0
-                ? "bg-sky-50 border-sky-300 text-sky-950"
-                : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                ? "bg-amber-50/80 border-amber-200 text-amber-950"
+                : "bg-emerald-50/70 border-emerald-200 text-emerald-950"
           }`}
         >
-          <span>
-            🎬 Videos · Quedan {scopedPendingCount} ({scopedCounts.qc} QC · {scopedCounts.waiting}{" "}
-            listos) · {scopedCounts.uploaded} subidos
+          <span className="flex items-center gap-2 truncate">
+            <span>🎬 QC &amp; Inventario</span>
+            <span className="font-mono text-[10px] font-bold text-slate-600">
+              🔴 {scopedCounts.qc} · 🟡 {scopedCounts.waiting} · 🟢 {scopedCounts.uploaded}
+            </span>
           </span>
           <ChevronDown
-            className={`w-4 h-4 text-slate-500 transition-transform ${showQcPanel ? "rotate-180" : ""}`}
+            className={`w-4 h-4 text-slate-500 transition-transform shrink-0 ${showQcPanel ? "rotate-180" : ""}`}
           />
         </button>
 
         {showQcPanel && (
           <div className="bg-white border border-slate-200 rounded-2xl p-2.5 space-y-2.5 shadow-2xs">
-            {/* Alcance: Solo día seleccionado vs Toda la semana (inventario - subidos) */}
+            {/* Alcance: Solo día vs Todo el inventario/semana */}
             <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
               <button
                 type="button"
@@ -3467,17 +3476,18 @@ export function GrillaCockpitClient({
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                Toda la semana ({weekPendingCount})
+                Todos ({inventoryVideos.length})
               </button>
             </div>
 
-            {/* 3 estados: En QC · Listos · Subidos */}
-            <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+            {/* Semáforo de proceso: Todos · 🔴 En QC · 🟡 Listos · 🟢 Subidos */}
+            <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
               {(
                 [
-                  { id: "qc", label: `En QC (${scopedCounts.qc})` },
-                  { id: "waiting", label: `Listos (${scopedCounts.waiting})` },
-                  { id: "uploaded", label: `Subidos (${scopedCounts.uploaded})` },
+                  { id: "all", label: `Todos (${scopedCounts.all})` },
+                  { id: "qc", label: `🔴 QC (${scopedCounts.qc})` },
+                  { id: "waiting", label: `🟡 Listos (${scopedCounts.waiting})` },
+                  { id: "uploaded", label: `🟢 Subidos (${scopedCounts.uploaded})` },
                 ] as const
               ).map((tab) => (
                 <button
@@ -3495,422 +3505,255 @@ export function GrillaCockpitClient({
               ))}
             </div>
 
-            {queueTab === "qc" ? (
-              visibleQcGroups.length === 0 ? (
-                <div className="text-center py-4 text-xs text-slate-500">
-                  {pendingQcVideos.length === 0
-                    ? "✅ Todo revisado. Pasa a «Listos» para subir."
-                    : `Sin videos en QC para ${daysData[selectedDay]?.fullLabel ?? "este día"}.`}
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {visibleQcGroups.map((grupo) => {
-                    const dayKeyOfGroup = dias.find((d) => d.isoDate === grupo.isoFecha)?.key as
-                      | DayKey
-                      | undefined;
-                    return (
-                      <div key={grupo.isoFecha ?? "sin-fecha"} className="space-y-2">
-                        <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (dayKeyOfGroup) {
-                                setDayOverride(dayKeyOfGroup);
-                                setViewMode("diario");
-                              }
-                            }}
-                            className="text-[10.5px] font-black uppercase tracking-wide text-slate-700 hover:text-indigo-700 cursor-pointer"
-                          >
-                            {grupo.etiqueta}
-                          </button>
-                          <span className="text-[9px] font-bold text-slate-500">
-                            {grupo.items.length} por revisar
-                          </span>
-                        </div>
-                        {grupo.items.map((item) => {
-                          const hasNotes = (qcNotesMap[item.qcKey] ?? "").trim().length > 0;
-                          return (
-                            <div
-                              key={item.qcKey}
-                              className="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
-                            >
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="min-w-0">
-                                  <div className="text-[10px] font-mono font-black text-amber-800">
-                                    {item.title}
-                                  </div>
-                                  <div className="font-black text-slate-900 leading-tight">
-                                    {item.subtitle}
-                                  </div>
-                                  <div className="mt-0.5 text-[9.5px] font-mono font-black text-slate-500">
-                                    {item.publicacion?.hora ?? "sin hora"} ·{" "}
-                                    {item.red === "Instagram" ? "📸 IG" : "🎵 TikTok"}
-                                  </div>
-                                  <div className="mt-1 flex flex-wrap items-center gap-1">
-                                    <span
-                                      className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                                        item.planificacion
-                                          ? "bg-indigo-50 text-indigo-800"
-                                          : "bg-amber-100 text-amber-900"
-                                      }`}
-                                    >
-                                      {item.planificacion
-                                        ? `📅 ${item.planificacion}`
-                                        : "⚠️ Sin asignar en grilla"}
-                                    </span>
-                                  </div>
-                                  {item.recomendacion && (
-                                    <div className="mt-1 text-[10px] text-slate-600 leading-snug">
-                                      💡 {item.recomendacion}
-                                    </div>
-                                  )}
-                                </div>
-                                {hasNotes && (
-                                  <span className="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-rose-100 text-rose-900">
-                                    ✏️ Correcciones
-                                  </span>
-                                )}
-                              </div>
-
-                              <video
-                                controls
-                                playsInline
-                                preload="metadata"
-                                poster={assetUrl(item.coverUrl)}
-                                src={assetUrl(item.mp4Url)}
-                                className="w-full max-h-64 rounded-lg bg-black object-contain border border-slate-200"
-                              />
-
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <a
-                                  href={assetUrl(item.mp4Url)}
-                                  download
-                                  className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
-                                >
-                                  <Download className="w-3 h-3" />
-                                  <span>MP4</span>
-                                </a>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setVideoQcState(item.qcKey, "approved");
-                                    if (item.dayKey) {
-                                      setDayOverride(item.dayKey);
-                                      setViewMode("diario");
-                                    }
-                                  }}
-                                  className="cursor-pointer touch-manipulation ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10.5px] flex items-center gap-1 shadow-xs"
-                                >
-                                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                  <span>Aprobar →</span>
-                                </button>
-                              </div>
-
-                              <div className="space-y-1.5 pt-1 border-t border-slate-100">
-                                <textarea
-                                  rows={2}
-                                  value={qcNotesMap[item.qcKey] ?? ""}
-                                  onChange={(e) => updateQcNote(item.qcKey, e.target.value)}
-                                  placeholder="Notas para corregir si algo falla..."
-                                  className="w-full rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 resize-y"
-                                />
-                                {hasNotes && (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleCopyQcNote(
-                                        item.qcKey,
-                                        `${item.title} — ${item.subtitle}`,
-                                        item.finderPath
-                                      )
-                                    }
-                                    className="cursor-pointer touch-manipulation w-full py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1.5"
-                                  >
-                                    <Copy className="w-3 h-3" />
-                                    <span>
-                                      {copiedKey === `qcnote_${item.qcKey}`
-                                        ? "¡Correcciones copiadas! ✓"
-                                        : "Copiar comentarios para corregir"}
-                                    </span>
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    );
-                  })}
-                </div>
-              )
-            ) : activeQueueItems.length === 0 ? (
+            {/* Lista minimalista unificada */}
+            {activeQueueItems.length === 0 ? (
               <div className="text-center py-4 text-xs text-slate-400">
-                {queueTab === "waiting"
-                  ? "Sin videos listos para subir en este filtro."
-                  : "Sin videos subidos en este filtro."}
-              </div>
-            ) : queueTab === "waiting" ? (
-              <div className="space-y-3">
-                {Object.entries(
-                  activeQueueItems.reduce<
-                    Record<string, { label: string; dayKey: DayKey | null; items: typeof activeQueueItems }>
-                  >((acc, item) => {
-                    const gKey = item.dayKey ?? "__backup__";
-                    if (!acc[gKey]) {
-                      acc[gKey] = { label: item.dayLabel, dayKey: item.dayKey, items: [] };
-                    }
-                    acc[gKey].items.push(item);
-                    return acc;
-                  }, {})
-                ).map(([gKey, grupo]) => (
-                  <div key={gKey} className="space-y-2">
-                    <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (grupo.dayKey) {
-                            setDayOverride(grupo.dayKey);
-                            setViewMode("diario");
-                          }
-                        }}
-                        className="text-[10.5px] font-black uppercase tracking-wide text-slate-700 hover:text-indigo-700 cursor-pointer"
-                      >
-                        {grupo.label}
-                      </button>
-                      <span className="text-[9px] font-bold text-slate-500">
-                        {grupo.items.length} {grupo.items.length === 1 ? "listo" : "listos"}
-                      </span>
-                    </div>
-                    {grupo.items.map((item) => (
-                      <div
-                        key={`waiting_${item.qcKey}`}
-                        className="bg-white border border-sky-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="text-[10px] font-mono font-black text-sky-800">
-                              {item.title}
-                            </div>
-                            <div className="font-black text-slate-900 leading-tight">
-                              {item.subtitle}
-                            </div>
-                            <div className="mt-0.5 text-[9.5px] font-mono font-black text-slate-500">
-                              {item.hora ?? "sin hora"} ·{" "}
-                              {item.red === "Instagram"
-                                ? "📸 IG"
-                                : item.red === "TikTok"
-                                  ? "🎵 TikTok"
-                                  : "📦 Comodín"}
-                            </div>
-                            <div className="mt-1 flex flex-wrap items-center gap-1">
-                              <span
-                                className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                                  item.planificacion
-                                    ? "bg-indigo-50 text-indigo-800"
-                                    : "bg-amber-100 text-amber-900"
-                                }`}
-                              >
-                                {item.planificacion
-                                  ? `📅 ${item.planificacion}`
-                                  : "⚠️ Sin asignar en grilla"}
-                              </span>
-                              {(item.isBackup || !item.planificacion) && (
-                                <select
-                                  aria-label="Asignar a turno de grilla"
-                                  value={
-                                    backupAssignments[item.qcKey]
-                                      ? `${backupAssignments[item.qcKey].dayKey}|${backupAssignments[item.qcKey].time}`
-                                      : ""
-                                  }
-                                  onChange={(e) => assignBackupToSlot(item.qcKey, e.target.value)}
-                                  className="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[9px] font-bold text-slate-700 cursor-pointer"
-                                >
-                                  <option value="">Asignar a turno...</option>
-                                  {dayKeys.flatMap((dk) => [
-                                    <option key={`${dk}|13:00`} value={`${dk}|13:00`}>
-                                      {daysData[dk].shortLabel} · 13:00
-                                    </option>,
-                                    <option key={`${dk}|21:00`} value={`${dk}|21:00`}>
-                                      {daysData[dk].shortLabel} · 21:00
-                                    </option>,
-                                  ])}
-                                </select>
-                              )}
-                            </div>
-                            {item.recomendacion && (
-                              <div className="mt-1 text-[10px] text-slate-600 leading-snug">
-                                💡 {item.recomendacion}
-                              </div>
-                            )}
-                          </div>
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-sky-100 text-sky-900">
-                            ✅ Listo
-                          </span>
-                        </div>
-
-                        <video
-                          controls
-                          playsInline
-                          preload="metadata"
-                          poster={assetUrl(item.coverUrl)}
-                          src={assetUrl(item.mp4Url)}
-                          className="w-full max-h-64 rounded-lg bg-black object-contain border border-slate-200"
-                        />
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <a
-                            href={assetUrl(item.mp4Url)}
-                            download
-                            className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
-                          >
-                            <Download className="w-3 h-3" />
-                            <span>MP4</span>
-                          </a>
-                          {item.copyText && (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                await copyTextSafe(item.copyText!);
-                                showToast("📋 Copy listo para pegar");
-                              }}
-                              className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
-                            >
-                              <Copy className="w-3 h-3" />
-                              <span>Copy</span>
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, true)}
-                            className="cursor-pointer touch-manipulation ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10.5px] flex items-center gap-1 shadow-xs"
-                          >
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            <span>Subido</span>
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ))}
+                Sin videos en este filtro.
               </div>
             ) : (
-              <div className="space-y-2">
-                {(() => {
-                  const totals = activeQueueItems.reduce(
-                    (acc, item) => {
-                      const m = videoMetrics[item.qcKey];
-                      acc.views += Number(m?.views || 0);
-                      acc.saves += Number(m?.saves || 0);
-                      acc.comments += Number(m?.comments || 0);
-                      return acc;
-                    },
-                    { views: 0, saves: 0, comments: 0 }
-                  );
-                  if (totals.views + totals.saves + totals.comments === 0) return null;
-                  return (
-                    <div className="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-700 flex items-center justify-between">
-                      <span>📊 Métricas ({activeQueueItems.length} subidos)</span>
-                      <span>
-                        👁 {totals.views.toLocaleString("es-CL")} · 🔖 {totals.saves} · 💬{" "}
-                        {totals.comments}
-                      </span>
-                    </div>
-                  );
-                })()}
-                <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                  {activeQueueItems.map((item) => {
-                    const m = videoMetrics[item.qcKey] ?? {
-                      views: "",
-                      saves: "",
-                      comments: "",
-                    };
-                    return (
-                      <div key={`queue_${item.qcKey}`} className="py-2 px-1 space-y-1.5 text-xs">
-                        <div className="flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (item.dayKey) {
-                                setDayOverride(item.dayKey);
-                                setViewMode("diario");
-                              }
-                            }}
-                            className="min-w-0 flex-1 text-left cursor-pointer"
-                          >
-                            <div className="font-semibold text-slate-900 truncate">
-                              {item.subtitle}
-                            </div>
-                            <div className="text-[10px] text-slate-400 truncate">
-                              {item.title}
-                            </div>
-                          </button>
+              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden bg-white">
+                {activeQueueItems.map((item) => {
+                  const isOpen = expandedQcKey === item.qcKey;
+                  const hasNotes = (qcNotesMap[item.qcKey] ?? "").trim().length > 0;
+                  const semDot =
+                    item.status === "uploaded"
+                      ? "bg-emerald-500"
+                      : item.status === "waiting"
+                        ? "bg-amber-400"
+                        : "bg-rose-500";
+                  const semBadge =
+                    item.status === "uploaded"
+                      ? { text: "Subido", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" }
+                      : item.status === "waiting"
+                        ? { text: "Listo", cls: "bg-amber-50 text-amber-900 border-amber-200" }
+                        : { text: "En QC", cls: "bg-rose-50 text-rose-800 border-rose-200" };
+                  const redLabel =
+                    item.red === "Instagram" ? "📸 IG" : item.red === "TikTok" ? "🎵 TT" : "📦 Inv";
+                  const m = videoMetrics[item.qcKey] ?? { views: "", saves: "", comments: "" };
 
-                          <div className="flex items-center gap-1 shrink-0">
+                  return (
+                    <div key={`unified_${item.qcKey}`} className="bg-white">
+                      {/* Fila compacta */}
+                      <button
+                        type="button"
+                        onClick={() => setExpandedQcKey(isOpen ? null : item.qcKey)}
+                        className="w-full px-2.5 py-2 flex items-center gap-2 text-left hover:bg-slate-50 transition cursor-pointer touch-manipulation"
+                      >
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${semDot}`} />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11.5px] font-black text-slate-900 truncate">
+                            {item.subtitle}
+                          </div>
+                          <div className="text-[9.5px] font-mono font-bold text-slate-500 flex items-center gap-1.5 truncate">
+                            <span>{item.planificacion ?? "Inventario"}</span>
+                            <span>·</span>
+                            <span>{redLabel}</span>
+                            {hasNotes && <span className="text-rose-600">· ✏️ Nota</span>}
+                          </div>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-black border shrink-0 ${semBadge.cls}`}
+                        >
+                          {semBadge.text}
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {/* Detalle expandible minimalista */}
+                      {isOpen && (
+                        <div className="px-2.5 pb-2.5 pt-1.5 bg-slate-50/70 border-t border-slate-100 space-y-2 text-xs">
+                          {item.recomendacion && (
+                            <div className="text-[10px] text-slate-600 leading-snug">
+                              💡 {item.recomendacion}
+                            </div>
+                          )}
+
+                          <video
+                            controls
+                            playsInline
+                            preload="metadata"
+                            poster={assetUrl(item.coverUrl)}
+                            src={assetUrl(item.mp4Url)}
+                            className="w-full max-h-60 rounded-lg bg-black object-contain border border-slate-200"
+                          />
+
+                          {/* Selector rápido de semáforo */}
+                          <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setVideoQcState(item.qcKey, "pending");
+                                if (item.status === "uploaded") {
+                                  toggleInventoryUploaded(item.dayKey, item.taskId, false);
+                                }
+                              }}
+                              className={`cursor-pointer touch-manipulation py-1.5 rounded-lg text-[10px] font-black transition ${
+                                item.status === "qc"
+                                  ? "bg-rose-600 text-white shadow-2xs"
+                                  : "text-slate-600 hover:bg-white"
+                              }`}
+                            >
+                              🔴 En QC
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setVideoQcState(item.qcKey, "approved");
+                                if (item.status === "uploaded") {
+                                  toggleInventoryUploaded(item.dayKey, item.taskId, false);
+                                }
+                              }}
+                              className={`cursor-pointer touch-manipulation py-1.5 rounded-lg text-[10px] font-black transition ${
+                                item.status === "waiting"
+                                  ? "bg-amber-500 text-white shadow-2xs"
+                                  : "text-slate-600 hover:bg-white"
+                              }`}
+                            >
+                              🟡 Listo
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setVideoQcState(item.qcKey, "approved");
+                                toggleInventoryUploaded(item.dayKey, item.taskId, true);
+                              }}
+                              className={`cursor-pointer touch-manipulation py-1.5 rounded-lg text-[10px] font-black transition ${
+                                item.status === "uploaded"
+                                  ? "bg-emerald-600 text-white shadow-2xs"
+                                  : "text-slate-600 hover:bg-white"
+                              }`}
+                            >
+                              🟢 Subido
+                            </button>
+                          </div>
+
+                          {/* Acciones rápidas + Asignación de Inventario */}
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <a
                               href={assetUrl(item.mp4Url)}
                               download
-                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-semibold text-[10px] flex items-center gap-1"
+                              className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
                             >
                               <Download className="w-3 h-3" />
                               <span>MP4</span>
                             </a>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                toggleInventoryUploaded(item.dayKey, item.taskId, false)
-                              }
-                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
-                            >
-                              ✓
-                            </button>
+                            {item.copyText && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await copyTextSafe(item.copyText!);
+                                  showToast("📋 Copy listo para pegar");
+                                }}
+                                className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                              >
+                                <Copy className="w-3 h-3" />
+                                <span>Copy</span>
+                              </button>
+                            )}
+                            {(item.isBackup || !item.planificacion) && (
+                              <select
+                                aria-label="Asignar a turno de grilla"
+                                value={
+                                  backupAssignments[item.qcKey]
+                                    ? `${backupAssignments[item.qcKey].dayKey}|${backupAssignments[item.qcKey].time}`
+                                    : ""
+                                }
+                                onChange={(e) => assignBackupToSlot(item.qcKey, e.target.value)}
+                                className="ml-auto px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[10px] font-bold text-slate-700 cursor-pointer"
+                              >
+                                <option value="">Asignar turno...</option>
+                                {dayKeys.flatMap((dk) => [
+                                  <option key={`${dk}|13:00`} value={`${dk}|13:00`}>
+                                    {daysData[dk].shortLabel} · 13:00
+                                  </option>,
+                                  <option key={`${dk}|21:00`} value={`${dk}|21:00`}>
+                                    {daysData[dk].shortLabel} · 21:00
+                                  </option>,
+                                ])}
+                              </select>
+                            )}
                           </div>
-                        </div>
 
-                        <div className="grid grid-cols-3 gap-1">
-                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
-                            <span>👁</span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              placeholder="Vistas"
-                              value={m.views}
-                              onChange={(e) =>
-                                updateVideoMetric(item.qcKey, "views", e.target.value)
-                              }
-                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
-                            />
-                          </label>
-                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
-                            <span>🔖</span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              placeholder="Guard."
-                              value={m.saves}
-                              onChange={(e) =>
-                                updateVideoMetric(item.qcKey, "saves", e.target.value)
-                              }
-                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
-                            />
-                          </label>
-                          <label className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
-                            <span>💬</span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              placeholder="Coment."
-                              value={m.comments}
-                              onChange={(e) =>
-                                updateVideoMetric(item.qcKey, "comments", e.target.value)
-                              }
-                              className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
-                            />
-                          </label>
+                          {/* Notas de corrección */}
+                          {(item.status === "qc" || hasNotes) && (
+                            <div className="space-y-1.5 pt-1 border-t border-slate-200/70">
+                              <textarea
+                                rows={2}
+                                value={qcNotesMap[item.qcKey] ?? ""}
+                                onChange={(e) => updateQcNote(item.qcKey, e.target.value)}
+                                placeholder="Notas para corregir si algo falla..."
+                                className="w-full rounded-lg bg-white border border-slate-300 px-2.5 py-1.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 resize-y"
+                              />
+                              {hasNotes && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleCopyQcNote(
+                                      item.qcKey,
+                                      `${item.title} — ${item.subtitle}`,
+                                      item.finderPath
+                                    )
+                                  }
+                                  className="cursor-pointer touch-manipulation w-full py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1.5"
+                                >
+                                  <Copy className="w-3 h-3" />
+                                  <span>
+                                    {copiedKey === `qcnote_${item.qcKey}`
+                                      ? "¡Correcciones copiadas! ✓"
+                                      : "Copiar comentarios para corregir"}
+                                  </span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Métricas inline si ya está subido */}
+                          {item.status === "uploaded" && (
+                            <div className="grid grid-cols-3 gap-1 pt-1 border-t border-slate-200/70">
+                              <label className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                                <span>👁</span>
+                                <input
+                                  type="text"
+                                  inputMode="numeric"
+                                  placeholder="Vistas"
+                                  value={m.views}
+                                  onChange={(e) => updateVideoMetric(item.qcKey, "views", e.target.value)}
+                                  className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                                />
+                              </label>
+                              <label className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                                <span>🔖</span>
+                                <input
+                                  type="text"
+                                  inputMode="numeric"
+                                  placeholder="Guard."
+                                  value={m.saves}
+                                  onChange={(e) => updateVideoMetric(item.qcKey, "saves", e.target.value)}
+                                  className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                                />
+                              </label>
+                              <label className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[10px] text-slate-600">
+                                <span>💬</span>
+                                <input
+                                  type="text"
+                                  inputMode="numeric"
+                                  placeholder="Coment."
+                                  value={m.comments}
+                                  onChange={(e) => updateVideoMetric(item.qcKey, "comments", e.target.value)}
+                                  className="w-full bg-transparent text-slate-900 font-semibold outline-none placeholder:text-slate-400"
+                                />
+                              </label>
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
