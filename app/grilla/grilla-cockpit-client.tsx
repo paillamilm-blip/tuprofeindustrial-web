@@ -936,6 +936,9 @@ export function GrillaCockpitClient({
     qcKey: string;
     taskId: string;
     dayKey: DayKey | null;
+    dayLabel: string;
+    hora?: string;
+    red?: "Instagram" | "TikTok";
     title: string;
     subtitle: string;
     mp4Url: string;
@@ -952,6 +955,9 @@ export function GrillaCockpitClient({
           qcKey: string;
           taskId: string;
           dayKey: DayKey | null;
+          dayLabel: string;
+          hora?: string;
+          red?: "Instagram" | "TikTok";
           title: string;
           subtitle: string;
           mp4Url: string;
@@ -970,6 +976,9 @@ export function GrillaCockpitClient({
             qcKey: `${act.id}_ig`,
             taskId: `${act.id}_ig`,
             dayKey: dKey,
+            dayLabel: day.fullLabel.toUpperCase(),
+            hora: act.time,
+            red: "Instagram",
             title: `${day.shortLabel} ${act.time} · 📸 IG`,
             subtitle: act.title,
             mp4Url: act.dual.ig.mp4Url,
@@ -991,6 +1000,9 @@ export function GrillaCockpitClient({
             qcKey: `${act.id}_tt`,
             taskId: `${act.id}_tt`,
             dayKey: dKey,
+            dayLabel: day.fullLabel.toUpperCase(),
+            hora: act.time,
+            red: "TikTok",
             title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
             subtitle: act.title,
             mp4Url: act.dual.tiktok.mp4Url,
@@ -1016,6 +1028,7 @@ export function GrillaCockpitClient({
         qcKey: b.id,
         taskId: `${b.id}-ig`,
         dayKey: null as DayKey | null,
+        dayLabel: "COMODINES",
         title: `Comodín · ${b.status}`,
         subtitle: b.title,
         mp4Url: b.mp4Url,
@@ -3480,6 +3493,110 @@ export function GrillaCockpitClient({
                   ? "Sin videos listos para subir en este filtro."
                   : "Sin videos subidos en este filtro."}
               </div>
+            ) : queueTab === "waiting" ? (
+              <div className="space-y-3">
+                {Object.entries(
+                  activeQueueItems.reduce<
+                    Record<string, { label: string; dayKey: DayKey | null; items: typeof activeQueueItems }>
+                  >((acc, item) => {
+                    const gKey = item.dayKey ?? "__backup__";
+                    if (!acc[gKey]) {
+                      acc[gKey] = { label: item.dayLabel, dayKey: item.dayKey, items: [] };
+                    }
+                    acc[gKey].items.push(item);
+                    return acc;
+                  }, {})
+                ).map(([gKey, grupo]) => (
+                  <div key={gKey} className="space-y-2">
+                    <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (grupo.dayKey) {
+                            setDayOverride(grupo.dayKey);
+                            setViewMode("diario");
+                          }
+                        }}
+                        className="text-[10.5px] font-black uppercase tracking-wide text-slate-700 hover:text-indigo-700 cursor-pointer"
+                      >
+                        {grupo.label}
+                      </button>
+                      <span className="text-[9px] font-bold text-slate-500">
+                        {grupo.items.length} {grupo.items.length === 1 ? "listo" : "listos"}
+                      </span>
+                    </div>
+                    {grupo.items.map((item) => (
+                      <div
+                        key={`waiting_${item.qcKey}`}
+                        className="bg-white border border-sky-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-mono font-black text-sky-800">
+                              {item.title}
+                            </div>
+                            <div className="font-black text-slate-900 leading-tight">
+                              {item.subtitle}
+                            </div>
+                            <div className="mt-0.5 text-[9.5px] font-mono font-black text-slate-500">
+                              {item.hora ?? "sin hora"} ·{" "}
+                              {item.red === "Instagram"
+                                ? "📸 IG"
+                                : item.red === "TikTok"
+                                  ? "🎵 TikTok"
+                                  : "📦 Comodín"}
+                            </div>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-sky-100 text-sky-900">
+                            ✅ Listo
+                          </span>
+                        </div>
+
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          poster={assetUrl(item.coverUrl)}
+                          src={assetUrl(item.mp4Url)}
+                          className="w-full max-h-64 rounded-lg bg-black object-contain border border-slate-200"
+                        />
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <a
+                            href={assetUrl(item.mp4Url)}
+                            download
+                            className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>MP4</span>
+                          </a>
+                          {item.copyText && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await copyTextSafe(item.copyText!);
+                                showToast("📋 Copy listo para pegar");
+                              }}
+                              className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
+                            >
+                              <Copy className="w-3 h-3" />
+                              <span>Copy</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, true)}
+                            className="cursor-pointer touch-manipulation ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10.5px] flex items-center gap-1 shadow-xs"
+                          >
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                            <span>Subido</span>
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             ) : (
               <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
                 {activeQueueItems.map((item) => (
@@ -3510,36 +3627,13 @@ export function GrillaCockpitClient({
                         <Download className="w-3 h-3" />
                         <span>MP4</span>
                       </a>
-                      {queueTab === "waiting" && item.copyText && (
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            await copyTextSafe(item.copyText!);
-                            showToast("📋 Copy listo para pegar");
-                          }}
-                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[10px] flex items-center gap-1"
-                        >
-                          <Copy className="w-3 h-3" />
-                          <span>Copy</span>
-                        </button>
-                      )}
-                      {queueTab === "waiting" ? (
-                        <button
-                          type="button"
-                          onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, true)}
-                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold text-[10px]"
-                        >
-                          Subido
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, false)}
-                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
-                        >
-                          ✓
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleInventoryUploaded(item.dayKey, item.taskId, false)}
+                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
+                      >
+                        ✓
+                      </button>
                     </div>
                   </div>
                 ))}
