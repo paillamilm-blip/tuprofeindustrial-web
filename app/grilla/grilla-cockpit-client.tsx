@@ -399,6 +399,37 @@ export function GrillaCockpitClient({
   const [qcPanelManual, setQcPanelManual] = useState<boolean | null>(null);
   const [queueTab, setQueueTab] = useState<"qc" | "waiting" | "uploaded">("qc");
   const [qcOnlySelectedDay, setQcOnlySelectedDay] = useState(false);
+  const [backupAssignments, setBackupAssignments] = useState<
+    Record<string, { dayKey: DayKey; time: string }>
+  >({});
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("tpi_backup_assignments_v1");
+      if (saved) {
+        setBackupAssignments(JSON.parse(saved) as Record<string, { dayKey: DayKey; time: string }>);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+  const assignBackupToSlot = (qcKey: string, slotValue: string) => {
+    setBackupAssignments((prev) => {
+      const next = { ...prev };
+      if (!slotValue) {
+        delete next[qcKey];
+      } else {
+        const [dKey, time] = slotValue.split("|") as [DayKey, string];
+        next[qcKey] = { dayKey: dKey, time };
+      }
+      try {
+        localStorage.setItem("tpi_backup_assignments_v1", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      showToast(slotValue ? "📅 Turno asignado en la grilla" : "↩️ Asignación quitada");
+      return next;
+    });
+  };
   const [showDmFunnelPanel, setShowDmFunnelPanel] = useState(false);
   const [showExtras, setShowExtras] = useState(false);
 
@@ -952,6 +983,7 @@ export function GrillaCockpitClient({
     red?: "Instagram" | "TikTok";
     planificacion: string | null;
     recomendacion?: string;
+    isBackup?: boolean;
     title: string;
     subtitle: string;
     mp4Url: string;
@@ -973,6 +1005,7 @@ export function GrillaCockpitClient({
           red?: "Instagram" | "TikTok";
           planificacion: string | null;
           recomendacion?: string;
+          isBackup?: boolean;
           title: string;
           subtitle: string;
           mp4Url: string;
@@ -1044,12 +1077,22 @@ export function GrillaCockpitClient({
           )
       );
       const pub = PUBLICACIONES_PAREJA.get(b.id) ?? null;
+      const assigned = backupAssignments[b.id];
+      const assignedDay = assigned ? daysData[assigned.dayKey] : null;
       return {
         qcKey: b.id,
         taskId: `${b.id}-ig`,
-        dayKey: null as DayKey | null,
-        dayLabel: "COMODINES · SIN ASIGNAR EN GRILLA",
-        planificacion: pub ? `${diaCortoDeIso(pub.isoFecha)} · ${pub.hora}` : null,
+        dayKey: (assigned ? assigned.dayKey : null) as DayKey | null,
+        dayLabel: assignedDay
+          ? assignedDay.fullLabel.toUpperCase()
+          : "COMODINES · SIN ASIGNAR EN GRILLA",
+        hora: assigned ? assigned.time : undefined,
+        planificacion: assignedDay
+          ? `${assignedDay.shortLabel} · ${assigned!.time}`
+          : pub
+            ? `${diaCortoDeIso(pub.isoFecha)} · ${pub.hora}`
+            : null,
+        isBackup: true,
         title: `Comodín · ${b.status}`,
         subtitle: b.title,
         mp4Url: b.mp4Url,
@@ -3602,6 +3645,28 @@ export function GrillaCockpitClient({
                                   ? `📅 ${item.planificacion}`
                                   : "⚠️ Sin asignar en grilla"}
                               </span>
+                              {(item.isBackup || !item.planificacion) && (
+                                <select
+                                  aria-label="Asignar a turno de grilla"
+                                  value={
+                                    backupAssignments[item.qcKey]
+                                      ? `${backupAssignments[item.qcKey].dayKey}|${backupAssignments[item.qcKey].time}`
+                                      : ""
+                                  }
+                                  onChange={(e) => assignBackupToSlot(item.qcKey, e.target.value)}
+                                  className="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[9px] font-bold text-slate-700 cursor-pointer"
+                                >
+                                  <option value="">Asignar a turno...</option>
+                                  {dayKeys.flatMap((dk) => [
+                                    <option key={`${dk}|13:00`} value={`${dk}|13:00`}>
+                                      {daysData[dk].shortLabel} · 13:00
+                                    </option>,
+                                    <option key={`${dk}|21:00`} value={`${dk}|21:00`}>
+                                      {daysData[dk].shortLabel} · 21:00
+                                    </option>,
+                                  ])}
+                                </select>
+                              )}
                             </div>
                             {item.recomendacion && (
                               <div className="mt-1 text-[10px] text-slate-600 leading-snug">
