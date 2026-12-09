@@ -1154,6 +1154,21 @@ export function GrillaCockpitClient({
   const scopedPendingCount = scopedCounts.qc + scopedCounts.waiting;
   const activeQueueItems = scopedInventory.filter((v) => v.status === queueTab);
 
+  const daySemaphoreByKey = useMemo(() => {
+    const map = {} as Record<DayKey, "green" | "amber" | "red">;
+    for (const dk of dayKeys) {
+      const dayItems = inventoryVideos.filter((v) => v.dayKey === dk);
+      if (dayItems.length === 0) {
+        map[dk] = "amber";
+        continue;
+      }
+      const allUploaded = dayItems.every((v) => v.status === "uploaded");
+      const anyProgress = dayItems.some((v) => v.status === "uploaded" || v.status === "waiting");
+      map[dk] = allUploaded ? "green" : anyProgress ? "amber" : "red";
+    }
+    return map;
+  }, [dayKeys, inventoryVideos]);
+
   const handleCopyPlatformText = async (
     platform: "instagram" | "tiktok" | "youtube" | "facebook" | "whatsapp" | "pinned",
     block: VideoBlock
@@ -1850,9 +1865,28 @@ export function GrillaCockpitClient({
       {/* 2. SELECTOR DE DÍA Y PROGRESO MINIMALISTA */}
       <section className="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-xs shrink-0 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto">
+          <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto">
             {dayKeys.map((key) => {
               const active = selectedDay === key;
+              const sem = daySemaphoreByKey[key] ?? "red";
+              const dayNum = daysData[key].isoDate.slice(-2);
+              const dotClass =
+                sem === "green"
+                  ? active ? "bg-emerald-200" : "bg-emerald-500"
+                  : sem === "amber"
+                    ? active ? "bg-amber-200" : "bg-amber-500"
+                    : active ? "bg-rose-200" : "bg-rose-500";
+              const pillClass = active
+                ? sem === "green"
+                  ? "bg-emerald-600 text-white shadow-xs ring-1 ring-emerald-700"
+                  : sem === "amber"
+                    ? "bg-amber-500 text-white shadow-xs ring-1 ring-amber-600"
+                    : "bg-rose-600 text-white shadow-xs ring-1 ring-rose-700"
+                : sem === "green"
+                  ? "bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100"
+                  : sem === "amber"
+                    ? "bg-amber-50/80 text-amber-900 hover:bg-amber-100"
+                    : "bg-rose-50/80 text-rose-900 hover:bg-rose-100";
               return (
                 <button
                   key={key}
@@ -1862,13 +1896,13 @@ export function GrillaCockpitClient({
                     setExpandedBlockId(null);
                     setViewMode("diario");
                   }}
-                  className={`cursor-pointer touch-manipulation px-2 py-1 rounded-md text-[10px] font-black transition shrink-0 ${
-                    active
-                      ? "bg-slate-900 text-white shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                  title={`${daysData[key].fullLabel} · ${
+                    sem === "green" ? "Todo subido" : sem === "amber" ? "En progreso / listo" : "Pendiente QC"
                   }`}
+                  className={`cursor-pointer touch-manipulation px-2 py-1 rounded-md text-[10px] font-black transition shrink-0 inline-flex items-center gap-1 ${pillClass}`}
                 >
-                  {daysData[key].shortLabel}
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} />
+                  <span>{daysData[key].shortLabel} {dayNum}</span>
                 </button>
               );
             })}
