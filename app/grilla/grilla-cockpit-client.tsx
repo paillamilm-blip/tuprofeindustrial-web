@@ -401,6 +401,7 @@ export function GrillaCockpitClient({
   const [inventoryFilter, setInventoryFilter] = useState<
     "all" | "waiting" | "qc" | "uploaded"
   >("all");
+  const [qcOnlySelectedDay, setQcOnlySelectedDay] = useState(false);
   const [showDmFunnelPanel, setShowDmFunnelPanel] = useState(false);
   const [showExtras, setShowExtras] = useState(false);
 
@@ -870,6 +871,13 @@ export function GrillaCockpitClient({
 
   /** La cola se lee por día de publicación (hoy en adelante), no por orden de llegada. */
   const qcGroups = agruparColaRevision(pendingQcVideos, santiagoNow.isoDate);
+  const selectedDayIso = daysData[selectedDay]?.isoDate;
+  const visibleQcGroups = qcOnlySelectedDay && selectedDayIso
+    ? qcGroups.filter((g) => g.isoFecha === selectedDayIso)
+    : qcGroups;
+  const selectedDayQcCount = selectedDayIso
+    ? (qcGroups.find((g) => g.isoFecha === selectedDayIso)?.items.length ?? 0)
+    : 0;
 
   /* ── PAREJAS · calendario sugerido con las tarjetas de la grilla (fuente única) ── */
   const bloquesParejas = useMemo(
@@ -3274,24 +3282,24 @@ export function GrillaCockpitClient({
         </button>
 
         {showInventoryPanel && (
-          <div className="bg-sky-50/60 border border-sky-200 rounded-2xl p-2.5 space-y-2.5 shadow-xs">
-            <div className="flex flex-wrap gap-1.5">
+          <div className="bg-white border border-slate-200 rounded-2xl p-2.5 space-y-2 shadow-2xs">
+            <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
               {(
                 [
-                  { id: "all", label: `Todos (${inventoryCounts.all})` },
-                  { id: "waiting", label: `✅ Listos para subir (${inventoryCounts.waiting})` },
-                  { id: "qc", label: `🔍 En QC (${inventoryCounts.qc})` },
-                  { id: "uploaded", label: `✅ Subidos (${inventoryCounts.uploaded})` },
+                  { id: "all", label: `Todos ${inventoryCounts.all}` },
+                  { id: "waiting", label: `Listos ${inventoryCounts.waiting}` },
+                  { id: "qc", label: `QC ${inventoryCounts.qc}` },
+                  { id: "uploaded", label: `Subidos ${inventoryCounts.uploaded}` },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setInventoryFilter(tab.id)}
-                  className={`cursor-pointer touch-manipulation px-2.5 py-1 rounded-full text-[10px] font-black border transition ${
+                  className={`cursor-pointer touch-manipulation py-1.5 px-1 rounded-lg text-[10px] font-bold transition truncate ${
                     inventoryFilter === tab.id
-                      ? "bg-slate-900 border-slate-900 text-white"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
                   {tab.label}
@@ -3300,115 +3308,85 @@ export function GrillaCockpitClient({
             </div>
 
             {filteredInventoryVideos.length === 0 ? (
-              <div className="text-center py-3 text-xs font-bold text-slate-600 bg-white rounded-xl border border-slate-200">
-                No hay videos en esta categoría.
+              <div className="text-center py-4 text-xs text-slate-400">
+                Sin videos aquí.
               </div>
             ) : (
-              <div className="space-y-2 max-h-96 overflow-y-auto pr-0.5">
+              <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
                 {filteredInventoryVideos.map((item) => (
                   <div
                     key={`inv_${item.qcKey}`}
-                    className="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2 text-xs shadow-2xs"
+                    className="py-2 px-1 flex items-center justify-between gap-2 text-xs"
                   >
-                    <div className="flex items-start justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (item.dayKey) {
+                          setDayOverride(item.dayKey);
+                          setViewMode("diario");
+                        }
+                      }}
+                      className="min-w-0 flex-1 text-left flex items-center gap-2 cursor-pointer"
+                    >
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          item.status === "qc"
+                            ? "bg-amber-400"
+                            : item.status === "uploaded"
+                              ? "bg-emerald-500"
+                              : "bg-sky-500"
+                        }`}
+                      />
                       <div className="min-w-0">
-                        <div className="text-[10px] font-mono font-black text-slate-600">
-                          {item.title}
-                        </div>
-                        <div className="font-black text-slate-900 leading-tight">
+                        <div className="font-semibold text-slate-900 truncate">
                           {item.subtitle}
                         </div>
+                        <div className="text-[10px] text-slate-400 truncate">
+                          {item.title}
+                        </div>
                       </div>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${
-                          item.status === "qc"
-                            ? "bg-amber-100 text-amber-900"
-                            : item.status === "uploaded"
-                              ? "bg-emerald-100 text-emerald-900"
-                              : "bg-sky-100 text-sky-900"
-                        }`}
-                      >
-                        {item.status === "qc"
-                          ? "🔍 En QC"
-                          : item.status === "uploaded"
-                            ? "✅ Subido"
-                            : "✅ Listo para subir"}
-                      </span>
-                    </div>
+                    </button>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleOpenFinder(resolveMotorFinderPath(item.finderPath, item.mp4Url))
-                        }
-                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-black text-[10px] flex items-center gap-1"
-                      >
-                        <span>📂 Abrir en Finder</span>
-                      </button>
+                    <div className="flex items-center gap-1 shrink-0">
                       <a
-                        href={item.mp4Url}
+                        href={assetUrl(item.mp4Url)}
                         download
-                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
+                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-900 text-white font-semibold text-[10px] flex items-center gap-1"
                       >
                         <Download className="w-3 h-3" />
                         <span>MP4</span>
                       </a>
-                      {item.dayKey && (
+                      {item.status === "qc" && (
                         <button
                           type="button"
-                          onClick={() => {
-                            setDayOverride(item.dayKey);
-                            setViewMode("diario");
-                          }}
-                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-black text-[10px]"
+                          onClick={() => setVideoQcState(item.qcKey, "approved")}
+                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[10px]"
                         >
-                          📅 Ir al día
+                          Aprobar
                         </button>
                       )}
-
-                      <div className="ml-auto flex items-center gap-1.5">
-                        {item.status === "qc" && (
-                          <button
-                            type="button"
-                            onClick={() => setVideoQcState(item.qcKey, "approved")}
-                            className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"
-                          >
-                            ✅ Listo para subir
-                          </button>
-                        )}
-                        {item.status === "waiting" && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => setVideoQcState(item.qcKey, "pending")}
-                              className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-[10px]"
-                            >
-                              🔍 A QC
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                toggleInventoryUploaded(item.dayKey, item.taskId, true)
-                              }
-                              className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"
-                            >
-                              ✅ Subido
-                            </button>
-                          </>
-                        )}
-                        {item.status === "uploaded" && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              toggleInventoryUploaded(item.dayKey, item.taskId, false)
-                            }
-                            className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-[10px]"
-                          >
-                            ✅ Listo para subir
-                          </button>
-                        )}
-                      </div>
+                      {item.status === "waiting" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toggleInventoryUploaded(item.dayKey, item.taskId, true)
+                          }
+                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-[10px]"
+                        >
+                          Subido
+                        </button>
+                      )}
+                      {item.status === "uploaded" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toggleInventoryUploaded(item.dayKey, item.taskId, false)
+                          }
+                          className="cursor-pointer touch-manipulation px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-[10px]"
+                        >
+                          ✓
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -3436,19 +3414,60 @@ export function GrillaCockpitClient({
         </button>
 
         {showQcPanel && (
-          <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-2.5 space-y-2.5 shadow-xs">
+          <div className="bg-white border border-amber-200 rounded-2xl p-2.5 space-y-2.5 shadow-2xs">
+            {pendingQcVideos.length > 0 && (
+              <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => setQcOnlySelectedDay(true)}
+                  className={`cursor-pointer touch-manipulation py-1 px-2 rounded-lg text-[10px] font-bold transition ${
+                    qcOnlySelectedDay
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  Solo {daysData[selectedDay]?.shortLabel ?? "hoy"} ({selectedDayQcCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQcOnlySelectedDay(false)}
+                  className={`cursor-pointer touch-manipulation py-1 px-2 rounded-lg text-[10px] font-bold transition ${
+                    !qcOnlySelectedDay
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  Toda la semana ({pendingQcVideos.length})
+                </button>
+              </div>
+            )}
             {pendingQcVideos.length === 0 ? (
               <div className="text-center py-3 text-xs font-bold text-emerald-800 bg-white rounded-xl border border-emerald-200">
                 ✅ Todos los videos creados están aprobados en la Grilla.
               </div>
+            ) : visibleQcGroups.length === 0 ? (
+              <div className="text-center py-3 text-xs text-slate-500">
+                Sin videos por revisar en {daysData[selectedDay]?.fullLabel ?? "este día"}.
+              </div>
             ) : (
               <div className="space-y-3">
-                {qcGroups.map((grupo) => (
+                {visibleQcGroups.map((grupo) => {
+                  const dayKeyOfGroup = dias.find((d) => d.isoDate === grupo.isoFecha)?.key as DayKey | undefined;
+                  return (
                   <div key={grupo.isoFecha ?? "sin-fecha"} className="space-y-2">
                     <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5">
-                      <span className="text-[10.5px] font-black uppercase tracking-wide text-slate-700">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (dayKeyOfGroup) {
+                            setDayOverride(dayKeyOfGroup);
+                            setViewMode("diario");
+                          }
+                        }}
+                        className="text-[10.5px] font-black uppercase tracking-wide text-slate-700 hover:text-indigo-700 cursor-pointer"
+                      >
                         {grupo.etiqueta}
-                      </span>
+                      </button>
                       <span className="text-[9px] font-bold text-slate-500">
                         {grupo.items.length} por revisar
                       </span>
@@ -3558,7 +3577,8 @@ export function GrillaCockpitClient({
                   );
                     })}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
