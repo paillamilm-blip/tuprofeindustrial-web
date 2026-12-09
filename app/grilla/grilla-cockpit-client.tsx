@@ -805,6 +805,8 @@ export function GrillaCockpitClient({
           coverUrl?: string;
           finderPath?: string;
           publicacion: { isoFecha: string; hora: string } | null;
+          planificacion: string | null;
+          recomendacion?: string;
         }> = [];
         if (act.dual?.ig?.mp4Url && isVideoQcPending(`${act.id}_ig`, act.dual.ig.qcDefaultPending)) {
           const qcKey = `${act.id}_ig`;
@@ -821,6 +823,8 @@ export function GrillaCockpitClient({
             coverUrl: act.dual.ig.coverUrl,
             finderPath: act.dual.ig.finderPath,
             publicacion,
+            planificacion: `${diaCortoDeIso(publicacion.isoFecha)} · ${publicacion.hora}`,
+            recomendacion: act.dual.ig.visualFocus,
           });
         }
         if (
@@ -841,6 +845,8 @@ export function GrillaCockpitClient({
             coverUrl: act.dual.tiktok.coverUrl,
             finderPath: act.dual.tiktok.finderPath,
             publicacion,
+            planificacion: `${diaCortoDeIso(publicacion.isoFecha)} · ${publicacion.hora}`,
+            recomendacion: act.dual.tiktok.visualFocus,
           });
         }
         return items;
@@ -848,20 +854,25 @@ export function GrillaCockpitClient({
     }),
     ...backupVideos
       .filter((b) => isVideoQcPending(b.id, b.qcDefaultPending))
-      .map((b) => ({
-      qcKey: b.id,
-      dayKey: null as DayKey | null,
-      title: `Comodín · ${b.status}`,
-      subtitle: b.title,
-      titulo: b.title,
-      red: (b.id.endsWith("-ig") || b.id.endsWith("_ig")
-        ? "Instagram"
-        : "TikTok") as "Instagram" | "TikTok",
-      mp4Url: b.mp4Url,
-      coverUrl: b.coverUrl,
-      finderPath: b.finderPath,
-      publicacion: PUBLICACIONES_PAREJA.get(b.id) ?? null,
-    })),
+      .map((b) => {
+        const pub = PUBLICACIONES_PAREJA.get(b.id) ?? null;
+        return {
+          qcKey: b.id,
+          dayKey: null as DayKey | null,
+          title: `Comodín · ${b.status}`,
+          subtitle: b.title,
+          titulo: b.title,
+          red: (b.id.endsWith("-ig") || b.id.endsWith("_ig")
+            ? "Instagram"
+            : "TikTok") as "Instagram" | "TikTok",
+          mp4Url: b.mp4Url,
+          coverUrl: b.coverUrl,
+          finderPath: b.finderPath,
+          publicacion: pub,
+          planificacion: pub ? `${diaCortoDeIso(pub.isoFecha)} · ${pub.hora}` : null,
+          recomendacion: undefined as string | undefined,
+        };
+      }),
   ]
     .filter((item) => esColaVigente(item, santiagoNow.isoDate))
     .sort(compararColaRevision);
@@ -939,6 +950,8 @@ export function GrillaCockpitClient({
     dayLabel: string;
     hora?: string;
     red?: "Instagram" | "TikTok";
+    planificacion: string | null;
+    recomendacion?: string;
     title: string;
     subtitle: string;
     mp4Url: string;
@@ -958,6 +971,8 @@ export function GrillaCockpitClient({
           dayLabel: string;
           hora?: string;
           red?: "Instagram" | "TikTok";
+          planificacion: string | null;
+          recomendacion?: string;
           title: string;
           subtitle: string;
           mp4Url: string;
@@ -979,6 +994,8 @@ export function GrillaCockpitClient({
             dayLabel: day.fullLabel.toUpperCase(),
             hora: act.time,
             red: "Instagram",
+            planificacion: `${day.shortLabel} · ${act.time}`,
+            recomendacion: act.dual.ig.visualFocus,
             title: `${day.shortLabel} ${act.time} · 📸 IG`,
             subtitle: act.title,
             mp4Url: act.dual.ig.mp4Url,
@@ -1003,6 +1020,8 @@ export function GrillaCockpitClient({
             dayLabel: day.fullLabel.toUpperCase(),
             hora: act.time,
             red: "TikTok",
+            planificacion: `${day.shortLabel} · ${act.time}`,
+            recomendacion: act.dual.tiktok.visualFocus,
             title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
             subtitle: act.title,
             mp4Url: act.dual.tiktok.mp4Url,
@@ -1024,11 +1043,13 @@ export function GrillaCockpitClient({
             (dk) => allCompletedByDay[dk]?.[`${b.id}-ig`] || allCompletedByDay[dk]?.[`${b.id}-tt`]
           )
       );
+      const pub = PUBLICACIONES_PAREJA.get(b.id) ?? null;
       return {
         qcKey: b.id,
         taskId: `${b.id}-ig`,
         dayKey: null as DayKey | null,
-        dayLabel: "COMODINES",
+        dayLabel: "COMODINES · SIN ASIGNAR EN GRILLA",
+        planificacion: pub ? `${diaCortoDeIso(pub.isoFecha)} · ${pub.hora}` : null,
         title: `Comodín · ${b.status}`,
         subtitle: b.title,
         mp4Url: b.mp4Url,
@@ -3413,6 +3434,24 @@ export function GrillaCockpitClient({
                                     {item.publicacion?.hora ?? "sin hora"} ·{" "}
                                     {item.red === "Instagram" ? "📸 IG" : "🎵 TikTok"}
                                   </div>
+                                  <div className="mt-1 flex flex-wrap items-center gap-1">
+                                    <span
+                                      className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                                        item.planificacion
+                                          ? "bg-indigo-50 text-indigo-800"
+                                          : "bg-amber-100 text-amber-900"
+                                      }`}
+                                    >
+                                      {item.planificacion
+                                        ? `📅 ${item.planificacion}`
+                                        : "⚠️ Sin asignar en grilla"}
+                                    </span>
+                                  </div>
+                                  {item.recomendacion && (
+                                    <div className="mt-1 text-[10px] text-slate-600 leading-snug">
+                                      💡 {item.recomendacion}
+                                    </div>
+                                  )}
                                 </div>
                                 {hasNotes && (
                                   <span className="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-rose-100 text-rose-900">
@@ -3551,6 +3590,24 @@ export function GrillaCockpitClient({
                                   ? "🎵 TikTok"
                                   : "📦 Comodín"}
                             </div>
+                            <div className="mt-1 flex flex-wrap items-center gap-1">
+                              <span
+                                className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                                  item.planificacion
+                                    ? "bg-indigo-50 text-indigo-800"
+                                    : "bg-amber-100 text-amber-900"
+                                }`}
+                              >
+                                {item.planificacion
+                                  ? `📅 ${item.planificacion}`
+                                  : "⚠️ Sin asignar en grilla"}
+                              </span>
+                            </div>
+                            {item.recomendacion && (
+                              <div className="mt-1 text-[10px] text-slate-600 leading-snug">
+                                💡 {item.recomendacion}
+                              </div>
+                            )}
                           </div>
                           <span className="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-sky-100 text-sky-900">
                             ✅ Listo
