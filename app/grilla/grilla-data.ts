@@ -599,8 +599,7 @@ Primero un ejemplo paso a paso (5 cm y 3 cm) y luego tu reto de 5 segundos (13 c
             mp4Url: "/motor-assets/videos/PAREJA8-TIKTOK-SIGNO.mp4?v=202612091151",
             mp4Label: "PAREJA8-TIKTOK-SIGNO.mp4",
             coverUrl: "/motor-assets/portadas/PAREJA8-TIKTOK-SIGNO.jpg?v=202612091151",
-            qcDefaultPending: true,
-          },
+},
         },
         copies: [
           {
@@ -684,11 +683,10 @@ Para f(x) = x² - 4:
             theme: "cuaderno_del_profe · Morado",
             durationTarget: "29.2 s · Mito vs realidad",
             visualFocus: "Evaluación f(-x) = x² - x ≠ ±f(x) sobre gráfica",
-            mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=202612090846",
+            mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=202612091202",
             mp4Label: "PAREJA7-TIKTOK-PARIDAD.mp4",
-            coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg?v=202612090846",
-            qcDefaultPending: true,
-          },
+            coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg?v=202612091202",
+},
         },
         copies: [
           {
@@ -759,9 +757,9 @@ Con f(x) = x² + x basta evaluar f(-x) = x² - x: no coincide ni con f(x) ni con
         time: "21:00",
         title: "TikTok Mito: ¿Toda función es par o impar?",
         duration: "26.6s",
-        mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=202612090846",
+        mp4Url: "/motor-assets/videos/PAREJA7-TIKTOK-PARIDAD.mp4?v=202612091202",
         mp4Name: "PAREJA7-TIKTOK-PARIDAD.mp4",
-        coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg?v=202612090846",
+        coverUrl: "/motor-assets/portadas/PAREJA7-TIKTOK-PARIDAD.jpg?v=202612091202",
         coverName: "PAREJA7-TIKTOK-PARIDAD.jpg",
       },
     ],
