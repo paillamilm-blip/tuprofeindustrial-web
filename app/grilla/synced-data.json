@@ -1,58 +1,44 @@
 {
-  "syncedAt": "2026-12-08T16:30:00-03:00",
-  "syncSource": "semana-funciones-plan",
+  "syncedAt": "2026-12-13T13:26:00-03:00",
+  "syncSource": "semana-nueva-guiones-14-20-dic",
   "semana": {
-    "ancla": "2026-12-07",
-    "hoy": "2026-12-08",
+    "ancla": "2026-12-14",
+    "hoy": "2026-12-14",
     "dias": {
       "lun30": {
-        "iso": "2026-12-07",
-        "folder": "LUNES"
+        "iso": "2026-12-14",
+        "folder": "Lunes 14-12"
       },
       "mar01": {
-        "iso": "2026-12-08",
-        "folder": "MARTES"
+        "iso": "2026-12-15",
+        "folder": "Martes 15-12"
       },
       "mie02": {
-        "iso": "2026-12-09",
-        "folder": "MIERCOLES"
+        "iso": "2026-12-16",
+        "folder": "Miercoles 16-12"
       },
       "jue03": {
-        "iso": "2026-12-10",
-        "folder": "JUEVES"
+        "iso": "2026-12-17",
+        "folder": "Jueves 17-12"
       },
       "vie04": {
-        "iso": "2026-12-11",
-        "folder": "VIERNES"
+        "iso": "2026-12-18",
+        "folder": "Viernes 18-12"
       },
       "sab05": {
-        "iso": "2026-12-12",
-        "folder": "SABADO"
+        "iso": "2026-12-19",
+        "folder": "Sabado 19-12"
       },
       "dom06": {
-        "iso": "2026-12-13",
-        "folder": "DOMINGO"
+        "iso": "2026-12-20",
+        "folder": "Domingo 20-12"
       }
     }
   },
   "registroEntries": 0,
   "completedBaseline": {
-    "lun30": {
-      "lun-1300-video_ig": true,
-      "lun-1300-video": true,
-      "lun-1300-video_tt": true,
-      "lun-2100-video_ig": true,
-      "lun-2100-video": true,
-      "lun-2100-video_tt": true
-    },
-    "mar01": {
-      "mar-1300-video_ig": true,
-      "mar-1300-video": true,
-      "mar-1300-video_tt": true,
-      "mar-2100-video_ig": true,
-      "mar-2100-video": true,
-      "mar-2100-video_tt": true
-    },
+    "lun30": {},
+    "mar01": {},
     "mie02": {},
     "jue03": {},
     "vie04": {},
