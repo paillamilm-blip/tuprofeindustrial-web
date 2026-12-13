@@ -615,14 +615,24 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         category: "video",
         role: "matias",
         title: "Nivelación verano · 3 errores de álgebra al entrar a ingeniería",
-        detail: "Dual · IG: consola_error Rojo | TikTok: cuaderno_del_profe Rojo (binomio, suma en fracción, signo).",
+        detail: "Dual · IG: consola_error Rojo (52.4 s, listo) | TikTok: cuaderno_del_profe Rojo (pendiente cuota Charon).",
+        videoDownloadUrl: "/motor-assets/videos/JUE17-1230-IG-ERRORES-ALGEBRA.mp4?v=202612131440",
+        videoLabel: "JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
+        assetPreview: {
+          url: "/motor-assets/portadas/JUE17-1230-IG-ERRORES-ALGEBRA.jpg?v=202612131440",
+          downloadUrl: "/motor-assets/portadas/JUE17-1230-IG-ERRORES-ALGEBRA.jpg?v=202612131440",
+          name: "Portada IG",
+        },
         qcDefaultPending: true,
         dual: {
           ig: {
             theme: "consola_error · Rojo",
-            durationTarget: "75–90 s · Bases de enseñanza media para Cálculo 1",
+            durationTarget: "52.4 s · Bases de enseñanza media para Cálculo 1",
             visualFocus: "Corrige estas 3 simplificaciones prohibidas en álgebra.",
-            qcDefaultPending: true,
+            mp4Url: "/motor-assets/videos/JUE17-1230-IG-ERRORES-ALGEBRA.mp4?v=202612131440",
+            mp4Label: "JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
+            coverUrl: "/motor-assets/portadas/JUE17-1230-IG-ERRORES-ALGEBRA.jpg?v=202612131440",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1230_IG_Errores_Algebra/JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Rojo",
