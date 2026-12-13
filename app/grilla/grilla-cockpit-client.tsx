@@ -400,6 +400,8 @@ export function GrillaCockpitClient({
   const [queueTab, setQueueTab] = useState<"all" | "qc" | "waiting" | "uploaded">("all");
   const [expandedQcKey, setExpandedQcKey] = useState<string | null>(null);
   const [qcOnlySelectedDay, setQcOnlySelectedDay] = useState(false);
+  const [showCoveredTopics, setShowCoveredTopics] = useState(false);
+  const [topicSearch, setTopicSearch] = useState("");
   const [backupAssignments, setBackupAssignments] = useState<
     Record<string, { dayKey: DayKey; time: string }>
   >({});
@@ -1026,6 +1028,7 @@ export function GrillaCockpitClient({
     coverUrl?: string;
     finderPath?: string;
     copyText?: string;
+    forma?: string;
     status: InventoryStatus;
   }> = [
     ...dayKeys.flatMap((dKey) => {
@@ -1048,6 +1051,7 @@ export function GrillaCockpitClient({
           coverUrl?: string;
           finderPath?: string;
           copyText?: string;
+          forma?: string;
           status: InventoryStatus;
         }> = [];
         if (act.dual?.ig?.mp4Url) {
@@ -1065,6 +1069,7 @@ export function GrillaCockpitClient({
             red: "Instagram",
             planificacion: `${day.shortLabel} · ${act.time}`,
             recomendacion: act.dual.ig.visualFocus,
+            forma: act.dual.ig.theme,
             title: `${day.shortLabel} ${act.time} · 📸 IG`,
             subtitle: act.title,
             mp4Url: act.dual.ig.mp4Url,
@@ -1091,6 +1096,7 @@ export function GrillaCockpitClient({
             red: "TikTok",
             planificacion: `${day.shortLabel} · ${act.time}`,
             recomendacion: act.dual.tiktok.visualFocus,
+            forma: act.dual.tiktok.theme,
             title: `${day.shortLabel} ${act.time} · 🎵 TikTok`,
             subtitle: act.title,
             mp4Url: act.dual.tiktok.mp4Url,
@@ -1129,6 +1135,7 @@ export function GrillaCockpitClient({
             ? `${diaCortoDeIso(pub.isoFecha)} · ${pub.hora}`
             : null,
         isBackup: true,
+        forma: "Comodín",
         title: `Comodín · ${b.status}`,
         subtitle: b.title,
         mp4Url: b.mp4Url,
@@ -3494,13 +3501,16 @@ export function GrillaCockpitClient({
 
         {showQcPanel && (
           <div className="bg-white border border-slate-200 rounded-2xl p-2.5 space-y-2.5 shadow-2xs">
-            {/* Alcance: Solo día vs Todo el inventario/semana */}
-            <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+            {/* Alcance: Solo día vs Todos vs Temas ya tocados */}
+            <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
               <button
                 type="button"
-                onClick={() => setQcOnlySelectedDay(true)}
-                className={`cursor-pointer touch-manipulation py-1 px-2 rounded-lg text-[10px] font-bold transition ${
-                  qcOnlySelectedDay
+                onClick={() => {
+                  setShowCoveredTopics(false);
+                  setQcOnlySelectedDay(true);
+                }}
+                className={`cursor-pointer touch-manipulation py-1 px-1.5 rounded-lg text-[10px] font-bold transition truncate ${
+                  !showCoveredTopics && qcOnlySelectedDay
                     ? "bg-white text-slate-900 shadow-2xs"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
@@ -3509,16 +3519,92 @@ export function GrillaCockpitClient({
               </button>
               <button
                 type="button"
-                onClick={() => setQcOnlySelectedDay(false)}
-                className={`cursor-pointer touch-manipulation py-1 px-2 rounded-lg text-[10px] font-bold transition ${
-                  !qcOnlySelectedDay
+                onClick={() => {
+                  setShowCoveredTopics(false);
+                  setQcOnlySelectedDay(false);
+                }}
+                className={`cursor-pointer touch-manipulation py-1 px-1.5 rounded-lg text-[10px] font-bold transition truncate ${
+                  !showCoveredTopics && !qcOnlySelectedDay
                     ? "bg-white text-slate-900 shadow-2xs"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 Todos ({inventoryVideos.length})
               </button>
+              <button
+                type="button"
+                onClick={() => setShowCoveredTopics(true)}
+                className={`cursor-pointer touch-manipulation py-1 px-1.5 rounded-lg text-[10px] font-bold transition truncate ${
+                  showCoveredTopics
+                    ? "bg-white text-indigo-800 shadow-2xs"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                📚 Temas ({inventoryVideos.length})
+              </button>
             </div>
+
+            {showCoveredTopics ? (
+              <div className="space-y-2">
+                <input
+                  type="text"
+                  value={topicSearch}
+                  onChange={(e) => setTopicSearch(e.target.value)}
+                  placeholder="🔍 Buscar tema ya tocado (derivada, hueco, logaritmo...)"
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-400"
+                />
+                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden bg-white max-h-80 overflow-y-auto">
+                  {inventoryVideos
+                    .filter((item) => {
+                      const q = topicSearch.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        item.subtitle.toLowerCase().includes(q) ||
+                        (item.forma ?? "").toLowerCase().includes(q) ||
+                        (item.recomendacion ?? "").toLowerCase().includes(q) ||
+                        (item.red ?? "").toLowerCase().includes(q)
+                      );
+                    })
+                    .map((item) => {
+                      const dotCls =
+                        item.status === "uploaded"
+                          ? "bg-emerald-500"
+                          : item.status === "waiting"
+                            ? "bg-amber-400"
+                            : "bg-rose-500";
+                      const redLabel =
+                        item.red === "Instagram" ? "📸 IG" : item.red === "TikTok" ? "🎵 TT" : "📦 Inv";
+                      return (
+                        <div key={`topic_${item.qcKey}`} className="px-2.5 py-2 space-y-0.5 text-xs">
+                          <div className="flex items-center gap-1.5">
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${dotCls}`} />
+                            <span className="font-black text-slate-900 truncate flex-1">
+                              {item.subtitle}
+                            </span>
+                            <span className="text-[9.5px] font-mono font-bold text-slate-500 shrink-0">
+                              {item.planificacion ?? "Inventario"}
+                            </span>
+                          </div>
+                          <div className="pl-3.5 text-[10px] text-slate-600 flex flex-wrap items-center gap-1.5">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-slate-700">
+                              {redLabel}
+                            </span>
+                            {item.forma && (
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 font-bold text-indigo-800">
+                                {item.forma}
+                              </span>
+                            )}
+                            {item.recomendacion && (
+                              <span className="text-slate-500 truncate">· {item.recomendacion}</span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+            ) : (
+              <>
 
             {/* Semáforo de proceso: Todos · 🔴 En QC · 🟡 Listos · 🟢 Subidos */}
             <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
@@ -3795,6 +3881,8 @@ export function GrillaCockpitClient({
                   );
                 })}
               </div>
+            )}
+              </>
             )}
           </div>
         )}

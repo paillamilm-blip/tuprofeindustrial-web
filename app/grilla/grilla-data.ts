@@ -166,41 +166,43 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
   lun30: {
     key: "lun30",
     shortLabel: "Lun",
-    fullLabel: "Lunes 07 Dic",
-    isoDate: "2026-12-07",
+    fullLabel: "Lunes 14 Dic",
+    isoDate: "2026-12-14",
     actions: [
       {
         id: "lun-1300-video",
-        time: "13:00",
-        minutesFromMidnight: 13 * 60,
+        time: "12:30",
+        minutesFromMidnight: 12 * 60 + 30,
         category: "video",
         role: "matias",
-        title: "Física · Caída libre: ¿El más pesado llega antes? (5 kg vs 2 kg)",
+        title: "Cálculo 1 · 3 errores al derivar en examen de repetición",
         detail:
-          "Dual · IG: consola_mito Morado (plano cartesiano) | TikTok: pizarra_cuadriculada (carrera simultánea + cancelación m).",
-        videoDownloadUrl: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=3",
-        videoLabel: "PAREJA3-IG-MITO-CAIDA.mp4 + PAREJA3-TIKTOK-CARRERA-AB.mp4",
+          "Dual · IG: consola_error Rojo (producto, cadena, +C) | TikTok: cuaderno_del_profe (derivada de √(x² + 1) con tangente).",
+        videoDownloadUrl: "/motor-assets/videos/LUN14-1230-IG-ERRORES-EXAMEN.mp4?v=202612131305",
+        videoLabel: "LUN14-1230-IG-ERRORES-EXAMEN.mp4 + LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
-          downloadUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+          url: "/motor-assets/portadas/LUN14-1230-IG-ERRORES-EXAMEN.jpg?v=202612131305",
+          downloadUrl: "/motor-assets/portadas/LUN14-1230-IG-ERRORES-EXAMEN.jpg?v=202612131305",
           name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "consola_mito · Morado",
-            durationTarget: "48 s · Mito + Plano cartesiano",
-            visualFocus: "Comparación 5 kg vs 2 kg sin aire con plano cartesiano",
-            mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4?v=3",
-            mp4Label: "PAREJA3-IG-MITO-CAIDA.mp4",
-            coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
+            theme: "consola_error · Rojo",
+            durationTarget: "50 s · 3 errores en Cálculo 1",
+            visualFocus: "Producto (x·e^x)', cadena en √(x² + 1) e integral con +C",
+            mp4Url: "/motor-assets/videos/LUN14-1230-IG-ERRORES-EXAMEN.mp4?v=202612131305",
+            mp4Label: "LUN14-1230-IG-ERRORES-EXAMEN.mp4",
+            coverUrl: "/motor-assets/portadas/LUN14-1230-IG-ERRORES-EXAMEN.jpg?v=202612131305",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_IG_Errores_Derivadas/LUN14-1230-IG-ERRORES-EXAMEN.mp4",
           },
           tiktok: {
-            theme: "pizarra_cuadriculada · Morado",
-            durationTarget: "32 s · Carrera A/B + Cancelación m",
-            visualFocus: "Caída nivelada hasta 2,02 s + cancelación visual de la masa",
-            mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4?v=3",
-            mp4Label: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
-            coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
+            theme: "cuaderno_del_profe · Rojo",
+            durationTarget: "35 s · Cadena en √(x² + 1)",
+            visualFocus: "Cómo derivar √(x² + 1) paso a paso sin olvidar el 2x",
+            mp4Url: "/motor-assets/videos/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4?v=202612131305",
+            mp4Label: "LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
+            coverUrl: "/motor-assets/portadas/LUN14-1230-TIKTOK-ERRORES-EXAMEN.jpg?v=202612131305",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_TikTok_Errores_Derivadas/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
           },
         },
         copies: [
@@ -208,20 +210,18 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             key: "lun1300-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `¿Mito o verdad? Si pesa más, cae más rápido y llega antes. Los soltamos desde veinte metros, al mismo tiempo y sin empujar: en el vacío caen en 2,02 s los dos. El peso cambia la fuerza, no la caída.
+            text: `Ejercicios resueltos de Cálculo 1 para examen de repetición: estos 3 errores al derivar e integrar (regla del producto, cadena en √(x² + 1) y +C en ∫1/x dx) cuestan el ramo.
 
-👉 Guarda este video para tu examen.
+👉 Guárdalo antes de rendir y escríbeme «EXAMEN» por interno si quieres prepararlo.
 
-#ejerciciosresuelto #tuprofeindustrial #fisica #ingenieria #chile`,
+#calculo1 #derivadas #examenderepeticion #ejerciciosresueltos #tuprofeindustrial`,
           },
           {
             key: "lun1300-tk",
             label: "📱 Copy Corto TikTok",
-            text: `¿Llega antes el de cinco kilos? Los soltamos desde veinte metros, a la vez. Casi todos apuestan por el pesado: los dos, en 2,02 segundos.
+            text: `Cómo derivar √(x² + 1) paso a paso sin perder puntos en tu examen de repetición de Cálculo 1. Escríbeme «EXAMEN» por interno.
 
-👉 Guarda este video para tu prueba.
-
-#ejerciciosresuelto #tuprofeindustrial #fisica #ingenieria #chile`,
+#calculo1 #derivadas #examenderepeticion #ejerciciosresueltos #tuprofeindustrial`,
           },
           {
             key: "lun1300-pin",
@@ -237,15 +237,15 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         minutesFromMidnight: 13 * 60 + 30,
         category: "whatsapp",
         role: "matias",
-        title: "Difusión WhatsApp: Arranque Semana (Caída Libre 5 kg vs 2 kg)",
-        detail: "Compartir el reto físico de las 13:00 y abrir cupos de tutorías de diciembre.",
+        title: "Difusión WhatsApp: Examen de repetición Cálculo 1",
+        detail: "Compartir los 3 errores al derivar y abrir cupos para exámenes de diciembre.",
         copies: [
           {
             key: "lun1330-wa",
             label: "💬 Mensaje Difusión WhatsApp",
             tone: "green",
             waShare: true,
-            text: `¡Hola! 👋 Esta semana arrancamos en @tuprofeindustrial con todo en Física, Funciones y Cálculo. Hoy a las 13:00 vimos un clásico donde cae el 80%: si sueltas 5 kg y 2 kg al mismo tiempo en vacío, ¿cuál llega primero? Si necesitas preparar exámenes finales o nivelación con Tutorías personalizadas, escríbeme por acá y coordinamos horario 📐🚀`,
+            text: `¡Hola! 👋 Hoy en @tuprofeindustrial partimos la semana con Cálculo 1 para exámenes de repetición: los 3 errores más frecuentes al derivar producto, raíces con cadena e integrales. Si necesitas preparar tu examen o nivelación de verano con Tutorías personalizadas, escríbeme por acá y coordinamos 📐🚀`,
           },
         ],
       },
@@ -255,32 +255,34 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         minutesFromMidnight: 21 * 60,
         category: "video",
         role: "matias",
-        title: "Hacks sin lápiz: El % invertible (IG) y 32 × 11 (TikTok)",
+        title: "Reto mental · ¿Cuánto es 35² sin calculadora?",
         detail:
-          "Dual · IG: pizarra_acrilica Azul (16% de 50 = 50% de 16) | TikTok: pizarra_cuadriculada (lupa 320 + 32).",
-        videoDownloadUrl: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-        videoLabel: "PAREJA6-IG-NADIE-TE-ENSENO.mp4 + PAREJA6-TIKTOK-ZOOM.mp4",
+          "Dual · IG: consola_reto Verde (demostración (10n+5)²) | TikTok (18:30): cuaderno_del_profe (cuenta atrás 5 s).",
+        videoDownloadUrl: "/motor-assets/videos/LUN14-2100-IG-CUADRADO-5.mp4?v=202612131305",
+        videoLabel: "LUN14-2100-IG-CUADRADO-5.mp4 + LUN14-1830-TIKTOK-CUADRADO-5.mp4",
         assetPreview: {
-          url: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
-          downloadUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+          url: "/motor-assets/portadas/LUN14-2100-IG-CUADRADO-5.jpg?v=202612131305",
+          downloadUrl: "/motor-assets/portadas/LUN14-2100-IG-CUADRADO-5.jpg?v=202612131305",
           name: "Portada IG",
         },
         dual: {
           ig: {
-            theme: "pizarra_acrilica · Azul Plumón",
-            durationTarget: "40 s · Nadie te enseñó",
-            visualFocus: "Inversión de porcentaje a% de b = b% de a",
-            mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-            mp4Label: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-            coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+            theme: "consola_reto · Verde",
+            durationTarget: "47 s · Demostración (10n + 5)²",
+            visualFocus: "Factorización 100n(n + 1) + 25 aplicada a 35² y 65²",
+            mp4Url: "/motor-assets/videos/LUN14-2100-IG-CUADRADO-5.mp4?v=202612131305",
+            mp4Label: "LUN14-2100-IG-CUADRADO-5.mp4",
+            coverUrl: "/motor-assets/portadas/LUN14-2100-IG-CUADRADO-5.jpg?v=202612131305",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/2100_IG_Cuadrado_5/LUN14-2100-IG-CUADRADO-5.mp4",
           },
           tiktok: {
-            theme: "pizarra_cuadriculada · Azul Plumón",
-            durationTarget: "57 s · Lupa zoom_continuo",
-            visualFocus: "Separación de dígitos 3 _ 2 y suma 320 + 32",
-            mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
-            mp4Label: "PAREJA6-TIKTOK-ZOOM.mp4",
-            coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
+            theme: "cuaderno_del_profe · Verde",
+            durationTarget: "25 s · Cuenta atrás 5 s (18:30)",
+            visualFocus: "Truco 3 × 4 = 12 + cierre 25 → 1225 y reto 75²",
+            mp4Url: "/motor-assets/videos/LUN14-1830-TIKTOK-CUADRADO-5.mp4?v=202612131305",
+            mp4Label: "LUN14-1830-TIKTOK-CUADRADO-5.mp4",
+            coverUrl: "/motor-assets/portadas/LUN14-1830-TIKTOK-CUADRADO-5.jpg?v=202612131305",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1830_TikTok_Cuadrado_5/LUN14-1830-TIKTOK-CUADRADO-5.mp4",
           },
         },
         copies: [
@@ -288,20 +290,18 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             key: "lun2100-ig",
             label: "📸 Copy Instagram Reels",
             tone: "primary",
-            text: `El 16% de 50 se calcula en tres segundos si le das la vuelta: a% de b es lo mismo que b% de a, así que basta con la mitad de 16. El atajo que no enseñan en la sala y que en la PAES ahorra un cálculo por alternativa.
+            text: `Nivelación matemática y PAES invierno: ¿por qué 35² = 1225 sale en 2 segundos sin calculadora? Demostración de (10n + 5)² = 100n(n + 1) + 25.
 
-✍️ Ahora tú: ¿Cuánto es el 18% de 50, mentalmente?
+✍️ Ahora tú: ¿75² es 5625 o 4925? Comenta tu respuesta 👇
 
-¿Con qué porcentaje te conviene invertir la cuenta? 👇
-
-#ejerciciosresuelto #tuprofeindustrial #nadieteenseno #matematicas #paes #calculomental`,
+#nivelacionmatematica #paesinvierno #ejerciciosresueltos #tuprofeindustrial`,
           },
           {
             key: "lun2100-tk",
             label: "📱 Copy Corto TikTok",
-            text: `32 × 11 sin lápiz: separa, suma y mete al medio ⚡ ¿Con qué número lo probaste primero? 👇
+            text: `¿35² sin calculadora en 5 segundos? Ahora tú: ¿75² es 5625 o 4925? Comenta antes de revisar 👇
 
-#ejerciciosresuelto #tuprofeindustrial #atajos #matematicas #paes #calculomental`,
+#nivelacionmatematica #paesinvierno #calculomental #tuprofeindustrial`,
           },
           {
             key: "lun2100-pin",
@@ -314,44 +314,44 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
     ],
     videos: [
       {
-        id: "vid-lun-1300-ig",
-        time: "13:00",
-        title: "IG Pizarra: Caen igual (5 kg y 2 kg)",
-        duration: "31.0s",
-        mp4Url: "/motor-assets/videos/PAREJA3-IG-MITO-CAIDA.mp4",
-        mp4Name: "PAREJA3-IG-MITO-CAIDA.mp4",
-        coverUrl: "/motor-assets/portadas/PAREJA3-IG-MITO-CAIDA.jpg",
-        coverName: "PAREJA3-IG-MITO-CAIDA.jpg",
+        id: "vid-lun-1230-ig",
+        time: "12:30",
+        title: "IG Consola Error: 3 errores al derivar (Cálculo 1)",
+        duration: "50s",
+        mp4Url: "/motor-assets/videos/LUN14-1230-IG-ERRORES-EXAMEN.mp4",
+        mp4Name: "LUN14-1230-IG-ERRORES-EXAMEN.mp4",
+        coverUrl: "/motor-assets/portadas/LUN14-1230-IG-ERRORES-EXAMEN.jpg",
+        coverName: "LUN14-1230-IG-ERRORES-EXAMEN.jpg",
       },
       {
-        id: "vid-lun-1300-tt",
-        time: "13:00",
-        title: "TikTok Cuadriculada: 5 kg y 2 kg caen igual",
-        duration: "43.0s",
-        mp4Url: "/motor-assets/videos/PAREJA3-TIKTOK-CARRERA-AB.mp4",
-        mp4Name: "PAREJA3-TIKTOK-CARRERA-AB.mp4",
-        coverUrl: "/motor-assets/portadas/PAREJA3-TIKTOK-CARRERA-AB.jpg",
-        coverName: "PAREJA3-TIKTOK-CARRERA-AB.jpg",
+        id: "vid-lun-1230-tt",
+        time: "12:30",
+        title: "TikTok Cuaderno: Derivada de √(x² + 1)",
+        duration: "35s",
+        mp4Url: "/motor-assets/videos/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
+        mp4Name: "LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
+        coverUrl: "/motor-assets/portadas/LUN14-1230-TIKTOK-ERRORES-EXAMEN.jpg",
+        coverName: "LUN14-1230-TIKTOK-ERRORES-EXAMEN.jpg",
       },
       {
         id: "vid-lun-2100-ig",
         time: "21:00",
-        title: "IG Nadie te enseñó: El % se puede invertir",
-        duration: "40.0s",
-        mp4Url: "/motor-assets/videos/PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-        mp4Name: "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
-        coverUrl: "/motor-assets/portadas/PAREJA6-IG-NADIE-TE-ENSENO.jpg",
-        coverName: "PAREJA6-IG-NADIE-TE-ENSENO.jpg",
+        title: "IG Consola Reto: ¿Por qué 35² = 1225?",
+        duration: "47s",
+        mp4Url: "/motor-assets/videos/LUN14-2100-IG-CUADRADO-5.mp4",
+        mp4Name: "LUN14-2100-IG-CUADRADO-5.mp4",
+        coverUrl: "/motor-assets/portadas/LUN14-2100-IG-CUADRADO-5.jpg",
+        coverName: "LUN14-2100-IG-CUADRADO-5.jpg",
       },
       {
-        id: "vid-lun-2100-tt",
-        time: "21:00",
-        title: "TikTok Zoom: 32 × 11 sin lápiz",
-        duration: "57.0s",
-        mp4Url: "/motor-assets/videos/PAREJA6-TIKTOK-ZOOM.mp4",
-        mp4Name: "PAREJA6-TIKTOK-ZOOM.mp4",
-        coverUrl: "/motor-assets/portadas/PAREJA6-TIKTOK-ZOOM.jpg",
-        coverName: "PAREJA6-TIKTOK-ZOOM.jpg",
+        id: "vid-lun-1830-tt",
+        time: "18:30",
+        title: "TikTok Cuaderno: ¿35² sin calculadora?",
+        duration: "25s",
+        mp4Url: "/motor-assets/videos/LUN14-1830-TIKTOK-CUADRADO-5.mp4",
+        mp4Name: "LUN14-1830-TIKTOK-CUADRADO-5.mp4",
+        coverUrl: "/motor-assets/portadas/LUN14-1830-TIKTOK-CUADRADO-5.jpg",
+        coverName: "LUN14-1830-TIKTOK-CUADRADO-5.jpg",
       },
     ],
     carousels: [],
