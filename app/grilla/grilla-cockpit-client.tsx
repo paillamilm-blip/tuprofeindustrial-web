@@ -3226,55 +3226,31 @@ export function GrillaCockpitClient({
               );
             })}
           </div>
-          {/* 4B. PAREJAS · UNA PAREJA POR DÍA (6 A 13 DIC), TARJETAS IG + TIKTOK */}
+          {/* 4B. PAREJAS · PLAN MINIMALISTA SPRINT AGILE-SMART */}
           <div className="pt-1.5 space-y-2">
-            <div className="flex items-center justify-between text-[10.5px] font-black text-slate-600 uppercase px-1">
-              <span>Parejas · 6 a 13 Dic</span>
-              <span className="text-emerald-700 font-bold">
-                {parejasRevisadas}/{bloquesParejas.length} parejas con «Pasa»
-              </span>
-            </div>
-
-            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-2 text-[10px] leading-snug">
-              <div className="font-black text-blue-900">
-                🎯 Objetivo de la semana: {OBJETIVO_SEMANA}
+            <div className="rounded-xl border border-blue-200 bg-blue-50/80 p-2.5 space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-black text-blue-950">
+                <span>🎯 Sprint: 2/día en 4 redes → 15 DMs → 2 alumnos</span>
+                <span className="shrink-0 text-emerald-700 font-mono">
+                  {parejasRevisadas}/{bloquesParejas.length}
+                </span>
               </div>
-              <div className="text-slate-700">
-                IG = pieza guardable (explicación clara + «guarda» en el copy) · TikTok =
-                alcance (hook visual; «seguir» solo en copy/comentario, no en la voz).
-              </div>
-            </div>
-
-            {/* DIAGNÓSTICO Y PLAN: dos bloques cortos, apilados en celular */}
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-2 text-[10px] leading-snug">
-                <div className="font-black text-amber-900">🧩 Qué falta</div>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-700">
-                  <li>Copy completo de P7 IG (sáb 12) y P8 IG (dom 13).</li>
-                  <li>CTA «guárdalo» en P5 IG y P6 IG.</li>
-                  <li>
-                    CTA «sígueme» en los 8 TikTok (va en copy o comentario fijado, no en la
-                    voz).
-                  </li>
-                  <li>
-                    Recortes: P2 a 55–60 s en IG y 28–30 s en TT; P6 TT a ≤30 s. P1 al límite
-                    (60,1 s / 54,3 s).
-                  </li>
-                  <li>QC: 15 de 16 piezas sin aprobar.</li>
-                </ul>
-              </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2 text-[10px] leading-snug">
-                <div className="font-black text-emerald-900">🗓️ Plan de la semana</div>
-                <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-slate-700">
-                  <li>Aprobar lo que ya calza: P3 TT, P4 ambas, P5 TT.</li>
-                  <li>Recortar P2 y P6 TT según arriba.</li>
-                  <li>Escribir copy P7/P8 IG y CTA de guardar en P5/P6 IG.</li>
-                  <li>
-                    No mover horarios hasta tener dos semanas de datos; medir guardados por
-                    1.000 vistas y seguidores cada viernes.
-                  </li>
-                </ol>
-              </div>
+              <details className="text-[10px] text-slate-700 leading-snug">
+                <summary className="cursor-pointer font-bold text-blue-700 select-none">
+                  Ver detalle Agile–SMART y estrategia
+                </summary>
+                <div className="mt-1.5 space-y-1 border-t border-blue-200/70 pt-1.5">
+                  <div>
+                    <span className="font-black">Meta SMART:</span> Publicar 2 videos diarios en IG,
+                    TikTok, YouTube Shorts y Facebook + 1 Story diaria para generar ≥15 DMs/WhatsApp
+                    y cerrar 2 alumnos nuevos antes del domingo 22:00.
+                  </div>
+                  <div className="text-slate-600">
+                    <span className="font-black">Objetivo de la semana:</span> {OBJETIVO_SEMANA} · YT/FB con
+                    link directo en comentario fijado.
+                  </div>
+                </div>
+              </details>
             </div>
 
             {bloquesParejas.map((bloque) => {
@@ -3283,16 +3259,16 @@ export function GrillaCockpitClient({
                 <div
                   key={`pareja-${bloque.pareja}`}
                   className={`rounded-2xl border-2 overflow-hidden shadow-xs ${
-                    esHoy ? "border-blue-300 bg-blue-50/60" : "border-slate-200 bg-white"
+                    esHoy ? "border-blue-400 bg-blue-50/50" : "border-slate-200 bg-white"
                   }`}
                 >
-                  {/* ENCABEZADO DE DÍA: fecha, pareja, horario IG/TikTok */}
+                  {/* ENCABEZADO MINIMALISTA: fecha, pareja, tema y horario */}
                   <div className="p-2.5 flex items-center justify-between gap-2 border-b border-slate-200/70">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs font-black">{bloque.dia}</span>
                         <span className="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-slate-900 text-white">
-                          Pareja {bloque.pareja} · {bloque.nombre}
+                          P{bloque.pareja} · {bloque.nombre}
                         </span>
                         {esHoy ? (
                           <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-blue-600 text-white">
@@ -3300,41 +3276,26 @@ export function GrillaCockpitClient({
                           </span>
                         ) : null}
                       </div>
-                      <div className="text-[10px] opacity-90 truncate mt-0.5 font-medium">
-                        {bloque.materia} · molde {bloque.molde}
+                      <div className="text-[10px] opacity-85 truncate mt-0.5 font-medium">
+                        {bloque.materia} · {bloque.molde}
                       </div>
                     </div>
-                    <div className="shrink-0 text-right leading-tight">
-                      <div className="font-mono text-[10px] font-black text-slate-800">
-                        📸 {bloque.horaIg}
-                      </div>
-                      <div className="font-mono text-[10px] font-black text-slate-800">
-                        🎵 {bloque.horaTt}
-                      </div>
+                    <div className="shrink-0 text-right leading-tight font-mono text-[10px] font-black text-slate-800">
+                      <div>📸 {bloque.horaIg}</div>
+                      <div>🎵 {bloque.horaTt}</div>
                     </div>
                   </div>
 
                   <div className="p-2 space-y-2">
-                    {/* RECOMENDACIÓN: por qué ese día y en este orden */}
-                    <div className="text-[10px] font-medium text-slate-700 leading-snug bg-slate-50 border border-slate-200 rounded-lg p-2">
-                      <span className="font-black text-blue-700">Por qué: </span>
-                      {bloque.porQue}
-                    </div>
-                    <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-2 text-[9.5px] leading-snug">
-                      <div>
-                        <span className="font-black text-violet-800">🎯 Objetivo:</span>{" "}
-                        {OBJETIVO_SEMANA} ·{" "}
-                        <span className="font-black text-violet-800">Rol:</span>{" "}
-                        {ROL_PIEZA_ETIQUETA[bloque.rol]}
+                    <details className="text-[10px] text-slate-600">
+                      <summary className="cursor-pointer font-bold text-slate-500 select-none">
+                        ℹ️ Por qué · {ROL_PIEZA_ETIQUETA[bloque.rol]}
+                      </summary>
+                      <div className="mt-1 space-y-1 rounded-lg bg-slate-50 border border-slate-200 p-2 leading-snug">
+                        <div>{bloque.porQue}</div>
+                        <div className="font-bold text-slate-500">{notaDeHoras(bloque)}</div>
                       </div>
-                      <div className="text-slate-600">
-                        <span className="font-black text-slate-700">📊 KPI:</span> IG guardados
-                        + seguidores · TikTok alcance 3 s + seguidores (copy)
-                      </div>
-                    </div>
-                    <div className="text-[9.5px] font-bold text-slate-500">
-                      {notaDeHoras(bloque)}
-                    </div>
+                    </details>
 
                     {/* TARJETAS: IG a la izquierda, TikTok a la derecha · se apilan si no caben */}
                     <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
