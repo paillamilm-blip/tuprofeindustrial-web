@@ -914,14 +914,23 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         category: "video",
         role: "matias",
         title: "PAES invierno · La curva exponencial de estudiar con tiempo (1.05^t)",
-        detail: "Dual · IG: consola_pasos Cian | TikTok (18:30): cuaderno_del_profe Cian (constancia vs última hora).",
-        qcDefaultPending: true,
+        detail: "Dual · IG: consola_pasos Cian (52.6 s) | TikTok (18:30): cuaderno_del_profe Cian (25.5 s, constancia vs última hora).",
+        videoDownloadUrl: "/motor-assets/videos/SAB19-2100-IG-INTERES-ESTUDIO.mp4?v=202612141135",
+        videoLabel: "SAB19-2100-IG-INTERES-ESTUDIO.mp4 + SAB19-1830-TIKTOK-INTERES-ESTUDIO.mp4",
+        assetPreview: {
+          url: "/motor-assets/portadas/SAB19-2100-IG-INTERES-ESTUDIO.jpg?v=202612141135",
+          downloadUrl: "/motor-assets/portadas/SAB19-2100-IG-INTERES-ESTUDIO.jpg?v=202612141135",
+          name: "Portada IG",
+        },
         dual: {
           ig: {
             theme: "consola_pasos · Cian",
-            durationTarget: "75–90 s · Día 10, Día 20 y Día 30 (+332 %)",
+            durationTarget: "52.6 s · Día 10, Día 20 y Día 30 (+332 %)",
             visualFocus: "Analiza N(t) = 1.05^t durante 30 días de estudio.",
-            qcDefaultPending: true,
+            mp4Url: "/motor-assets/videos/SAB19-2100-IG-INTERES-ESTUDIO.mp4?v=202612141135",
+            mp4Label: "SAB19-2100-IG-INTERES-ESTUDIO.mp4",
+            coverUrl: "/motor-assets/portadas/SAB19-2100-IG-INTERES-ESTUDIO.jpg?v=202612141135",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/2100_IG_Interes_Estudio/SAB19-2100-IG-INTERES-ESTUDIO.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Cian",
