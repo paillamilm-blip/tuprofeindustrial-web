@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-13T13:26:00-03:00",
-  "syncSource": "semana-nueva-guiones-14-20-dic",
+  "syncedAt": "2026-12-14T12:17:00-03:00",
+  "syncSource": "semana-14-20-dic-completa",
   "semana": {
     "ancla": "2026-12-14",
     "hoy": "2026-12-14",
@@ -51,72 +51,72 @@
     "DOMINGO-2115-noche09-ritual-confianza.mp4",
     "DOMINGO-2359-motivacional-paes.mp4"
   ],
-  "activeVideoCount": 12,
-  "activeVideoSizeMb": 43,
+  "activeVideoCount": 28,
+  "activeVideoSizeMb": 99,
   "referenciadosFaltantes": [],
   "weekendReadiness": [
     {
-      "iso": "2026-11-30",
+      "iso": "2026-12-14",
       "dayKey": "lun30",
-      "label": "Lunes 30",
+      "label": "Lunes 14",
       "status": "calibrado",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 14,
-      "notes": "Detectados 14 archivos calibrados en Publicar/"
+      "summary": "12:30 Errores derivar · 18:30/21:00 Reto 35²",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Lunes 14-12"
     },
     {
-      "iso": "2026-12-01",
+      "iso": "2026-12-15",
       "dayKey": "mar01",
-      "label": "Martes 1",
+      "label": "Martes 15",
       "status": "calibrado",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 6,
-      "notes": "Detectados 6 archivos calibrados en Publicar/"
+      "summary": "12:30 Mito √(x²) · 18:30/21:00 Ángulo 45°",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Martes 15-12"
     },
     {
-      "iso": "2026-12-02",
+      "iso": "2026-12-16",
       "dayKey": "mie02",
-      "label": "Miércoles 2",
+      "label": "Miércoles 16",
       "status": "calibrado",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 12,
-      "notes": "Detectados 12 archivos calibrados en Publicar/"
+      "summary": "12:30 Límites ∞ · 18:30/21:00 Plano inclinado",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Miercoles 16-12"
     },
     {
-      "iso": "2026-12-03",
+      "iso": "2026-12-17",
       "dayKey": "jue03",
-      "label": "Jueves 3",
-      "status": "pendiente_render",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 0,
-      "notes": "Pauta y copies listos · Render a decisión de Matías"
+      "label": "Jueves 17",
+      "status": "calibrado",
+      "summary": "12:30 Errores álgebra · 18:30/21:00 Hervidor Chile",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Jueves 17-12"
     },
     {
-      "iso": "2026-12-04",
+      "iso": "2026-12-18",
       "dayKey": "vie04",
-      "label": "Viernes 4",
-      "status": "pendiente_render",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 0,
-      "notes": "Pauta y copies listos · Render a decisión de Matías"
+      "label": "Viernes 18",
+      "status": "calibrado",
+      "summary": "12:30 Reto ±20% · 18:30/21:00 Círculo de Mohr",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Viernes 18-12"
     },
     {
-      "iso": "2026-12-05",
+      "iso": "2026-12-19",
       "dayKey": "sab05",
-      "label": "Sábado 5",
-      "status": "pendiente_render",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 0,
-      "notes": "Pauta y copies listos · Render a decisión de Matías"
+      "label": "Sábado 19",
+      "status": "calibrado",
+      "summary": "12:30 Vectores 3+4 · 18:30/21:00 Curva 1.05^t",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Sabado 19-12"
     },
     {
-      "iso": "2026-12-06",
+      "iso": "2026-12-20",
       "dayKey": "dom06",
-      "label": "Domingo 6",
-      "status": "pendiente_render",
-      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
-      "assetCount": 0,
-      "notes": "Pauta y copies listos · Render a decisión de Matías"
+      "label": "Domingo 20",
+      "status": "calibrado",
+      "summary": "12:30 Lata h=2r · 18:30/21:00 Errores matrices",
+      "assetCount": 8,
+      "notes": "4 MP4 + 4 JPG en Publicar/Domingo 20-12"
     }
   ]
 }
