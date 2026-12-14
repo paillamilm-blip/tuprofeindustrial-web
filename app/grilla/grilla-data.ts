@@ -193,7 +193,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/LUN14-1230-IG-ERRORES-EXAMEN.mp4?v=202612131305",
             mp4Label: "LUN14-1230-IG-ERRORES-EXAMEN.mp4",
             coverUrl: "/motor-assets/portadas/LUN14-1230-IG-ERRORES-EXAMEN.jpg?v=202612131305",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_IG_Errores_Derivadas/LUN14-1230-IG-ERRORES-EXAMEN.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_IG_Errores_Derivadas/3 errores al derivar en examen de repetición.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Rojo",
@@ -202,7 +202,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4?v=202612131305",
             mp4Label: "LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
             coverUrl: "/motor-assets/portadas/LUN14-1230-TIKTOK-ERRORES-EXAMEN.jpg?v=202612131305",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_TikTok_Errores_Derivadas/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1230_TikTok_Errores_Derivadas/El error al derivar una raíz en tu examen.mp4",
           },
         },
         copies: [
@@ -273,7 +273,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/LUN14-2100-IG-CUADRADO-5.mp4?v=202612131305",
             mp4Label: "LUN14-2100-IG-CUADRADO-5.mp4",
             coverUrl: "/motor-assets/portadas/LUN14-2100-IG-CUADRADO-5.jpg?v=202612131305",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/2100_IG_Cuadrado_5/LUN14-2100-IG-CUADRADO-5.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/2100_IG_Cuadrado_5/Truco mental - por qué 35² = 1225.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Verde",
@@ -282,7 +282,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/LUN14-1830-TIKTOK-CUADRADO-5.mp4?v=202612131305",
             mp4Label: "LUN14-1830-TIKTOK-CUADRADO-5.mp4",
             coverUrl: "/motor-assets/portadas/LUN14-1830-TIKTOK-CUADRADO-5.jpg?v=202612131305",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1830_TikTok_Cuadrado_5/LUN14-1830-TIKTOK-CUADRADO-5.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Lunes 14-12/1830_TikTok_Cuadrado_5/Cuánto es 35² sin calculadora.mp4",
           },
         },
         copies: [
@@ -387,7 +387,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4?v=202612131340",
             mp4Label: "MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4",
             coverUrl: "/motor-assets/portadas/MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.jpg?v=202612131340",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1230_IG_Raiz_Valor_Absoluto/MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1230_IG_Raiz_Valor_Absoluto/Mito de raíces - √(x²) es siempre x.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Morado",
@@ -396,7 +396,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4?v=202612131340",
             mp4Label: "MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4",
             coverUrl: "/motor-assets/portadas/MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.jpg?v=202612131340",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1230_TikTok_Raiz_Valor_Absoluto/MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1230_TikTok_Raiz_Valor_Absoluto/√(x²) = x La trampa clásica.mp4",
           },
         },
         copies: [
@@ -442,7 +442,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MAR15-2100-IG-ANGULO-45.mp4?v=202612131340",
             mp4Label: "MAR15-2100-IG-ANGULO-45.mp4",
             coverUrl: "/motor-assets/portadas/MAR15-2100-IG-ANGULO-45.jpg?v=202612131340",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/2100_IG_Angulo_45/MAR15-2100-IG-ANGULO-45.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/2100_IG_Angulo_45/El ángulo que maximiza el alcance parabólico.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Ámbar",
@@ -451,7 +451,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MAR15-1830-TIKTOK-ANGULO-45.mp4?v=202612131340",
             mp4Label: "MAR15-1830-TIKTOK-ANGULO-45.mp4",
             coverUrl: "/motor-assets/portadas/MAR15-1830-TIKTOK-ANGULO-45.jpg?v=202612131340",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1830_TikTok_Angulo_45/MAR15-1830-TIKTOK-ANGULO-45.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 15-12/1830_TikTok_Angulo_45/Qué ángulo llega más lejos.mp4",
           },
         },
         copies: [
@@ -509,7 +509,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MIE16-1230-IG-LIMITES-INFINITO.mp4?v=202612131425",
             mp4Label: "MIE16-1230-IG-LIMITES-INFINITO.mp4",
             coverUrl: "/motor-assets/portadas/MIE16-1230-IG-LIMITES-INFINITO.jpg?v=202612131425",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1230_IG_Limites_Infinito/MIE16-1230-IG-LIMITES-INFINITO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1230_IG_Limites_Infinito/Límites al infinito en 10 segundos.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Azul (zoom)",
@@ -518,7 +518,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MIE16-1230-TIKTOK-LIMITES-INFINITO.mp4?v=202612131425",
             mp4Label: "MIE16-1230-TIKTOK-LIMITES-INFINITO.mp4",
             coverUrl: "/motor-assets/portadas/MIE16-1230-TIKTOK-LIMITES-INFINITO.jpg?v=202612131425",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1230_TikTok_Limites_Infinito/MIE16-1230-TIKTOK-LIMITES-INFINITO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1230_TikTok_Limites_Infinito/Límites al infinito en 10 segundos.mp4",
           },
         },
         copies: [
@@ -564,7 +564,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MIE16-2100-IG-PLANO-INCLINADO.mp4?v=202612131425",
             mp4Label: "MIE16-2100-IG-PLANO-INCLINADO.mp4",
             coverUrl: "/motor-assets/portadas/MIE16-2100-IG-PLANO-INCLINADO.jpg?v=202612131425",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/2100_IG_Plano_Inclinado/MIE16-2100-IG-PLANO-INCLINADO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/2100_IG_Plano_Inclinado/Plano inclinado sin confundir seno y coseno.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Cian",
@@ -573,7 +573,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/MIE16-1830-TIKTOK-PLANO-INCLINADO.mp4?v=202612131425",
             mp4Label: "MIE16-1830-TIKTOK-PLANO-INCLINADO.mp4",
             coverUrl: "/motor-assets/portadas/MIE16-1830-TIKTOK-PLANO-INCLINADO.jpg?v=202612131425",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1830_TikTok_Plano_Inclinado/MIE16-1830-TIKTOK-PLANO-INCLINADO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 16-12/1830_TikTok_Plano_Inclinado/POV - Plano inclinado en examen de repetición.mp4",
           },
         },
         copies: [
@@ -631,7 +631,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/JUE17-1230-IG-ERRORES-ALGEBRA.mp4?v=202612132210",
             mp4Label: "JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
             coverUrl: "/motor-assets/portadas/JUE17-1230-IG-ERRORES-ALGEBRA.jpg?v=202612132210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1230_IG_Errores_Algebra/JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1230_IG_Errores_Algebra/3 errores de álgebra al entrar a ingeniería.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Rojo",
@@ -640,7 +640,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/JUE17-1230-TIKTOK-ERRORES-ALGEBRA.mp4?v=202612132210",
             mp4Label: "JUE17-1230-TIKTOK-ERRORES-ALGEBRA.mp4",
             coverUrl: "/motor-assets/portadas/JUE17-1230-TIKTOK-ERRORES-ALGEBRA.jpg?v=202612132210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1230_TikTok_Errores_Algebra/JUE17-1230-TIKTOK-ERRORES-ALGEBRA.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1230_TikTok_Errores_Algebra/3 errores de álgebra al entrar a ingeniería.mp4",
           },
         },
         copies: [
@@ -686,7 +686,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/JUE17-2100-IG-HERVIDOR-CHILE.mp4?v=202612132210",
             mp4Label: "JUE17-2100-IG-HERVIDOR-CHILE.mp4",
             coverUrl: "/motor-assets/portadas/JUE17-2100-IG-HERVIDOR-CHILE.jpg?v=202612132210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/2100_IG_Hervidor_Chile/JUE17-2100-IG-HERVIDOR-CHILE.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/2100_IG_Hervidor_Chile/La física detrás de la cuenta de luz en Chile.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Ámbar",
@@ -695,7 +695,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/JUE17-1830-TIKTOK-HERVIDOR-CHILE.mp4?v=202612132210",
             mp4Label: "JUE17-1830-TIKTOK-HERVIDOR-CHILE.mp4",
             coverUrl: "/motor-assets/portadas/JUE17-1830-TIKTOK-HERVIDOR-CHILE.jpg?v=202612132210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1830_TikTok_Hervidor_Chile/JUE17-1830-TIKTOK-HERVIDOR-CHILE.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Jueves 17-12/1830_TikTok_Hervidor_Chile/Cuánto gasta tu hervidor en Chile.mp4",
           },
         },
         copies: [
@@ -753,7 +753,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/VIE18-1230-IG-SUBE-BAJA-20.mp4?v=202612141045",
             mp4Label: "VIE18-1230-IG-SUBE-BAJA-20.mp4",
             coverUrl: "/motor-assets/portadas/VIE18-1230-IG-SUBE-BAJA-20.jpg?v=202612141045",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1230_IG_Sube_Baja_20/VIE18-1230-IG-SUBE-BAJA-20.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1230_IG_Sube_Baja_20/Si sube 20 % y baja 20 %, vuelve a 100.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Verde (5 s)",
@@ -762,7 +762,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/VIE18-1230-TIKTOK-SUBE-BAJA-20.mp4?v=202612141045",
             mp4Label: "VIE18-1230-TIKTOK-SUBE-BAJA-20.mp4",
             coverUrl: "/motor-assets/portadas/VIE18-1230-TIKTOK-SUBE-BAJA-20.jpg?v=202612141045",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1230_TikTok_Sube_Baja_20/VIE18-1230-TIKTOK-SUBE-BAJA-20.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1230_TikTok_Sube_Baja_20/Sube 20 % y baja 20 % - vuelve a 100.mp4",
           },
         },
         copies: [
@@ -808,7 +808,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/VIE18-2100-IG-MOHR.mp4?v=202612141045",
             mp4Label: "VIE18-2100-IG-MOHR.mp4",
             coverUrl: "/motor-assets/portadas/VIE18-2100-IG-MOHR.jpg?v=202612141045",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/2100_IG_Mohr/VIE18-2100-IG-MOHR.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/2100_IG_Mohr/Cómo leer el Círculo de Mohr sin memorizar fórmulas.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Azul (zoom)",
@@ -817,7 +817,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/VIE18-1830-TIKTOK-MOHR.mp4?v=202612141045",
             mp4Label: "VIE18-1830-TIKTOK-MOHR.mp4",
             coverUrl: "/motor-assets/portadas/VIE18-1830-TIKTOK-MOHR.jpg?v=202612141045",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1830_TikTok_Mohr/VIE18-1830-TIKTOK-MOHR.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Viernes 18-12/1830_TikTok_Mohr/Círculo de Mohr en 20 segundos.mp4",
           },
         },
         copies: [
@@ -875,7 +875,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/SAB19-1230-IG-VECTORES-3-4.mp4?v=202612141130",
             mp4Label: "SAB19-1230-IG-VECTORES-3-4.mp4",
             coverUrl: "/motor-assets/portadas/SAB19-1230-IG-VECTORES-3-4.jpg?v=202612141130",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1230_IG_Vectores_3_4/SAB19-1230-IG-VECTORES-3-4.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1230_IG_Vectores_3_4/Mito en Física - 3 N + 4 N siempre dan 7 N.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Morado",
@@ -884,7 +884,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/SAB19-1230-TIKTOK-VECTORES-3-4.mp4?v=202612141130",
             mp4Label: "SAB19-1230-TIKTOK-VECTORES-3-4.mp4",
             coverUrl: "/motor-assets/portadas/SAB19-1230-TIKTOK-VECTORES-3-4.jpg?v=202612141130",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1230_TikTok_Vectores_3_4/SAB19-1230-TIKTOK-VECTORES-3-4.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1230_TikTok_Vectores_3_4/Mito - 3 N + 4 N siempre dan 7 N.mp4",
           },
         },
         copies: [
@@ -930,7 +930,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/SAB19-2100-IG-INTERES-ESTUDIO.mp4?v=202612141135",
             mp4Label: "SAB19-2100-IG-INTERES-ESTUDIO.mp4",
             coverUrl: "/motor-assets/portadas/SAB19-2100-IG-INTERES-ESTUDIO.jpg?v=202612141135",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/2100_IG_Interes_Estudio/SAB19-2100-IG-INTERES-ESTUDIO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/2100_IG_Interes_Estudio/La curva exponencial de preparar PAES con tiempo.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Cian",
@@ -939,7 +939,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/SAB19-1830-TIKTOK-INTERES-ESTUDIO.mp4?v=202612141130",
             mp4Label: "SAB19-1830-TIKTOK-INTERES-ESTUDIO.mp4",
             coverUrl: "/motor-assets/portadas/SAB19-1830-TIKTOK-INTERES-ESTUDIO.jpg?v=202612141130",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1830_TikTok_Interes_Estudio/SAB19-1830-TIKTOK-INTERES-ESTUDIO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Sabado 19-12/1830_TikTok_Interes_Estudio/PAES invierno - estudiar con tiempo vs última hora.mp4",
           },
         },
         copies: [
@@ -997,7 +997,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/DOM20-1230-IG-LATA-CILINDRO.mp4?v=202612141210",
             mp4Label: "DOM20-1230-IG-LATA-CILINDRO.mp4",
             coverUrl: "/motor-assets/portadas/DOM20-1230-IG-LATA-CILINDRO.jpg?v=202612141210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1230_IG_Lata_Cilindro/DOM20-1230-IG-LATA-CILINDRO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1230_IG_Lata_Cilindro/Por qué las latas tienen altura igual al diámetro.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Ámbar",
@@ -1006,7 +1006,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/DOM20-1230-TIKTOK-LATA-CILINDRO.mp4?v=202612141210",
             mp4Label: "DOM20-1230-TIKTOK-LATA-CILINDRO.mp4",
             coverUrl: "/motor-assets/portadas/DOM20-1230-TIKTOK-LATA-CILINDRO.jpg?v=202612141210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1230_TikTok_Lata_Cilindro/DOM20-1230-TIKTOK-LATA-CILINDRO.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1230_TikTok_Lata_Cilindro/El secreto de Cálculo 1 detrás de las latas.mp4",
           },
         },
         copies: [
@@ -1052,7 +1052,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/DOM20-2100-IG-ERRORES-MATRICES.mp4?v=202612141210",
             mp4Label: "DOM20-2100-IG-ERRORES-MATRICES.mp4",
             coverUrl: "/motor-assets/portadas/DOM20-2100-IG-ERRORES-MATRICES.jpg?v=202612141210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/2100_IG_Errores_Matrices/DOM20-2100-IG-ERRORES-MATRICES.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/2100_IG_Errores_Matrices/Los 3 errores de Álgebra Lineal en examen de repetición.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Rojo",
@@ -1061,7 +1061,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
             mp4Url: "/motor-assets/videos/DOM20-1830-TIKTOK-ERRORES-MATRICES.mp4?v=202612141210",
             mp4Label: "DOM20-1830-TIKTOK-ERRORES-MATRICES.mp4",
             coverUrl: "/motor-assets/portadas/DOM20-1830-TIKTOK-ERRORES-MATRICES.jpg?v=202612141210",
-            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1830_TikTok_Errores_Matrices/DOM20-1830-TIKTOK-ERRORES-MATRICES.mp4",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1830_TikTok_Errores_Matrices/3 errores en Álgebra Lineal que cuestan el examen.mp4",
           },
         },
         copies: [
