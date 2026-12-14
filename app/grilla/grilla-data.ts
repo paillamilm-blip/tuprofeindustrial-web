@@ -981,14 +981,24 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         category: "video",
         role: "matias",
         title: "Cálculo 1 · Por qué casi todas las latas cumplen h = 2r",
-        detail: "Dual · IG: consola_noche Ámbar | TikTok: cuaderno_del_profe Ámbar (optimización de cilindro).",
+        detail: "Dual · IG: consola_noche Ámbar (47.9 s) | TikTok: cuaderno_del_profe Ámbar (optimización de cilindro).",
+        videoDownloadUrl: "/motor-assets/videos/DOM20-1230-IG-LATA-CILINDRO.mp4?v=202612141155",
+        videoLabel: "DOM20-1230-IG-LATA-CILINDRO.mp4",
+        assetPreview: {
+          url: "/motor-assets/portadas/DOM20-1230-IG-LATA-CILINDRO.jpg?v=202612141155",
+          downloadUrl: "/motor-assets/portadas/DOM20-1230-IG-LATA-CILINDRO.jpg?v=202612141155",
+          name: "Portada IG",
+        },
         qcDefaultPending: true,
         dual: {
           ig: {
             theme: "consola_noche · Ámbar",
-            durationTarget: "75–90 s · Derivada A'(r) = 0 para mínimo aluminio",
+            durationTarget: "47.9 s · Derivada A'(r) = 0 para mínimo aluminio",
             visualFocus: "Minimiza el área de un cilindro de volumen fijo V.",
-            qcDefaultPending: true,
+            mp4Url: "/motor-assets/videos/DOM20-1230-IG-LATA-CILINDRO.mp4?v=202612141155",
+            mp4Label: "DOM20-1230-IG-LATA-CILINDRO.mp4",
+            coverUrl: "/motor-assets/portadas/DOM20-1230-IG-LATA-CILINDRO.jpg?v=202612141155",
+            finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Domingo 20-12/1230_IG_Lata_Cilindro/DOM20-1230-IG-LATA-CILINDRO.mp4",
           },
           tiktok: {
             theme: "cuaderno_del_profe · Ámbar",
