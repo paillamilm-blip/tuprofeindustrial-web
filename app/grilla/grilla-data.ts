@@ -188,7 +188,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         dual: {
           ig: {
             theme: "consola_error · Rojo",
-            durationTarget: "50 s · 3 errores en Cálculo 1",
+            durationTarget: "46.1 s · 3 errores en Cálculo 1",
             visualFocus: "Producto (x·e^x)', cadena en √(x² + 1) e integral con +C",
             mp4Url: "/motor-assets/videos/LUN14-1230-IG-ERRORES-EXAMEN.mp4?v=202612131305",
             mp4Label: "LUN14-1230-IG-ERRORES-EXAMEN.mp4",
@@ -197,7 +197,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
           },
           tiktok: {
             theme: "cuaderno_del_profe · Rojo",
-            durationTarget: "35 s · Cadena en √(x² + 1)",
+            durationTarget: "36.0 s · Cadena en √(x² + 1)",
             visualFocus: "Cómo derivar √(x² + 1) paso a paso sin olvidar el 2x",
             mp4Url: "/motor-assets/videos/LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4?v=202612131305",
             mp4Label: "LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
@@ -278,7 +278,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
           },
           tiktok: {
             theme: "cuaderno_del_profe · Verde",
-            durationTarget: "25 s · Cuenta atrás 5 s (18:30)",
+            durationTarget: "36.3 s · Cuenta atrás 5 s (18:30)",
             visualFocus: "Truco 3 × 4 = 12 + cierre 25 → 1225 y reto 75²",
             mp4Url: "/motor-assets/videos/LUN14-1830-TIKTOK-CUADRADO-5.mp4?v=202612142112",
             mp4Label: "LUN14-1830-TIKTOK-CUADRADO-5.mp4",
@@ -373,7 +373,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         category: "video",
         role: "matias",
         title: "Cálculo 1 · Mito de raíces: ¿√(x²) siempre es igual a x?",
-        detail: "Dual · IG: consola_mito Morado (51.4 s) | TikTok: cuaderno_del_profe Morado (28.2 s, √(x²) = |x|).",
+        detail: "Dual · IG: consola_mito Morado (51.4 s) | TikTok: cuaderno_del_profe Morado (26.6 s, √(x²) = |x|).",
         videoDownloadUrl: "/motor-assets/videos/MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4?v=202612131340",
         videoLabel: "MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4 + MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4",
         assetPreview: {
@@ -393,7 +393,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
           },
           tiktok: {
             theme: "cuaderno_del_profe · Morado",
-            durationTarget: "28.2 s · √((-3)²) = 3 ≠ -3",
+            durationTarget: "26.6 s · √((-3)²) = 3 ≠ -3",
             visualFocus: "Evalúa √(x²) en x = -3.",
             mp4Url: "/motor-assets/videos/MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4?v=202612131340",
             mp4Label: "MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4",
@@ -991,7 +991,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
         category: "video",
         role: "matias",
         title: "Cálculo 1 · Por qué casi todas las latas cumplen h = 2r",
-        detail: "Dual · IG: consola_noche Ámbar (47.9 s) | TikTok: cuaderno_del_profe Ámbar (25.1 s, optimización de cilindro).",
+        detail: "Dual · IG: consola_noche Ámbar (47.9 s) | TikTok: cuaderno_del_profe Ámbar (20.5 s, optimización de cilindro).",
         videoDownloadUrl: "/motor-assets/videos/DOM20-1230-IG-LATA-CILINDRO.mp4?v=202612141210",
         videoLabel: "DOM20-1230-IG-LATA-CILINDRO.mp4 + DOM20-1230-TIKTOK-LATA-CILINDRO.mp4",
         assetPreview: {
@@ -1011,7 +1011,7 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
           },
           tiktok: {
             theme: "cuaderno_del_profe · Ámbar",
-            durationTarget: "25.1 s · Altura = diámetro (h = 2r)",
+            durationTarget: "20.5 s · Altura = diámetro (h = 2r)",
             visualFocus: "Minimiza A(r) = 2πr² + 2V/r con V fijo.",
             mp4Url: "/motor-assets/videos/DOM20-1230-TIKTOK-LATA-CILINDRO.mp4?v=202612141210",
             mp4Label: "DOM20-1230-TIKTOK-LATA-CILINDRO.mp4",
