@@ -1,122 +1,166 @@
 {
-  "syncedAt": "2026-12-14T12:17:00-03:00",
-  "syncSource": "semana-14-20-dic-completa",
+  "syncedAt": "2026-12-15T11:18:01-03:00",
+  "syncSource": "semana-funciones-plan",
   "semana": {
     "ancla": "2026-12-14",
-    "hoy": "2026-12-14",
+    "hoy": "2026-12-15",
     "dias": {
-      "lun30": {
+      "lun14": {
         "iso": "2026-12-14",
-        "folder": "Lunes 14-12"
+        "folder": "LUNES"
       },
-      "mar01": {
+      "mar15": {
         "iso": "2026-12-15",
-        "folder": "Martes 15-12"
+        "folder": "MARTES"
       },
-      "mie02": {
+      "mie16": {
         "iso": "2026-12-16",
-        "folder": "Miercoles 16-12"
+        "folder": "MIERCOLES"
       },
-      "jue03": {
+      "jue17": {
         "iso": "2026-12-17",
-        "folder": "Jueves 17-12"
+        "folder": "JUEVES"
       },
-      "vie04": {
+      "vie18": {
         "iso": "2026-12-18",
-        "folder": "Viernes 18-12"
+        "folder": "VIERNES"
       },
-      "sab05": {
+      "sab19": {
         "iso": "2026-12-19",
-        "folder": "Sabado 19-12"
+        "folder": "SABADO"
       },
-      "dom06": {
+      "dom20": {
         "iso": "2026-12-20",
-        "folder": "Domingo 20-12"
+        "folder": "DOMINGO"
       }
     }
   },
-  "registroEntries": 0,
+  "registroEntries": 8,
   "completedBaseline": {
-    "lun30": {},
-    "mar01": {},
-    "mie02": {},
-    "jue03": {},
-    "vie04": {},
-    "sab05": {},
-    "dom06": {}
+    "lun14": {},
+    "mar15": {},
+    "mie16": {},
+    "jue17": {},
+    "vie18": {},
+    "sab19": {},
+    "dom20": {}
   },
   "prunedPastVideos": [
     "DOMINGO-1230-video-5-trampas-demre.mp4",
     "DOMINGO-1730-video-ingenieria-de-tiempos.mp4",
     "DOMINGO-2115-noche09-ritual-confianza.mp4",
-    "DOMINGO-2359-motivacional-paes.mp4"
+    "DOMINGO-2359-motivacional-paes.mp4",
+    "COMODIN-ig-hooke.mp4",
+    "COMODIN-tiktok-hooke.mp4",
+    "DOM13-1300-IG-CHECKLIST.mp4",
+    "DOM13-1300-TIKTOK-CHECKLIST.mp4",
+    "DOM13-2100-IG-RENDIMIENTOS.mp4",
+    "DOM13-2100-TIKTOK-RENDIMIENTOS.mp4",
+    "JUEVES-1300-ig-paridad.mp4",
+    "JUEVES-1300-tiktok-paridad.mp4",
+    "JUEVES-2100-ig-angulo.mp4",
+    "JUEVES-2100-tiktok-angulo.mp4",
+    "LUNES-1300-ig-dominio-real.mp4",
+    "LUNES-1300-tiktok-dominio-real.mp4",
+    "LUNES-2100-ig-dividir-por-cero.mp4",
+    "LUNES-2100-tiktok-dividir-por-cero.mp4",
+    "MARTES-2100-ig-punto-equilibrio.mp4",
+    "MARTES-2100-tiktok-punto-equilibrio.mp4",
+    "MIERCOLES-1300-ig-mito-recorrido.mp4",
+    "MIERCOLES-1300-tiktok-recorrido.mp4",
+    "MIERCOLES-2100-ig-inyectividad.mp4",
+    "MIERCOLES-2100-tiktok-inyectividad.mp4",
+    "NOCTURNO-01-elevado-a-cero.mp4",
+    "NOCTURNO-02-exponente-negativo.mp4",
+    "PAREJA3-IG-MITO-CAIDA.mp4",
+    "PAREJA3-TIKTOK-CARRERA-AB.mp4",
+    "PAREJA4-INSTAGRAM-CATETO.mp4",
+    "PAREJA4-TIKTOK-CATETO.mp4",
+    "PAREJA5-IG-DIVIDIR-POR-CERO.mp4",
+    "PAREJA5-TIKTOK-SABIAS-QUE.mp4",
+    "PAREJA5R-IG-CONTINUIDAD.mp4",
+    "PAREJA5R-TIKTOK-CONTINUIDAD.mp4",
+    "PAREJA6-IG-NADIE-TE-ENSENO.mp4",
+    "PAREJA6-TIKTOK-ZOOM.mp4",
+    "PAREJA7-IG-MITO-PARIDAD.mp4",
+    "PAREJA7-TIKTOK-PARIDAD.mp4",
+    "PAREJA8-IG-SIGNO.mp4",
+    "PAREJA8-TIKTOK-SIGNO.mp4",
+    "SAB12-1300-IG-LOGARITMO.mp4",
+    "SAB12-1300-TIKTOK-LOGARITMO.mp4",
+    "SAB12-2100-IG-RICHTER.mp4",
+    "SAB12-2100-TIKTOK-RICHTER.mp4",
+    "VIE11-1300-IG-MONOTONIA.mp4",
+    "VIE11-1300-TIKTOK-MONOTONIA.mp4",
+    "VIE11-2100-IG-CURVA-S.mp4",
+    "VIE11-2100-TIKTOK-CURVA-S.mp4"
   ],
   "activeVideoCount": 28,
-  "activeVideoSizeMb": 99,
+  "activeVideoSizeMb": 98.8,
   "referenciadosFaltantes": [],
   "weekendReadiness": [
     {
       "iso": "2026-12-14",
-      "dayKey": "lun30",
+      "dayKey": "lun14",
       "label": "Lunes 14",
-      "status": "calibrado",
-      "summary": "12:30 Errores derivar · 18:30/21:00 Reto 35²",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Lunes 14-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-15",
-      "dayKey": "mar01",
+      "dayKey": "mar15",
       "label": "Martes 15",
-      "status": "calibrado",
-      "summary": "12:30 Mito √(x²) · 18:30/21:00 Ángulo 45°",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Martes 15-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-16",
-      "dayKey": "mie02",
+      "dayKey": "mie16",
       "label": "Miércoles 16",
-      "status": "calibrado",
-      "summary": "12:30 Límites ∞ · 18:30/21:00 Plano inclinado",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Miercoles 16-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-17",
-      "dayKey": "jue03",
+      "dayKey": "jue17",
       "label": "Jueves 17",
-      "status": "calibrado",
-      "summary": "12:30 Errores álgebra · 18:30/21:00 Hervidor Chile",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Jueves 17-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-18",
-      "dayKey": "vie04",
+      "dayKey": "vie18",
       "label": "Viernes 18",
-      "status": "calibrado",
-      "summary": "12:30 Reto ±20% · 18:30/21:00 Círculo de Mohr",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Viernes 18-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-19",
-      "dayKey": "sab05",
+      "dayKey": "sab19",
       "label": "Sábado 19",
-      "status": "calibrado",
-      "summary": "12:30 Vectores 3+4 · 18:30/21:00 Curva 1.05^t",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Sabado 19-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
       "iso": "2026-12-20",
-      "dayKey": "dom06",
+      "dayKey": "dom20",
       "label": "Domingo 20",
-      "status": "calibrado",
-      "summary": "12:30 Lata h=2r · 18:30/21:00 Errores matrices",
-      "assetCount": 8,
-      "notes": "4 MP4 + 4 JPG en Publicar/Domingo 20-12"
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
     }
   ]
 }
