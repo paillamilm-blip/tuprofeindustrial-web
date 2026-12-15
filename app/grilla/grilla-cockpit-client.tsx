@@ -60,6 +60,7 @@ import {
   publicacionesPorQcKey,
 } from "@/lib/grilla-cola-revision";
 import { lockGrillaAction, openInFinderAction } from "./actions";
+import { descargarArchivo, nombreDeDescarga, urlConToken } from "@/lib/descarga-asset";
 
 const PUBLICACIONES_PAREJA = publicacionesPorQcKey();
 
@@ -376,11 +377,7 @@ export function GrillaCockpitClient({
   mediaToken = "",
   serverTimeKey,
 }: GrillaCockpitClientProps) {
-  const assetUrl = (u?: string): string | undefined => {
-    if (!u || !mediaToken || !u.startsWith("/motor-assets/")) return u;
-    const sep = u.includes("?") ? "&" : "?";
-    return `${u}${sep}token=${encodeURIComponent(mediaToken)}`;
-  };
+  const assetUrl = (u?: string): string | undefined => (u ? urlConToken(u, mediaToken) : undefined);
   // La semana se lee de DAYS_DATA: cada día ya trae su fecha, así que escribir una semana nueva
   // mueve solo el ancla de "hoy", el rango de la cabecera y la carpeta de Publicar/.
   const dias = useMemo(() => diasDeSemana(daysData), [daysData]);
@@ -614,6 +611,17 @@ export function GrillaCockpitClient({
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 2200);
+  };
+
+  const handleDescargar = async (url?: string) => {
+    if (!url) return;
+    try {
+      await descargarArchivo(url, mediaToken);
+      showToast(`⬇️ ${nombreDeDescarga(url)} descargado`);
+    } catch (error) {
+      const motivo = error instanceof Error ? error.message : "error desconocido";
+      showToast(`⚠️ No se pudo descargar (${motivo})`);
+    }
   };
 
   // Auto-sync desde #s=
@@ -2368,47 +2376,47 @@ export function GrillaCockpitClient({
 
                     <div className="flex items-center gap-1 shrink-0">
                       {dual?.ig.mp4Url && (
-                        <a
-                          href={dual.ig.mp4Url}
-                          download
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDescargar(dual?.ig.mp4Url);
+                          }}
                           className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-slate-900 text-cyan-300 font-mono text-[9px] font-black flex items-center gap-0.5 shadow-2xs"
                           title="Descargar MP4 Instagram (Consola)"
                         >
                           <Download className="w-2.5 h-2.5" /> MP4 IG
-                        </a>
+                        </button>
                       )}
                       {dual?.tiktok.mp4Url && (
-                        <a
-                          href={dual.tiktok.mp4Url}
-                          download
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDescargar(dual?.tiktok.mp4Url);
+                          }}
                           className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-black flex items-center gap-0.5 shadow-2xs"
                           title="Descargar MP4 TikTok (Blanco Limpio)"
                         >
                           <Download className="w-2.5 h-2.5" /> MP4 TT
-                        </a>
+                        </button>
                       )}
                       {!dual && block.mainAction.videoDownloadUrl && (
-                        <a
-                          href={block.mainAction.videoDownloadUrl}
-                          download
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDescargar(block.mainAction.videoDownloadUrl);
+                          }}
                           className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-slate-900 text-white font-mono text-[9px] font-black flex items-center gap-0.5 shadow-2xs hover:bg-slate-800 active:scale-95"
                           title="Descargar Video MP4 vertical"
                         >
                           <Download className="w-2.5 h-2.5" /> MP4
-                        </a>
+                        </button>
                       )}
                       {block.mainAction.assetPreview && (
                         <a
-                          href={block.mainAction.assetPreview.downloadUrl}
+                          href={assetUrl(block.mainAction.assetPreview.downloadUrl)}
                           download={block.mainAction.assetPreview.name}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -2421,7 +2429,7 @@ export function GrillaCockpitClient({
                       )}
                       {block.carousel?.sheetUrl && (
                         <a
-                          href={block.carousel.sheetUrl}
+                          href={assetUrl(block.carousel.sheetUrl)}
                           download
                           target="_blank"
                           rel="noopener noreferrer"
@@ -2434,7 +2442,7 @@ export function GrillaCockpitClient({
                       )}
                       {block.stories.length > 0 && block.stories[0]?.url && (
                         <a
-                          href={block.stories[0].url}
+                          href={assetUrl(block.stories[0].url)}
                           download={block.stories[0].downloadName}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -2472,15 +2480,13 @@ export function GrillaCockpitClient({
                               action: (
                                 <div className="flex items-center gap-1 shrink-0">
                                   {dual.ig.mp4Url && (
-                                    <a
-                                      href={dual.ig.mp4Url}
-                                      download
-                                      target="_blank"
-                                      rel="noopener noreferrer"
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(dual.ig.mp4Url)}
                                       className="px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 font-mono text-[9px] font-black flex items-center gap-0.5"
                                     >
                                       <Download className="w-2.5 h-2.5" /> MP4 IG
-                                    </a>
+                                    </button>
                                   )}
                                   <a
                                     href="https://www.instagram.com/create/select/"
@@ -2512,15 +2518,13 @@ export function GrillaCockpitClient({
                               action: (
                                 <div className="flex items-center gap-1 shrink-0">
                                   {dual.tiktok.mp4Url && (
-                                    <a
-                                      href={dual.tiktok.mp4Url}
-                                      download
-                                      target="_blank"
-                                      rel="noopener noreferrer"
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(dual.tiktok.mp4Url)}
                                       className="px-1.5 py-0.5 rounded bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-black flex items-center gap-0.5"
                                     >
                                       <Download className="w-2.5 h-2.5" /> MP4 TT
-                                    </a>
+                                    </button>
                                   )}
                                   <a
                                     href="https://www.tiktok.com/upload"
@@ -2545,15 +2549,13 @@ export function GrillaCockpitClient({
                               action: (
                                 <div className="flex items-center gap-1 shrink-0">
                                   {block.mainAction.videoDownloadUrl && (
-                                    <a
-                                      href={block.mainAction.videoDownloadUrl}
-                                      download
-                                      target="_blank"
-                                      rel="noopener noreferrer"
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(block.mainAction.videoDownloadUrl)}
                                       className="px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9.5px] font-black flex items-center gap-0.5 shadow-xs"
                                     >
                                       <Download className="w-2.5 h-2.5" /> MP4
-                                    </a>
+                                    </button>
                                   )}
                                 </div>
                               ),
@@ -2569,7 +2571,7 @@ export function GrillaCockpitClient({
                               isDone: !!completedMap[`${block.id}_cover`],
                               action: (
                                 <a
-                                  href={block.mainAction.assetPreview.downloadUrl}
+                                  href={assetUrl(block.mainAction.assetPreview.downloadUrl)}
                                   download={block.mainAction.assetPreview.name}
                                   target="_blank"
                                   rel="noopener noreferrer"
@@ -2593,7 +2595,7 @@ export function GrillaCockpitClient({
                                 <div className="flex items-center gap-1 shrink-0">
                                   {block.carousel.sheetUrl && (
                                     <a
-                                      href={block.carousel.sheetUrl}
+                                      href={assetUrl(block.carousel.sheetUrl)}
                                       download
                                       target="_blank"
                                       rel="noopener noreferrer"
@@ -2636,7 +2638,7 @@ export function GrillaCockpitClient({
                               action: (
                                 <div className="flex items-center gap-1 shrink-0">
                                   <a
-                                    href={block.stories[0]?.url}
+                                    href={assetUrl(block.stories[0]?.url)}
                                     download={block.stories[0]?.downloadName}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -2795,13 +2797,13 @@ export function GrillaCockpitClient({
                                     >
                                       <span>📂 Finder</span>
                                     </button>
-                                    <a
-                                      href={dual.ig.mp4Url}
-                                      download
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(dual.ig?.mp4Url)}
                                       className="py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
                                     >
                                       <Download className="w-3 h-3" /> MP4
-                                    </a>
+                                    </button>
                                   </div>
                                 )}
 
@@ -2905,13 +2907,13 @@ export function GrillaCockpitClient({
                                     >
                                       <span>📂 Finder</span>
                                     </button>
-                                    <a
-                                      href={dual.tiktok.mp4Url}
-                                      download
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(dual.tiktok?.mp4Url)}
                                       className="py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
                                     >
                                       <Download className="w-3 h-3" /> MP4
-                                    </a>
+                                    </button>
                                   </div>
                                 )}
 
@@ -3031,7 +3033,7 @@ export function GrillaCockpitClient({
                           )}
                           {block.mainAction.assetPreview && (
                             <a
-                              href={block.mainAction.assetPreview.downloadUrl}
+                              href={assetUrl(block.mainAction.assetPreview.downloadUrl)}
                               download={block.mainAction.assetPreview.name}
                               className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-black text-[10px] flex items-center gap-1"
                             >
@@ -3040,7 +3042,7 @@ export function GrillaCockpitClient({
                           )}
                           {block.carousel?.sheetUrl && (
                             <a
-                              href={block.carousel.sheetUrl}
+                              href={assetUrl(block.carousel.sheetUrl)}
                               download
                               className="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-black text-[10px] flex items-center gap-1"
                             >
@@ -3050,7 +3052,7 @@ export function GrillaCockpitClient({
                           {block.stories.map((st, idx) => (
                             <a
                               key={st.id}
-                              href={st.url}
+                              href={assetUrl(st.url)}
                               download={st.downloadName}
                               className="px-2.5 py-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-900 font-black text-[10px] flex items-center gap-1"
                             >
@@ -3666,14 +3668,14 @@ export function GrillaCockpitClient({
 
                           {/* Acciones rápidas + Asignación de Inventario */}
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <a
-                              href={assetUrl(item.mp4Url)}
-                              download
+                            <button
+                              type="button"
+                              onClick={() => void handleDescargar(item.mp4Url)}
                               className="cursor-pointer touch-manipulation px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center gap-1"
                             >
                               <Download className="w-3 h-3" />
                               <span>MP4</span>
-                            </a>
+                            </button>
                             {item.copyText && (
                               <button
                                 type="button"
@@ -4097,15 +4099,13 @@ export function GrillaCockpitClient({
                     </div>
                   </div>
                   {inspectedBlock.mainAction.videoDownloadUrl && (
-                    <a
-                      href={inspectedBlock.mainAction.videoDownloadUrl}
-                      download
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => void handleDescargar(inspectedBlock.mainAction.videoDownloadUrl)}
                       className="cursor-pointer touch-manipulation min-h-[34px] px-3 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs rounded-xl flex items-center gap-1 shadow-xs shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" /> Bajar MP4
-                    </a>
+                    </button>
                   )}
                 </div>
 
@@ -4144,7 +4144,7 @@ export function GrillaCockpitClient({
                       1080×1920 px · Calibrada para Reels y TikTok
                     </div>
                     <a
-                      href={inspectedBlock.mainAction.assetPreview.downloadUrl}
+                      href={assetUrl(inspectedBlock.mainAction.assetPreview.downloadUrl)}
                       download={inspectedBlock.mainAction.assetPreview.name}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -4171,7 +4171,7 @@ export function GrillaCockpitClient({
                     </div>
                     {inspectedBlock.carousel.sheetUrl && (
                       <a
-                        href={inspectedBlock.carousel.sheetUrl}
+                        href={assetUrl(inspectedBlock.carousel.sheetUrl)}
                         download
                         target="_blank"
                         rel="noopener noreferrer"
@@ -4204,7 +4204,7 @@ export function GrillaCockpitClient({
                             {sl.num}. {sl.name}
                           </div>
                           <a
-                            href={slideUrl}
+                            href={assetUrl(slideUrl)}
                             download={sl.file}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -4241,7 +4241,7 @@ export function GrillaCockpitClient({
                           {st.title}
                         </div>
                         <a
-                          href={st.url}
+                          href={assetUrl(st.url)}
                           download={st.downloadName}
                           target="_blank"
                           rel="noopener noreferrer"
