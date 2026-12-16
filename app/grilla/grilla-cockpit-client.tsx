@@ -233,9 +233,22 @@ export interface VideoBlock {
 }
 
 export const getSubproductExactTimes = (slot: string) => {
-  if (slot === "13:00" || slot === "12:30") {
+  if (slot === "12:30") {
+    return {
+      video: "12:30",
+      tiktokVideo: "12:30",
+      cover: "12:30",
+      carousel: "12:40",
+      stories: "12:45",
+      copy: "12:30",
+      comment: "12:35",
+      wa: "12:55",
+    };
+  }
+  if (slot === "13:00") {
     return {
       video: "13:00",
+      tiktokVideo: "13:00",
       cover: "13:00",
       carousel: "13:15",
       stories: "13:20",
@@ -246,6 +259,7 @@ export const getSubproductExactTimes = (slot: string) => {
   }
   return {
     video: "21:00",
+    tiktokVideo: "18:30",
     cover: "21:00",
     carousel: "21:10",
     stories: "21:15",
@@ -561,7 +575,7 @@ export function GrillaCockpitClient({
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           navigator.serviceWorker.controller.postMessage({
             type: "SCHEDULE_NOTIFICATION",
-            title: "⏰ Turno 13:00 listo para publicar",
+            title: "⏰ Turno 12:30 listo para publicar",
             body: "Revisa la grilla móvil para copiar el texto y subir tu video de Funciones.",
             delayMs: 1000,
           });
@@ -1348,12 +1362,17 @@ export function GrillaCockpitClient({
     const videoActions = dayTasks.filter((a) => a.category === "video");
 
     return videoActions.map((vAction) => {
-      const timeSlot = vAction.time.startsWith("21") || vAction.time.startsWith("20") ? "21:00" : "13:00";
+      const timeSlot =
+        vAction.time.startsWith("21") || vAction.time.startsWith("20")
+          ? "21:00"
+          : vAction.time.startsWith("12:30")
+            ? "12:30"
+            : "13:00";
       const slotCode = timeSlot.replace(":", "");
 
       const associated = dayTasks.filter((a) => {
         if (a.id === vAction.id || a.category === "video") return false;
-        if (timeSlot === "13:00") return a.minutesFromMidnight < 19 * 60;
+        if (timeSlot === "12:30" || timeSlot === "13:00") return a.minutesFromMidnight < 19 * 60;
         return a.minutesFromMidnight >= 19 * 60;
       });
 
@@ -2524,8 +2543,8 @@ export function GrillaCockpitClient({
                             },
                             {
                               id: `${block.id}_tt`,
-                              time: times.video,
-                              name: "1B. Video TikTok (Blanco Limpio 0,5s)",
+                              time: times.tiktokVideo,
+                              name: `1B. Video TikTok (${times.tiktokVideo} · Blanco Limpio)`,
                               detail: `${dual.tiktok.theme} · ${dual.tiktok.durationTarget}`,
                               isDone: isTtDone,
                               action: (
@@ -3749,8 +3768,8 @@ export function GrillaCockpitClient({
                               >
                                 <option value="">Asignar turno...</option>
                                 {dayKeys.flatMap((dk) => [
-                                  <option key={`${dk}|13:00`} value={`${dk}|13:00`}>
-                                    {daysData[dk].shortLabel} · 13:00
+                                  <option key={`${dk}|12:30`} value={`${dk}|12:30`}>
+                                    {daysData[dk].shortLabel} · 12:30
                                   </option>,
                                   <option key={`${dk}|21:00`} value={`${dk}|21:00`}>
                                     {daysData[dk].shortLabel} · 21:00
