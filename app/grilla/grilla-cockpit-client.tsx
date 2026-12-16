@@ -520,6 +520,7 @@ export function GrillaCockpitClient({
     return "diario";
   });
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
+  const [weeklyFilter, setWeeklyFilter] = useState<"all" | "hoy" | "pendientes" | "ig" | "tiktok">("all");
   const [selectedParejaNum, setSelectedParejaNum] = useState<number | null>(null);
   const [inspectBlockId, setInspectBlockId] = useState<string | null>(null);
   const [showQuotesModal, setShowQuotesModal] = useState(false);
@@ -683,23 +684,32 @@ export function GrillaCockpitClient({
     }
   }, [syncedData.syncedAt, syncedData.completedBaseline]);
 
-  const toggleTask = (taskId: string) => {
-    const nextState = !completedMap[taskId];
-    const nextMap: Record<string, boolean> = { ...completedMap, [taskId]: nextState };
+  const toggleTask = (taskId: string, targetDay: DayKey = selectedDay) => {
+    let baseMap = completedMap;
+    if (targetDay !== selectedDay) {
+      try {
+        const base = JSON.stringify(syncedData.completedBaseline[targetDay] ?? {});
+        baseMap = JSON.parse(getDayStorageSnapshot(targetDay, base)) as Record<string, boolean>;
+      } catch {
+        baseMap = {};
+      }
+    }
+    const nextState = !baseMap[taskId];
+    const nextMap: Record<string, boolean> = { ...baseMap, [taskId]: nextState };
 
     // Sincronización dual: si se marca/desmarca _ig o _tt, actualiza el bloque maestro si ambos están listos
     if (taskId.endsWith("_ig") || taskId.endsWith("_tt")) {
       const baseId = taskId.slice(0, -3);
       nextMap[baseId] = Boolean(nextMap[`${baseId}_ig`] && nextMap[`${baseId}_tt`]);
-    } else if (dayTasks.some((a) => a.id === taskId && a.dual)) {
+    } else if (targetDay === selectedDay && dayTasks.some((a) => a.id === taskId && a.dual)) {
       nextMap[`${taskId}_ig`] = nextState;
       nextMap[`${taskId}_tt`] = nextState;
     }
 
     try {
-      localStorage.setItem(`tpi_tracking_${selectedDay}`, JSON.stringify(nextMap));
+      localStorage.setItem(`tpi_tracking_${targetDay}`, JSON.stringify(nextMap));
       window.dispatchEvent(new Event("tpi-tracking-update"));
-      syncStateToLocalBridge({ completedByDay: { [selectedDay]: nextMap } });
+      syncStateToLocalBridge({ completedByDay: { [targetDay]: nextMap } });
       showToast(nextState ? "🟢 Marcado como LISTO" : "↺ Devuelto a pendiente");
     } catch {
       // Ignorar
@@ -3182,172 +3192,313 @@ export function GrillaCockpitClient({
                   /comenta|guarda|escr[ií]b|dm|sígu|sigu|whatsapp|revisa|link/i.test(l)
                 ) ||
                 (lineas.length > 1 ? lineas[lineas.length - 1] : "Pendiente agregar CTA en copy");
-              return { gancho, cta };
+              return { gancho, cta, copyText: raw, actionId: ref.match(/^accion:([^#]+)#/)?.[1] ?? "" };
             };
+
+            const completedByDayMap = Object.fromEntries(
+              dias.map((d) => {
+                const dk = d.key as DayKey;
+                if (dk === selectedDay) return [dk, completedMap];
+                try {
+                  const base = JSON.stringify(syncedData.completedBaseline[dk] ?? {});
+                  return [dk, JSON.parse(getDayStorageSnapshot(dk, base)) as Record<string, boolean>];
+                } catch {
+                  return [dk, {} as Record<string, boolean>];
+                }
+              })
+            ) as Record<string, Record<string, boolean>>;
 
             const listaVideos = bloquesParejas.flatMap((b) =>
               b.tarjetas.map((t) => {
-                const { gancho, cta } = resolverGanchoYCta(t.ref, t.redKey);
+                const { gancho, cta, copyText, actionId } = resolverGanchoYCta(t.ref, t.redKey);
+                const hora = t.redKey === "ig" ? b.horaIg : b.horaTt;
+                const doneKey = actionId ? `${actionId}_${t.redKey === "ig" ? "ig" : "tt"}` : "";
+                const dayMatch = dias.find((d) => d.isoDate === b.isoFecha);
+                const dayKey = (dayMatch?.key ?? null) as DayKey | null;
+                const subido = Boolean(
+                  doneKey && (dayKey ? completedByDayMap[dayKey]?.[doneKey] : completedMap[doneKey])
+                );
+                const aprobado = parejaRevisada(t.qcKey);
                 return {
                   bloque: b,
                   tarjeta: t,
-                  hora: t.redKey === "ig" ? b.horaIg : b.horaTt,
+                  dayKey,
+                  hora,
+                  doneKey,
+                  subido,
+                  aprobado,
                   moldeLabel: MOLDE_ETIQUETA[b.molde] ?? b.molde,
                   gancho,
                   cta,
+                  copyText,
                 };
               })
             );
 
-            const pct = bloquesParejas.length
-              ? Math.round((parejasRevisadas / bloquesParejas.length) * 100)
-              : 0;
+            const totalVideos = listaVideos.length;
+            const totalSubidos = listaVideos.filter((v) => v.subido).length;
+            const totalAprobados = listaVideos.filter((v) => v.aprobado).length;
+            const pctSubidos = totalVideos ? Math.round((totalSubidos / totalVideos) * 100) : 0;
+            const pctAprobados = totalVideos ? Math.round((totalAprobados / totalVideos) * 100) : 0;
+
+            const filtrados = listaVideos.filter((v) => {
+              if (weeklyFilter === "hoy") return v.bloque.isoFecha === santiagoNow.isoDate;
+              if (weeklyFilter === "pendientes") return !v.subido;
+              if (weeklyFilter === "ig") return v.tarjeta.redKey === "ig";
+              if (weeklyFilter === "tiktok") return v.tarjeta.redKey === "tiktok";
+              return true;
+            });
+
+            // Agrupar cronológicamente por día y ordenar por hora (12:30 -> 18:30 -> 21:00)
+            const gruposPorDia: Array<{
+              isoFecha: string;
+              dia: string;
+              dayKey: DayKey | null;
+              items: typeof filtrados;
+            }> = [];
+            for (const item of filtrados) {
+              let g = gruposPorDia.find((x) => x.isoFecha === item.bloque.isoFecha);
+              if (!g) {
+                g = {
+                  isoFecha: item.bloque.isoFecha,
+                  dia: item.bloque.dia,
+                  dayKey: item.dayKey,
+                  items: [],
+                };
+                gruposPorDia.push(g);
+              }
+              g.items.push(item);
+            }
+            for (const g of gruposPorDia) {
+              g.items.sort((a, b) => a.hora.localeCompare(b.hora));
+            }
+
+            const filtros: Array<{ key: typeof weeklyFilter; label: string; count: number }> = [
+              { key: "all", label: "Todos", count: totalVideos },
+              { key: "hoy", label: "Hoy", count: listaVideos.filter((v) => v.bloque.isoFecha === santiagoNow.isoDate).length },
+              { key: "pendientes", label: "Por subir", count: totalVideos - totalSubidos },
+              { key: "ig", label: "IG", count: listaVideos.filter((v) => v.tarjeta.redKey === "ig").length },
+              { key: "tiktok", label: "TikTok", count: listaVideos.filter((v) => v.tarjeta.redKey === "tiktok").length },
+            ];
 
             return (
               <>
-                {/* 1. Barra fija Sprint Agile-SMART */}
+                {/* 1. Resumen semanal conectado al Plan Diario (Aprobados + Subidos) */}
                 <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-2.5 py-2 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black text-blue-950 truncate">
-                      🎯 Sprint ({rangoLargo(dias)}): 2/día 4 redes → 15 DMs → 2 alumnos
+                      🎯 Semana ({rangoLargo(dias)})
                     </span>
-                    <span className="shrink-0 text-[10.5px] font-mono font-black text-emerald-700">
-                      {parejasRevisadas}/{bloquesParejas.length}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-blue-100 overflow-hidden">
-                    <div
-                      className="h-full bg-emerald-500 transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  <details className="text-[9.5px] text-slate-700 leading-snug">
-                    <summary className="cursor-pointer font-bold text-blue-700 select-none">
-                      Objetivo de la semana (Agile–SMART)
-                    </summary>
-                    <div className="mt-1 pt-1 border-t border-blue-200/70">
-                      {OBJETIVO_SEMANA} · 2 videos/día en IG, TikTok, YT Shorts y FB + 1 Story
-                      diaria para lograr ≥15 DMs/WhatsApp y 2 alumnos cerrados.
+                    <div className="flex items-center gap-2 shrink-0 text-[10px] font-mono font-black">
+                      <span className="text-blue-800">✅ {totalAprobados}/{totalVideos} pasa</span>
+                      <span className="text-emerald-700">🟢 {totalSubidos}/{totalVideos} subidos</span>
                     </div>
-                  </details>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <div className="h-1.5 rounded-full bg-blue-100 overflow-hidden" title="Videos aprobados (Pasa)">
+                      <div className="h-full bg-blue-600 transition-all" style={{ width: `${pctAprobados}%` }} />
+                    </div>
+                    <div className="h-1.5 rounded-full bg-emerald-100 overflow-hidden" title="Videos publicados en redes">
+                      <div className="h-full bg-emerald-500 transition-all" style={{ width: `${pctSubidos}%` }} />
+                    </div>
+                  </div>
                 </div>
 
-                {/* 2. Listado completo de todos los videos asignados */}
-                <div className="space-y-1.5">
-                  {listaVideos.map(({ bloque, tarjeta, hora, moldeLabel, gancho, cta }) => {
-                    const isHoy = bloque.isoFecha === santiagoNow.isoDate;
-                    const ok = parejaRevisada(tarjeta.qcKey);
-                    const redBadge =
-                      tarjeta.red === "Instagram" ? "📸 IG · YT · FB" : "🎵 TikTok";
+                {/* 2. Filtros rápidos */}
+                <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+                  {filtros.map((f) => (
+                    <button
+                      key={f.key}
+                      type="button"
+                      onClick={() => setWeeklyFilter(f.key)}
+                      className={`cursor-pointer touch-manipulation shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black border transition ${
+                        weeklyFilter === f.key
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                      }`}
+                    >
+                      {f.label} ({f.count})
+                    </button>
+                  ))}
+                </div>
+
+                {/* 3. Tablero semanal agrupado por día con salto directo a Operación del Día */}
+                <div className="space-y-3">
+                  {gruposPorDia.length === 0 && (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-center text-xs font-bold text-emerald-800">
+                      🎉 No hay videos pendientes en este filtro.
+                    </div>
+                  )}
+                  {gruposPorDia.map((grupo) => {
+                    const isHoy = grupo.isoFecha === santiagoNow.isoDate;
+                    const diaSubidos = grupo.items.filter((x) => x.subido).length;
                     return (
                       <div
-                        key={`list-${tarjeta.qcKey}`}
-                        className={`rounded-xl border p-2.5 space-y-1.5 shadow-2xs ${
-                          isHoy
-                            ? "border-blue-400 bg-blue-50/40"
-                            : ok
-                              ? "border-emerald-300 bg-white"
-                              : "border-slate-200 bg-white"
+                        key={grupo.isoFecha}
+                        className={`rounded-xl border overflow-hidden ${
+                          isHoy ? "border-blue-400 bg-blue-50/30" : "border-slate-200 bg-white"
                         }`}
                       >
-                        {/* Línea 1: Día + Hora + Molde + Nombre + Estado */}
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
-                              <span
-                                className={`font-black px-1.5 py-0.5 rounded ${
-                                  isHoy
-                                    ? "bg-blue-600 text-white"
-                                    : "bg-slate-900 text-white"
-                                }`}
-                              >
-                                {isHoy ? `HOY · ${bloque.dia.split(" ")[0]}` : bloque.dia} · {hora}
-                              </span>
-                              <span className="font-black px-1.5 py-0.5 rounded bg-violet-100 text-violet-900 uppercase">
-                                {moldeLabel}
-                              </span>
-                              <span className="font-bold text-slate-600">{redBadge}</span>
-                            </div>
-                            <div className="mt-1 text-xs font-black text-slate-900 leading-snug">
-                              {tarjeta.titulo}
-                            </div>
+                        {/* Cabecera del día */}
+                        <div
+                          className={`flex items-center justify-between gap-2 px-2.5 py-1.5 border-b ${
+                            isHoy ? "bg-blue-600 text-white border-blue-600" : "bg-slate-900 text-white border-slate-800"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-[11px] font-black truncate">
+                              {isHoy ? `HOY · ${grupo.dia}` : grupo.dia}
+                            </span>
+                            <span className="text-[10px] font-mono opacity-85">
+                              {diaSubidos}/{grupo.items.length} subidos
+                            </span>
                           </div>
-
-                          <button
-                            type="button"
-                            disabled={tarjeta.pendiente}
-                            onClick={() =>
-                              setVideoQcState(tarjeta.qcKey, ok ? "pending" : "approved")
-                            }
-                            className={`cursor-pointer touch-manipulation shrink-0 px-2 py-1 rounded-lg text-[10px] font-black transition active:scale-95 disabled:opacity-50 ${
-                              tarjeta.pendiente
-                                ? "bg-amber-100 text-amber-800"
-                                : ok
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-slate-100 text-slate-700 border border-slate-300"
-                            }`}
-                          >
-                            {tarjeta.pendiente ? "⏳ Sin render" : ok ? "✅ Pasa" : "Pasa"}
-                          </button>
-                        </div>
-
-                        {/* Línea 2: Tema + Estilo */}
-                        <div className="flex items-center justify-between gap-2 text-[10px] text-slate-600 font-medium">
-                          <span className="truncate">
-                            📚 <span className="font-bold text-slate-800">{bloque.materia}</span>
-                          </span>
-                          <span className="shrink-0 font-mono text-[9.5px] bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded text-slate-700">
-                            🎨 {tarjeta.theme || "por definir"}
-                          </span>
-                        </div>
-
-                        {/* Línea 3: Gancho + CTA */}
-                        <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-2 space-y-1 text-[10.5px] leading-snug">
-                          <div className="text-slate-800">
-                            <span className="font-black text-blue-800">🪝 Gancho: </span>
-                            {gancho}
-                          </div>
-                          <div className="text-slate-800">
-                            <span className="font-black text-emerald-800">📣 CTA: </span>
-                            {cta}
-                          </div>
-                        </div>
-
-                        {/* Acciones rápidas en línea */}
-                        {!tarjeta.pendiente ? (
-                          <div className="flex items-center gap-1.5 pt-0.5">
+                          {grupo.dayKey && (
                             <button
                               type="button"
-                              onClick={() =>
-                                setQuickView({
-                                  qcKey: tarjeta.qcKey,
-                                  titulo: `${bloque.dia} · ${moldeLabel} · ${tarjeta.red}`,
-                                  red: tarjeta.red,
-                                  mp4Url: tarjeta.mp4Url,
-                                  portadaUrl: tarjeta.portadaUrl,
-                                  finderPath: tarjeta.finderPath,
-                                })
-                              }
-                              className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-black"
+                              onClick={() => {
+                                setDayOverride(grupo.dayKey);
+                                setViewMode("diario");
+                              }}
+                              className="cursor-pointer touch-manipulation shrink-0 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white text-[10px] font-black"
                             >
-                              ▶ Ver video
+                              Ir al día →
                             </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleCopy(
-                                  `plan_pareja_${bloque.pareja}`,
-                                  lineaDePlan(bloque)
-                                )
-                              }
-                              className="cursor-pointer touch-manipulation px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-black"
-                            >
-                              {copiedKey === `plan_pareja_${bloque.pareja}`
-                                ? "Copiado ✓"
-                                : "Copiar pauta"}
-                            </button>
-                          </div>
-                        ) : null}
+                          )}
+                        </div>
+
+                        {/* Filas compactas del día */}
+                        <div className="divide-y divide-slate-100">
+                          {grupo.items.map(({ bloque, tarjeta, hora, doneKey, subido, aprobado, moldeLabel, gancho, cta, copyText }) => {
+                            const redBadge = tarjeta.redKey === "ig" ? "📸 IG" : "🎵 TT";
+                            return (
+                              <div key={`list-${tarjeta.qcKey}`} className="p-2.5 space-y-1.5">
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex items-center gap-1 flex-wrap text-[9.5px]">
+                                      <span className="font-mono font-black px-1.5 py-0.5 rounded bg-slate-100 text-slate-900 border border-slate-200">
+                                        {hora}
+                                      </span>
+                                      <span
+                                        className={`font-black px-1.5 py-0.5 rounded ${
+                                          tarjeta.redKey === "ig"
+                                            ? "bg-slate-900 text-cyan-300"
+                                            : "bg-slate-100 text-slate-900 border border-slate-300"
+                                        }`}
+                                      >
+                                        {redBadge}
+                                      </span>
+                                      <span className="font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-900 uppercase">
+                                        {moldeLabel}
+                                      </span>
+                                    </div>
+                                    <div className="mt-1 text-xs font-black text-slate-900 leading-snug">
+                                      {tarjeta.titulo}
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center gap-1 shrink-0">
+                                    {doneKey && (
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleTask(doneKey, grupo.dayKey ?? selectedDay)}
+                                        className={`cursor-pointer touch-manipulation px-2 py-1 rounded-lg text-[10px] font-black transition active:scale-95 ${
+                                          subido
+                                            ? "bg-emerald-600 text-white"
+                                            : "bg-slate-100 text-slate-700 border border-slate-300"
+                                        }`}
+                                        title="Marcar como subido (sincronizado con Operación del Día)"
+                                      >
+                                        {subido ? "🟢 Subido" : "Subir"}
+                                      </button>
+                                    )}
+                                    <button
+                                      type="button"
+                                      disabled={tarjeta.pendiente}
+                                      onClick={() =>
+                                        setVideoQcState(tarjeta.qcKey, aprobado ? "pending" : "approved")
+                                      }
+                                      className={`cursor-pointer touch-manipulation px-2 py-1 rounded-lg text-[10px] font-black transition active:scale-95 disabled:opacity-50 ${
+                                        tarjeta.pendiente
+                                          ? "bg-amber-100 text-amber-800"
+                                          : aprobado
+                                            ? "bg-blue-600 text-white"
+                                            : "bg-slate-100 text-slate-700 border border-slate-300"
+                                      }`}
+                                    >
+                                      {tarjeta.pendiente ? "⏳" : aprobado ? "✅ Pasa" : "Pasa"}
+                                    </button>
+                                  </div>
+                                </div>
+
+                                {/* Acciones directas en línea: Ver, MP4, Portada, Copy */}
+                                {!tarjeta.pendiente && (
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setQuickView({
+                                          qcKey: tarjeta.qcKey,
+                                          titulo: `${bloque.dia} · ${hora} · ${tarjeta.red}`,
+                                          red: tarjeta.red,
+                                          mp4Url: tarjeta.mp4Url,
+                                          portadaUrl: tarjeta.portadaUrl,
+                                          finderPath: tarjeta.finderPath,
+                                        })
+                                      }
+                                      className="cursor-pointer touch-manipulation px-2 py-1 rounded-md bg-slate-900 text-white text-[9.5px] font-black"
+                                    >
+                                      ▶ Ver
+                                    </button>
+                                    {tarjeta.mp4Url && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(tarjeta.mp4Url)}
+                                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-md bg-slate-100 border border-slate-300 text-slate-900 text-[9.5px] font-black flex items-center gap-0.5"
+                                      >
+                                        <Download className="w-2.5 h-2.5" /> MP4
+                                      </button>
+                                    )}
+                                    {tarjeta.portadaUrl && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(tarjeta.portadaUrl)}
+                                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-md bg-white border border-slate-300 text-slate-800 text-[9.5px] font-bold flex items-center gap-0.5"
+                                      >
+                                        <Download className="w-2.5 h-2.5" /> Portada
+                                      </button>
+                                    )}
+                                    {copyText && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleCopy(`sem_copy_${tarjeta.qcKey}`, copyText)}
+                                        className="cursor-pointer touch-manipulation px-2 py-1 rounded-md bg-slate-100 border border-slate-300 text-slate-800 text-[9.5px] font-bold"
+                                      >
+                                        {copiedKey === `sem_copy_${tarjeta.qcKey}` ? "Copy ✓" : "📋 Copy"}
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+
+                                <details className="text-[10px] text-slate-600">
+                                  <summary className="cursor-pointer font-bold text-slate-500 select-none">
+                                    Ver gancho y CTA · 🎨 {tarjeta.theme || "por definir"}
+                                  </summary>
+                                  <div className="mt-1 rounded-lg bg-slate-50 border border-slate-200/80 p-2 space-y-1 text-[10px] leading-snug">
+                                    <div className="text-slate-800">
+                                      <span className="font-black text-blue-800">🪝 Gancho: </span>
+                                      {gancho}
+                                    </div>
+                                    <div className="text-slate-800">
+                                      <span className="font-black text-emerald-800">📣 CTA: </span>
+                                      {cta}
+                                    </div>
+                                  </div>
+                                </details>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     );
                   })}
