@@ -2422,10 +2422,23 @@ export function GrillaCockpitClient({
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-white border border-slate-300 text-slate-800 font-mono text-[9px] font-bold flex items-center gap-0.5 shadow-2xs hover:bg-slate-50 active:scale-95"
-                          title="Descargar Portada HD"
+                          title="Descargar Portada HD (IG)"
                         >
-                          <Download className="w-2.5 h-2.5" /> Portada
+                          <Download className="w-2.5 h-2.5" /> {dual?.tiktok.coverUrl ? "Portada IG" : "Portada"}
                         </a>
+                      )}
+                      {dual?.tiktok.coverUrl && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDescargar(dual?.tiktok.coverUrl);
+                          }}
+                          className="cursor-pointer touch-manipulation px-1.5 py-0.5 rounded-md bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-bold flex items-center gap-0.5 shadow-2xs hover:bg-slate-50 active:scale-95"
+                          title="Descargar Portada TikTok"
+                        >
+                          <Download className="w-2.5 h-2.5" /> Portada TT
+                        </button>
                       )}
                       {block.carousel?.sheetUrl && (
                         <a
@@ -2524,6 +2537,16 @@ export function GrillaCockpitClient({
                                       className="px-1.5 py-0.5 rounded bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-black flex items-center gap-0.5"
                                     >
                                       <Download className="w-2.5 h-2.5" /> MP4 TT
+                                    </button>
+                                  )}
+                                  {dual.tiktok.coverUrl && (
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleDescargar(dual.tiktok.coverUrl)}
+                                      className="px-1.5 py-0.5 rounded bg-white border border-slate-400 text-slate-900 font-mono text-[9px] font-bold flex items-center gap-0.5"
+                                      title="Descargar Portada TikTok"
+                                    >
+                                      <Download className="w-2.5 h-2.5" /> Portada TT
                                     </button>
                                   )}
                                   <a
@@ -2784,8 +2807,8 @@ export function GrillaCockpitClient({
                               </div>
 
                               <div className="space-y-1.5 pt-1 border-t border-slate-800">
-                                {dual.ig.mp4Url && (
-                                  <div className="grid grid-cols-2 gap-1">
+                                {(dual.ig.mp4Url || dual.ig.coverUrl) && (
+                                  <div className={`grid ${dual.ig.coverUrl ? "grid-cols-3" : "grid-cols-2"} gap-1`}>
                                     <button
                                       type="button"
                                       onClick={() =>
@@ -2797,13 +2820,25 @@ export function GrillaCockpitClient({
                                     >
                                       <span>📂 Finder</span>
                                     </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => void handleDescargar(dual.ig?.mp4Url)}
-                                      className="py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
-                                    >
-                                      <Download className="w-3 h-3" /> MP4
-                                    </button>
+                                    {dual.ig.mp4Url && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(dual.ig?.mp4Url)}
+                                        className="py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-[10px] flex items-center justify-center gap-1"
+                                      >
+                                        <Download className="w-3 h-3" /> MP4
+                                      </button>
+                                    )}
+                                    {dual.ig.coverUrl && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(dual.ig?.coverUrl)}
+                                        className="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-black text-[10px] flex items-center justify-center gap-1"
+                                        title="Descargar Portada IG"
+                                      >
+                                        <Download className="w-3 h-3" /> Portada
+                                      </button>
+                                    )}
                                   </div>
                                 )}
 
@@ -2891,8 +2926,8 @@ export function GrillaCockpitClient({
                               </div>
 
                               <div className="space-y-1.5 pt-1 border-t border-slate-200">
-                                {dual.tiktok.mp4Url && (
-                                  <div className="grid grid-cols-2 gap-1">
+                                {(dual.tiktok.mp4Url || dual.tiktok.coverUrl) && (
+                                  <div className={`grid ${dual.tiktok.coverUrl ? "grid-cols-3" : "grid-cols-2"} gap-1`}>
                                     <button
                                       type="button"
                                       onClick={() =>
@@ -2907,13 +2942,25 @@ export function GrillaCockpitClient({
                                     >
                                       <span>📂 Finder</span>
                                     </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => void handleDescargar(dual.tiktok?.mp4Url)}
-                                      className="py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
-                                    >
-                                      <Download className="w-3 h-3" /> MP4
-                                    </button>
+                                    {dual.tiktok.mp4Url && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(dual.tiktok?.mp4Url)}
+                                        className="py-1 rounded-lg bg-slate-900 text-white font-black text-[10px] flex items-center justify-center gap-1"
+                                      >
+                                        <Download className="w-3 h-3" /> MP4
+                                      </button>
+                                    )}
+                                    {dual.tiktok.coverUrl && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void handleDescargar(dual.tiktok?.coverUrl)}
+                                        className="py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-400 text-slate-900 font-black text-[10px] flex items-center justify-center gap-1"
+                                        title="Descargar Portada TikTok"
+                                      >
+                                        <Download className="w-3 h-3" /> Portada
+                                      </button>
+                                    )}
                                   </div>
                                 )}
 
