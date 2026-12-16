@@ -3302,6 +3302,9 @@ export function GrillaCockpitClient({
                       <div className="h-full bg-emerald-500 transition-all" style={{ width: `${pctSubidos}%` }} />
                     </div>
                   </div>
+                  <p className="text-[10px] font-semibold text-blue-900/90 leading-snug">
+                    Objetivo de la semana: 2 piezas por día (12:30 / 18:30 TikTok · 21:00 IG) conectadas al Plan Diario.
+                  </p>
                 </div>
 
                 {/* 2. Filtros rápidos */}
@@ -3390,6 +3393,9 @@ export function GrillaCockpitClient({
                                       </span>
                                       <span className="font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-900 uppercase">
                                         {moldeLabel}
+                                      </span>
+                                      <span className="font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
+                                        {ROL_PIEZA_ETIQUETA[bloque.rol]}
                                       </span>
                                     </div>
                                     <div className="mt-1 text-xs font-black text-slate-900 leading-snug">
