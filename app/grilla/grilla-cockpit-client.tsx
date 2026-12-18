@@ -257,15 +257,27 @@ export const getSubproductExactTimes = (slot: string) => {
       wa: "13:30",
     };
   }
+  if (slot === "21:00") {
+    return {
+      video: "21:00",
+      tiktokVideo: "18:30",
+      cover: "21:00",
+      carousel: "21:10",
+      stories: "21:15",
+      copy: "21:00",
+      comment: "21:05",
+      wa: "21:30",
+    };
+  }
   return {
-    video: "21:00",
-    tiktokVideo: "18:30",
-    cover: "21:00",
-    carousel: "21:10",
-    stories: "21:15",
-    copy: "21:00",
-    comment: "21:05",
-    wa: "21:30",
+    video: slot,
+    tiktokVideo: slot,
+    cover: slot,
+    carousel: slot,
+    stories: slot,
+    copy: slot,
+    comment: slot,
+    wa: slot,
   };
 };
 

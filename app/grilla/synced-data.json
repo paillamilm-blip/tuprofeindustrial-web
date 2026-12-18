@@ -37,8 +37,34 @@
   },
   "registroEntries": 8,
   "completedBaseline": {
-    "lun14": {},
-    "mar15": {},
+    "lun30": {
+      "lun-1230-video": true,
+      "lun-1230-video_ig": true,
+      "lun-1230-video_tt": true,
+      "lun-2100-video_ig": true,
+      "lun-2100-video_tt": false
+    },
+    "mar01": {
+      "mar-1230-video": true,
+      "mar-1230-video_ig": true,
+      "mar-1230-video_tt": true,
+      "mar-2100-video_ig": true,
+      "mar-2100-video_tt": false
+    },
+    "lun14": {
+      "lun-1230-video": true,
+      "lun-1230-video_ig": true,
+      "lun-1230-video_tt": true,
+      "lun-2100-video_ig": true,
+      "lun-2100-video_tt": false
+    },
+    "mar15": {
+      "mar-1230-video": true,
+      "mar-1230-video_ig": true,
+      "mar-1230-video_tt": true,
+      "mar-2100-video_ig": true,
+      "mar-2100-video_tt": false
+    },
     "mie16": {},
     "jue17": {},
     "vie18": {},
