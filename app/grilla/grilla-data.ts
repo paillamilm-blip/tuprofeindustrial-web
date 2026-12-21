@@ -214,7 +214,7 @@ Escribe «EXAMEN» por interno 👇
         role: "matias",
         title: "Álgebra universitaria · Trampa de dominio (x² - 4)/(x - 2) = 0",
         detail:
-          "Corto (35.8 s · 4 redes) · cuaderno_del_profe Verde · B-roll 2.0s + Manim (hueco en (2, 4) y requiere_etiqueta_ia).",
+          "Corto (35.8 s · 4 redes) · cuaderno_del_profe Verde · Arranque golpe_tachado + Manim (hueco en (2, 4) con zoom).",
         videoDownloadUrl: "/motor-assets/videos/LUN21-1800-CORTO-TRAMPA-DOMINIO.mp4?v=202612211140",
         videoLabel: "LUN21-1800-CORTO-TRAMPA-DOMINIO.mp4",
         finderPath:
@@ -228,7 +228,7 @@ Escribe «EXAMEN» por interno 👇
         copies: [
           {
             key: "lun21-1800-ig",
-            label: "📸 Copy IG / FB / TikTok (Etiqueta IA)",
+            label: "📸 Copy IG / FB / TikTok",
             tone: "primary",
             text: `Por qué x = 2 no es solución de (x² - 4)/(x - 2) = 0 en Álgebra universitaria. Evita dividir por cero y reconoce el hueco en (2, 4).
 
