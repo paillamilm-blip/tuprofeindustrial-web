@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T11:40:00-03:00",
+  "syncedAt": "2026-12-21T13:20:00-03:00",
   "syncSource": "semana-21-27-dic",
   "semana": {
     "ancla": "2026-12-21",
@@ -38,7 +38,7 @@
   "registroEntries": 2,
   "completedBaseline": {},
   "prunedPastVideos": [],
-  "activeVideoCount": 2,
+  "activeVideoCount": 12,
   "activeVideoSizeMb": 9.4,
   "weekendReadiness": []
 }
