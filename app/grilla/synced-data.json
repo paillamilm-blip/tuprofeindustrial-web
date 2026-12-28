@@ -1,44 +1,146 @@
 {
-  "syncedAt": "2026-12-21T13:20:00-03:00",
-  "syncSource": "semana-21-27-dic",
+  "syncedAt": "2026-12-27T21:43:52-03:00",
+  "syncSource": "semana-funciones-plan",
   "semana": {
     "ancla": "2026-12-21",
-    "hoy": "2026-12-21",
+    "hoy": "2026-12-27",
     "dias": {
       "lun21": {
         "iso": "2026-12-21",
-        "folder": "Lunes 21-12"
+        "folder": "LUNES"
       },
       "mar22": {
         "iso": "2026-12-22",
-        "folder": "Martes 22-12"
+        "folder": "MARTES"
       },
       "mie23": {
         "iso": "2026-12-23",
-        "folder": "Miercoles 23-12"
+        "folder": "MIERCOLES"
       },
       "jue24": {
         "iso": "2026-12-24",
-        "folder": "Jueves 24-12"
+        "folder": "JUEVES"
       },
       "vie25": {
         "iso": "2026-12-25",
-        "folder": "Viernes 25-12"
+        "folder": "VIERNES"
       },
       "sab26": {
         "iso": "2026-12-26",
-        "folder": "Sabado 26-12"
+        "folder": "SABADO"
       },
       "dom27": {
         "iso": "2026-12-27",
-        "folder": "Domingo 27-12"
+        "folder": "DOMINGO"
       }
     }
   },
-  "registroEntries": 2,
-  "completedBaseline": {},
-  "prunedPastVideos": [],
-  "activeVideoCount": 12,
-  "activeVideoSizeMb": 9.4,
-  "weekendReadiness": []
+  "registroEntries": 13,
+  "completedBaseline": {
+    "lun21": {},
+    "mar22": {},
+    "mie23": {},
+    "jue24": {},
+    "vie25": {},
+    "sab26": {},
+    "dom27": {}
+  },
+  "prunedPastVideos": [
+    "DOM20-1230-IG-LATA-CILINDRO.mp4",
+    "DOM20-1230-TIKTOK-LATA-CILINDRO.mp4",
+    "DOM20-1830-TIKTOK-ERRORES-MATRICES.mp4",
+    "DOM20-2100-IG-ERRORES-MATRICES.mp4",
+    "JUE17-1230-IG-ERRORES-ALGEBRA.mp4",
+    "JUE17-1230-TIKTOK-ERRORES-ALGEBRA.mp4",
+    "JUE17-1830-TIKTOK-HERVIDOR-CHILE.mp4",
+    "JUE17-2100-IG-HERVIDOR-CHILE.mp4",
+    "LUN14-1230-IG-ERRORES-EXAMEN.mp4",
+    "LUN14-1230-TIKTOK-ERRORES-EXAMEN.mp4",
+    "LUN14-1830-TIKTOK-CUADRADO-5.mp4",
+    "LUN14-2100-IG-CUADRADO-5.mp4",
+    "MAR15-1230-IG-RAIZ-VALOR-ABSOLUTO.mp4",
+    "MAR15-1230-TIKTOK-RAIZ-VALOR-ABSOLUTO.mp4",
+    "MAR15-1830-TIKTOK-ANGULO-45.mp4",
+    "MAR15-2100-IG-ANGULO-45.mp4",
+    "MIE16-1230-IG-LIMITES-INFINITO.mp4",
+    "MIE16-1230-TIKTOK-LIMITES-INFINITO.mp4",
+    "MIE16-1830-TIKTOK-PLANO-INCLINADO.mp4",
+    "MIE16-2100-IG-PLANO-INCLINADO.mp4",
+    "SAB19-1230-IG-VECTORES-3-4.mp4",
+    "SAB19-1230-TIKTOK-VECTORES-3-4.mp4",
+    "SAB19-1830-TIKTOK-INTERES-ESTUDIO.mp4",
+    "SAB19-2100-IG-INTERES-ESTUDIO.mp4",
+    "VIE18-1230-IG-SUBE-BAJA-20.mp4",
+    "VIE18-1230-TIKTOK-SUBE-BAJA-20.mp4",
+    "VIE18-1830-TIKTOK-MOHR.mp4",
+    "VIE18-2100-IG-MOHR.mp4"
+  ],
+  "activeVideoCount": 13,
+  "activeVideoSizeMb": 47.7,
+  "referenciadosFaltantes": [],
+  "weekendReadiness": [
+    {
+      "iso": "2026-12-21",
+      "dayKey": "lun21",
+      "label": "Lunes 21",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-22",
+      "dayKey": "mar22",
+      "label": "Martes 22",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-23",
+      "dayKey": "mie23",
+      "label": "Miércoles 23",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-24",
+      "dayKey": "jue24",
+      "label": "Jueves 24",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-25",
+      "dayKey": "vie25",
+      "label": "Viernes 25",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-26",
+      "dayKey": "sab26",
+      "label": "Sábado 26",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    },
+    {
+      "iso": "2026-12-27",
+      "dayKey": "dom27",
+      "label": "Domingo 27",
+      "status": "pendiente_render",
+      "summary": "13:00 Conversión · 21:00 Alcance nocturno",
+      "assetCount": 0,
+      "notes": "Pauta y copies listos · Render a decisión de Matías"
+    }
+  ]
 }
