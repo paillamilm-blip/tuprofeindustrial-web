@@ -310,6 +310,43 @@ Escribe «EXAMEN» por interno 👇
         },
       },
       {
+        id: "mar29-1300-errores-factorizar",
+        time: "13:00",
+        minutesFromMidnight: 13 * 60,
+        category: "video",
+        role: "matias",
+        title: "Martes 29 Dic · Cálculo 1 — 3 errores al factorizar",
+        detail: "Corto (31.4 s · 1080×1920 · 4 redes) · cuaderno_del_profe Rojo · golpe_tachado + academic_focus.mp3.",
+        videoDownloadUrl: "/motor-assets/videos/MAR29-1300-ERRORES-FACTORIZAR.mp4?v=202612292055",
+        videoLabel: "MAR29-1300-ERRORES-FACTORIZAR.mp4",
+        finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 29-12/1300_Corto/MAR29-1300-ERRORES-FACTORIZAR.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MAR29-1300-ERRORES-FACTORIZAR.jpg?v=202612292055",
+          downloadUrl: "/motor-assets/portadas/MAR29-1300-ERRORES-FACTORIZAR.jpg?v=202612292055",
+          name: "Portada 3 errores al factorizar",
+        },
+        copies: [
+          {
+            key: "mar29-fact-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `Si tachas así en un examen de Cálculo 1, te quitan todo el puntaje.
+
+No canceles términos que restan ni olvides la restricción x ≠ 3 antes de simplificar (x² - 9)/(x - 3). Factoriza primero y recién después simplifica.
+
+En x = 3, ¿hay una asíntota o un hueco? Te leo en comentarios 👇
+
+#calculo1 #factorizacion #algebra #ejerciciosresueltos #tuprofeindustrial`,
+          },
+          {
+            key: "mar29-fact-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "3 errores al factorizar en Cálculo 1 (no taches sumandos así)",
+          },
+        ],
+      },
+      {
         id: "mar29-banach-tarski-3d",
         time: "21:15",
         minutesFromMidnight: 21 * 60 + 15,
@@ -367,6 +404,16 @@ Comenta «PARADOJA» si quieres más datos así 👇
         mp4Name: "MAR22-1800-CORTO-CONTINUA-DERIVABLE.mp4",
         coverUrl: "/motor-assets/portadas/MAR22-1800-CORTO-CONTINUA-DERIVABLE.jpg?v=202612211320",
         coverName: "MAR22-1800-CORTO-CONTINUA-DERIVABLE.jpg",
+      },
+      {
+        id: "vid-mar29-fact",
+        time: "13:00",
+        title: "Cálculo 1 · 3 errores al factorizar (Martes 29 Dic)",
+        duration: "31.4 s",
+        mp4Url: "/motor-assets/videos/MAR29-1300-ERRORES-FACTORIZAR.mp4?v=202612292055",
+        mp4Name: "MAR29-1300-ERRORES-FACTORIZAR.mp4",
+        coverUrl: "/motor-assets/portadas/MAR29-1300-ERRORES-FACTORIZAR.jpg?v=202612292055",
+        coverName: "MAR29-1300-ERRORES-FACTORIZAR.jpg",
       },
       {
         id: "vid-mar29-bt",
