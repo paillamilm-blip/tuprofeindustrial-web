@@ -309,6 +309,43 @@ Escribe «EXAMEN» por interno 👇
           name: "Portada Continua Derivable",
         },
       },
+      {
+        id: "mar29-banach-tarski-3d",
+        time: "21:15",
+        minutesFromMidnight: 21 * 60 + 15,
+        category: "video",
+        role: "matias",
+        title: "Martes 29 Dic · Dato 3D — Paradoja de Banach-Tarski",
+        detail: "Corto (30.6 s · 1080×1920 · 4 redes) · consola_noche + Blender 5.3.1 Fresnel (#00E5FF / #FFD600) + curious_circuitry.mp3 + SFX.",
+        videoDownloadUrl: "/motor-assets/videos/MAR29-BANACH-TARSKI-3D.mp4?v=202612291812",
+        videoLabel: "MAR29-BANACH-TARSKI-3D.mp4",
+        finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Martes 29-12/1300_Corto/MAR29-BANACH-TARSKI-3D.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MAR29-BANACH-TARSKI-3D.jpg?v=202612291812",
+          downloadUrl: "/motor-assets/portadas/MAR29-BANACH-TARSKI-3D.jpg?v=202612291812",
+          name: "Portada Banach-Tarski 3D",
+        },
+        copies: [
+          {
+            key: "mar29-bt-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `¿Duplicar una esfera sólida sin agregar ni un punto?
+
+En matemáticas es real: la paradoja de Banach-Tarski. Cortas la esfera en solo 5 piezas tan complejas que pierden el concepto de volumen, y con el Axioma de Elección las rearmas en dos esferas iguales a la original.
+
+Comenta «PARADOJA» si quieres más datos así 👇
+
+#banachtarski #matematicas #paradoja #infinito #tuprofeindustrial`,
+          },
+          {
+            key: "mar29-bt-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "La paradoja de Banach-Tarski en 30 segundos (5 piezas no medibles)",
+          },
+        ],
+      },
     ],
     videos: [
       {
@@ -330,6 +367,16 @@ Escribe «EXAMEN» por interno 👇
         mp4Name: "MAR22-1800-CORTO-CONTINUA-DERIVABLE.mp4",
         coverUrl: "/motor-assets/portadas/MAR22-1800-CORTO-CONTINUA-DERIVABLE.jpg?v=202612211320",
         coverName: "MAR22-1800-CORTO-CONTINUA-DERIVABLE.jpg",
+      },
+      {
+        id: "vid-mar29-bt",
+        time: "21:15",
+        title: "Dato 3D · Paradoja de Banach-Tarski (Martes 29 Dic)",
+        duration: "30.6 s",
+        mp4Url: "/motor-assets/videos/MAR29-BANACH-TARSKI-3D.mp4?v=202612291812",
+        mp4Name: "MAR29-BANACH-TARSKI-3D.mp4",
+        coverUrl: "/motor-assets/portadas/MAR29-BANACH-TARSKI-3D.jpg?v=202612291812",
+        coverName: "MAR29-BANACH-TARSKI-3D.jpg",
       },
     ],
     carousels: [],
