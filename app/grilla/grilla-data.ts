@@ -471,6 +471,43 @@ Comenta «PARADOJA» si quieres más datos así 👇
           name: "Portada Raíz Suma",
         },
       },
+      {
+        id: "mie30-trompeta-gabriel-3d",
+        time: "21:15",
+        minutesFromMidnight: 21 * 60 + 15,
+        category: "video",
+        role: "matias",
+        title: "Miércoles 30 Dic · Dato 3D — La Trompeta de Gabriel",
+        detail: "Corto (25.6 s · 1080×1920 · 4 redes) · 4 bandas fijas (referencia/trompeta_gabriel_ref.jpg) + Blender vidrio/wireframe + líquido cian + curious_circuitry.mp3.",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612292324",
+        videoLabel: "MIE30-TROMPETA-GABRIEL-3D.mp4",
+        finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 30-12/1300_Corto/MIE30-TROMPETA-GABRIEL-3D.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
+          downloadUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
+          name: "Portada Trompeta de Gabriel 3D",
+        },
+        copies: [
+          {
+            key: "mie30-tg-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `¿Se puede llenar de pintura algo que jamás podrías pintar por fuera?
+
+Gira y = 1/x desde x = 1 hasta el infinito: nace la Trompeta de Gabriel. Su volumen es finito (V = π ≈ 3,14), pero su área superficial es infinita (A = ∞).
+
+Guarda este dato si te voló la cabeza 👇
+
+#calculo #trompetadegabriel #matematicas #paradoja #tuprofeindustrial`,
+          },
+          {
+            key: "mie30-tg-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "La paradoja de la Trompeta de Gabriel (volumen finito y área infinita)",
+          },
+        ],
+      },
     ],
     videos: [
       {
@@ -492,6 +529,16 @@ Comenta «PARADOJA» si quieres más datos así 👇
         mp4Name: "MIE23-1800-CORTO-RAIZ-SUMA.mp4",
         coverUrl: "/motor-assets/portadas/MIE23-1800-CORTO-RAIZ-SUMA.jpg?v=202612211320",
         coverName: "MIE23-1800-CORTO-RAIZ-SUMA.jpg",
+      },
+      {
+        id: "vid-mie30-tg",
+        time: "21:15",
+        title: "Dato 3D · La Trompeta de Gabriel (Miércoles 30 Dic)",
+        duration: "25.6 s",
+        mp4Url: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612292324",
+        mp4Name: "MIE30-TROMPETA-GABRIEL-3D.mp4",
+        coverUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
+        coverName: "MIE30-TROMPETA-GABRIEL-3D.jpg",
       },
     ],
     carousels: [],
