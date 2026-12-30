@@ -1,49 +1,49 @@
 {
-  "syncedAt": "2026-12-27T21:43:52-03:00",
+  "syncedAt": "2026-12-29T21:09:17-03:00",
   "syncSource": "semana-funciones-plan",
   "semana": {
-    "ancla": "2026-12-21",
-    "hoy": "2026-12-27",
+    "ancla": "2026-12-28",
+    "hoy": "2026-12-29",
     "dias": {
-      "lun21": {
-        "iso": "2026-12-21",
+      "lun28": {
+        "iso": "2026-12-28",
         "folder": "LUNES"
       },
-      "mar22": {
-        "iso": "2026-12-22",
+      "mar29": {
+        "iso": "2026-12-29",
         "folder": "MARTES"
       },
-      "mie23": {
-        "iso": "2026-12-23",
+      "mie30": {
+        "iso": "2026-12-30",
         "folder": "MIERCOLES"
       },
-      "jue24": {
-        "iso": "2026-12-24",
+      "jue31": {
+        "iso": "2026-12-31",
         "folder": "JUEVES"
       },
-      "vie25": {
-        "iso": "2026-12-25",
+      "vie01": {
+        "iso": "2027-01-01",
         "folder": "VIERNES"
       },
-      "sab26": {
-        "iso": "2026-12-26",
+      "sab02": {
+        "iso": "2027-01-02",
         "folder": "SABADO"
       },
-      "dom27": {
-        "iso": "2026-12-27",
+      "dom03": {
+        "iso": "2027-01-03",
         "folder": "DOMINGO"
       }
     }
   },
   "registroEntries": 13,
   "completedBaseline": {
-    "lun21": {},
-    "mar22": {},
-    "mie23": {},
-    "jue24": {},
-    "vie25": {},
-    "sab26": {},
-    "dom27": {}
+    "lun28": {},
+    "mar29": {},
+    "mie30": {},
+    "jue31": {},
+    "vie01": {},
+    "sab02": {},
+    "dom03": {}
   },
   "prunedPastVideos": [
     "DOM20-1230-IG-LATA-CILINDRO.mp4",
@@ -75,68 +75,68 @@
     "VIE18-1830-TIKTOK-MOHR.mp4",
     "VIE18-2100-IG-MOHR.mp4"
   ],
-  "activeVideoCount": 13,
-  "activeVideoSizeMb": 47.7,
+  "activeVideoCount": 15,
+  "activeVideoSizeMb": 56.6,
   "referenciadosFaltantes": [],
   "weekendReadiness": [
     {
-      "iso": "2026-12-21",
-      "dayKey": "lun21",
-      "label": "Lunes 21",
+      "iso": "2026-12-28",
+      "dayKey": "lun28",
+      "label": "Lunes 28",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-22",
-      "dayKey": "mar22",
-      "label": "Martes 22",
+      "iso": "2026-12-29",
+      "dayKey": "mar29",
+      "label": "Martes 29",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-23",
-      "dayKey": "mie23",
-      "label": "Miércoles 23",
+      "iso": "2026-12-30",
+      "dayKey": "mie30",
+      "label": "Miércoles 30",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-24",
-      "dayKey": "jue24",
-      "label": "Jueves 24",
+      "iso": "2026-12-31",
+      "dayKey": "jue31",
+      "label": "Jueves 31",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-25",
-      "dayKey": "vie25",
-      "label": "Viernes 25",
+      "iso": "2027-01-01",
+      "dayKey": "vie01",
+      "label": "Viernes 1",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-26",
-      "dayKey": "sab26",
-      "label": "Sábado 26",
+      "iso": "2027-01-02",
+      "dayKey": "sab02",
+      "label": "Sábado 2",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,
       "notes": "Pauta y copies listos · Render a decisión de Matías"
     },
     {
-      "iso": "2026-12-27",
-      "dayKey": "dom27",
-      "label": "Domingo 27",
+      "iso": "2027-01-03",
+      "dayKey": "dom03",
+      "label": "Domingo 3",
       "status": "pendiente_render",
       "summary": "13:00 Conversión · 21:00 Alcance nocturno",
       "assetCount": 0,

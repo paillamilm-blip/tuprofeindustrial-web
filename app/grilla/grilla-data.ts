@@ -166,8 +166,8 @@ export const DAYS_DATA: Record<DayKey, DaySchedule> = {
   lun30: {
     key: "lun30",
     shortLabel: "Lun",
-    fullLabel: "Lunes 21 Dic",
-    isoDate: "2026-12-21",
+    fullLabel: "Lunes 28 Dic",
+    isoDate: "2026-12-28",
     actions: [
       {
         id: "lun21-1300-video",
@@ -270,8 +270,8 @@ Escribe «EXAMEN» por interno 👇
   mar01: {
     key: "mar01",
     shortLabel: "Mar",
-    fullLabel: "Martes 22 Dic",
-    isoDate: "2026-12-22",
+    fullLabel: "Martes 29 Dic",
+    isoDate: "2026-12-29",
     actions: [
       {
         id: "mar22-1300-video",
@@ -432,8 +432,8 @@ Comenta «PARADOJA» si quieres más datos así 👇
   mie02: {
     key: "mie02",
     shortLabel: "Mié",
-    fullLabel: "Miércoles 23 Dic",
-    isoDate: "2026-12-23",
+    fullLabel: "Miércoles 30 Dic",
+    isoDate: "2026-12-30",
     actions: [
       {
         id: "mie23-1300-video",
@@ -500,8 +500,8 @@ Comenta «PARADOJA» si quieres más datos así 👇
   jue03: {
     key: "jue03",
     shortLabel: "Jue",
-    fullLabel: "Jueves 24 Dic (Nochebuena)",
-    isoDate: "2026-12-24",
+    fullLabel: "Jueves 31 Dic (Fin de Año)",
+    isoDate: "2026-12-31",
     actions: [
       {
         id: "jue24-1300-video",
@@ -568,8 +568,8 @@ Comenta «PARADOJA» si quieres más datos así 👇
   vie04: {
     key: "vie04",
     shortLabel: "Vie",
-    fullLabel: "Viernes 25 Dic (Navidad)",
-    isoDate: "2026-12-25",
+    fullLabel: "Viernes 01 Ene (Año Nuevo)",
+    isoDate: "2027-01-01",
     actions: [
       {
         id: "vie25-1300-video",
@@ -664,8 +664,8 @@ Comenta «PARADOJA» si quieres más datos así 👇
   sab05: {
     key: "sab05",
     shortLabel: "Sáb",
-    fullLabel: "Sábado 26 Dic",
-    isoDate: "2026-12-26",
+    fullLabel: "Sábado 02 Ene",
+    isoDate: "2027-01-02",
     actions: [
       {
         id: "sab26-1300-video",
@@ -732,8 +732,8 @@ Comenta «PARADOJA» si quieres más datos así 👇
   dom06: {
     key: "dom06",
     shortLabel: "Dom",
-    fullLabel: "Domingo 27 Dic",
-    isoDate: "2026-12-27",
+    fullLabel: "Domingo 03 Ene",
+    isoDate: "2027-01-03",
     actions: [
       {
         id: "dom27-1300-video",
