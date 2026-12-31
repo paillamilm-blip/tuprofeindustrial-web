@@ -766,7 +766,7 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
         copies: [
           {
             key: "jue31-lb-fin-ig",
-            label: "📸 Copy IG / FB / TikTok",
+            label: "📸 Copy Instagram / Facebook",
             tone: "primary",
             text: `Así colapsó el sistema hidráulico de Minera Los Bronces y este fue su impacto ambiental, con cifras oficiales:
 
@@ -775,13 +775,44 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
 3. Clausura: Causa S-87-2026 (2.º Tribunal Ambiental) mantiene paralización hasta el 15 de enero de 2027.
 
 Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
+Línea base: diseño 1.500 m³/h vs operada 2.200 m³/h · agua neutralizada pH 5,2.
 
 #losbronces #impactoambiental #ingenieria #mineria #tuprofeindustrial`,
           },
           {
-            key: "jue31-lb-fin-yt",
+            key: "jue31-lb-fin-tt",
+            label: "🎵 Descripción TikTok",
+            tone: "primary",
+            text: `Así colapsó Minera Los Bronces y este fue su impacto ambiental (con cifras oficiales):
+
+• Sobrecarga: 2.800 m³/h frente a 1.500 m³/h de diseño (+86,7% · 361 L/s sin neutralizar).
+• Química: pH cayó de 5,2 a 3,6 (39,8× más acidez; Fe 215×, Cu 32×, As 16×).
+• Causa S-87-2026 (2.º Tribunal Ambiental): paralizada hasta el 15 de enero de 2027.
+
+Comparte este análisis para que se entienda con datos reales y síguenos para más ingeniería aplicada.
+
+#losbronces #impactoambiental #ingenieria #mineria #chile #tuprofeindustrial`,
+          },
+          {
+            key: "jue31-lb-fin-yt-titulo",
             label: "▶️ Título YouTube Shorts",
             text: "Los Bronces: impacto ambiental y colapso hidráulico (cifras oficiales S-87-2026)",
+          },
+          {
+            key: "jue31-lb-fin-yt-desc",
+            label: "▶️ Descripción YouTube Shorts",
+            text: `Análisis técnico del colapso hidráulico en Minera Los Bronces y su impacto ambiental con datos oficiales:
+
+1. Sobrecarga hidráulica: planta diseñada para 1.500 m³/h recibió 2.800 m³/h (+86,7% sobre diseño; déficit operacional de +1.300 m³/h ≈ 361 L/s sin neutralizar).
+2. Colapso del pH: descarga sin tratar bajó de pH 5,2 a 3,6 (10^1,6 ≈ 39,8× más acidez [H⁺]). Excesos respecto a la solución tratada de la propia mina: Fe 215×, Cu 32× y As 16×.
+3. Impacto y clausura legal: cierre preventivo de captaciones en el río Mapocho mientras el río Maipo sostuvo el agua potable. Causa S-87-2026 del 2.º Tribunal Ambiental mantiene paralización hasta el 15 de enero de 2027.
+
+Fuente: MinMinería · 2.º Tribunal Ambiental (S-87-2026) · SMA · U. de Chile.
+Línea base: diseño 1.500 m³/h vs operada 2.200 m³/h · agua neutralizada pH 5,2.
+
+Comparte este análisis y suscríbete a @tuprofeindustrial para más ingeniería aplicada.
+
+#losbronces #impactoambiental #ingenieriaindustrial #mineria #tuprofeindustrial #shorts`,
           },
         ],
       },
