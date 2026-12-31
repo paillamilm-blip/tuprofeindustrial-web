@@ -586,6 +586,45 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
           },
         ],
       },
+      {
+        id: "mie30-los-bronces-fusion-ab",
+        time: "22:45",
+        minutesFromMidnight: 22 * 60 + 45,
+        category: "video",
+        role: "matias",
+        title: "Miércoles 30 Dic · Dato 3D — Los Bronces: 3 escenas (Fusión A + B)",
+        detail: "Corto (88.8 s · 1080×1920 · 4 redes) · Estructura Opción A + cámara 2.5D Blender + caudal/derrame líquido UV + medidores animados + Whisper y=0.74.",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-LOS-BRONCES-FUSION-AB.mp4?v=202612310011",
+        videoLabel: "MIE30-LOS-BRONCES-FUSION-AB.mp4",
+        finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/los-bronces-fusion-ab/los-bronces-fusion-ab.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MIE30-LOS-BRONCES-FUSION-AB.jpg?v=202612310011",
+          downloadUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-FUSION-AB.jpg?v=202612310011",
+          name: "Portada Los Bronces Fusión A + B",
+        },
+        copies: [
+          {
+            key: "mie30-lb-ab-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `Así colapsó el sistema hidráulico de Minera Los Bronces, en 3 escenas y con cifras oficiales:
+
+1. Sobrecarga: diseñada para 1.500 m³/h, recibió 2.800 m³/h (+86,7% · déficit de 361 L/s).
+2. Química: pH bajó de 5,2 a 3,6 (39,8× más acidez; Fe 215×, Cu 32×, As 16×).
+3. Clausura: Causa S-87-2026 (2° Tribunal Ambiental) mantiene paralización hasta el 15 de enero de 2027.
+
+Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
+
+#losbronces #ingenieria #medioambiente #mineria #tuprofeindustrial`,
+          },
+          {
+            key: "mie30-lb-ab-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "Los Bronces: 3 escenas de la falla hidráulica (Fusión A + B)",
+          },
+        ],
+      },
     ],
     videos: [
       {
@@ -637,6 +676,16 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
         mp4Name: "MIE30-LOS-BRONCES-OPCION-B-BLENDER.mp4",
         coverUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg?v=202612302259",
         coverName: "MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg",
+      },
+      {
+        id: "vid-mie30-lb-ab",
+        time: "22:45",
+        title: "Dato 3D · Los Bronces 3 escenas (Fusión A + B)",
+        duration: "88.8 s",
+        mp4Url: "/motor-assets/videos/MIE30-LOS-BRONCES-FUSION-AB.mp4?v=202612310011",
+        mp4Name: "MIE30-LOS-BRONCES-FUSION-AB.mp4",
+        coverUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-FUSION-AB.jpg?v=202612310011",
+        coverName: "MIE30-LOS-BRONCES-FUSION-AB.jpg",
       },
     ],
     carousels: [],
