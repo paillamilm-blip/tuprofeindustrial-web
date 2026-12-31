@@ -747,6 +747,45 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
     isoDate: "2026-12-31",
     actions: [
       {
+        id: "jue31-los-bronces-impacto-ambiental",
+        time: "12:00",
+        minutesFromMidnight: 12 * 60,
+        category: "video",
+        role: "matias",
+        title: "Jueves 31 Dic · Dato 3D — Los Bronces: Impacto Ambiental (Versión Final)",
+        detail: "Corto (89.1 s · 1080×1920 · 4 redes · 0 hallazgos auditoría) · Fondo negro puro + LaTeX real + espuma 3D translúcida + medidor semáforo + cierre CTA logo TP + Whisper y=0.74.",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.mp4?v=202612311156",
+        videoLabel: "MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.mp4",
+        finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/los-bronces-impacto-ambiental/los-bronces-impacto-ambiental.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.jpg?v=202612311156",
+          downloadUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.jpg?v=202612311156",
+          name: "Portada Los Bronces Impacto Ambiental (Final)",
+        },
+        copies: [
+          {
+            key: "jue31-lb-fin-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `Así colapsó el sistema hidráulico de Minera Los Bronces y este fue su impacto ambiental, con cifras oficiales:
+
+1. Caudal: diseñada para 1.500 m³/h, recibió 2.800 m³/h (+86,7% · déficit de 361 L/s sin neutralizar).
+2. Química: pH bajó de 5,2 a 3,6 (39,8× más acidez; Fe 215×, Cu 32×, As 16×).
+3. Clausura: Causa S-87-2026 (2.º Tribunal Ambiental) mantiene paralización hasta el 15 de enero de 2027.
+
+Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
+
+#losbronces #impactoambiental #ingenieria #mineria #tuprofeindustrial`,
+          },
+          {
+            key: "jue31-lb-fin-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "Los Bronces: impacto ambiental y colapso hidráulico (cifras oficiales S-87-2026)",
+          },
+        ],
+      },
+      {
         id: "jue24-1300-video",
         time: "13:00",
         minutesFromMidnight: 13 * 60,
@@ -784,6 +823,16 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
       },
     ],
     videos: [
+      {
+        id: "vid-jue31-lb-final",
+        time: "12:00",
+        title: "Dato 3D · Los Bronces: Impacto Ambiental (Versión Final)",
+        duration: "89.1 s",
+        mp4Url: "/motor-assets/videos/MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.mp4?v=202612311156",
+        mp4Name: "MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.mp4",
+        coverUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.jpg?v=202612311156",
+        coverName: "MIE30-LOS-BRONCES-IMPACTO-AMBIENTAL.jpg",
+      },
       {
         id: "vid-jue24-1300",
         time: "13:00",
