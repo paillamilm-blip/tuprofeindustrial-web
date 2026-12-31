@@ -479,13 +479,13 @@ Comenta «PARADOJA» si quieres más datos así 👇
         role: "matias",
         title: "Miércoles 30 Dic · Dato 3D — La Trompeta de Gabriel",
         detail: "Corto (28.4 s · 1080×1920 · 4 redes · 0 hallazgos auditoría) · consola_noche (chip DATO + fuente) + Blender vidrio/wireframe + líquido cian + cierre CTA logo TP.",
-        videoDownloadUrl: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612292324",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612311757",
         videoLabel: "MIE30-TROMPETA-GABRIEL-3D.mp4",
         finderPath: "/Users/documentos/Documents/tuprofeindustrial/Publicar/Miercoles 30-12/1300_Corto/MIE30-TROMPETA-GABRIEL-3D.mp4",
         qcDefaultPending: true,
         assetPreview: {
-          url: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
-          downloadUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
+          url: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612311757",
+          downloadUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612311757",
           name: "Portada Trompeta de Gabriel 3D",
         },
         copies: [
@@ -691,9 +691,9 @@ Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
         time: "21:15",
         title: "Dato 3D · La Trompeta de Gabriel (Miércoles 30 Dic)",
         duration: "28.4 s",
-        mp4Url: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612292324",
+        mp4Url: "/motor-assets/videos/MIE30-TROMPETA-GABRIEL-3D.mp4?v=202612311757",
         mp4Name: "MIE30-TROMPETA-GABRIEL-3D.mp4",
-        coverUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
+        coverUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612311757",
         coverName: "MIE30-TROMPETA-GABRIEL-3D.jpg",
       },
       {
