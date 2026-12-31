@@ -508,6 +508,84 @@ Guarda este dato si te voló la cabeza 👇
           },
         ],
       },
+      {
+        id: "mie30-los-bronces-opcion-a",
+        time: "21:45",
+        minutesFromMidnight: 21 * 60 + 45,
+        category: "video",
+        role: "matias",
+        title: "Miércoles 30 Dic · Dato — Los Bronces: 3 escenas (Opción A · Motor TPI)",
+        detail: "Corto (85.4 s · 1080×1920 · 4 redes) · consola_noche + ilustraciones isométricas + capas_animadas + Whisper y=0.74.",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-LOS-BRONCES-OPCION-A.mp4?v=202612302259",
+        videoLabel: "MIE30-LOS-BRONCES-OPCION-A.mp4",
+        finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/los-bronces-3-escenas/los-bronces-3-escenas.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-A.jpg?v=202612302259",
+          downloadUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-A.jpg?v=202612302259",
+          name: "Portada Los Bronces Opción A",
+        },
+        copies: [
+          {
+            key: "mie30-lb-a-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `Así colapsó el sistema hidráulico de Minera Los Bronces, en 3 escenas y con cifras oficiales:
+
+1. Sobrecarga: diseñada para 1.500 m³/h, recibió 2.800 m³/h (+86,7% · déficit de 361 L/s).
+2. Química: pH bajó de 5,2 a 3,6 (39,8× más acidez; Fe 215×, Cu 32×, As 16×).
+3. Clausura: Causa S-87-2026 (2° Tribunal Ambiental) mantiene paralización hasta el 15 de enero de 2027.
+
+Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
+
+#losbronces #ingenieria #medioambiente #mineria #tuprofeindustrial`,
+          },
+          {
+            key: "mie30-lb-a-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "Los Bronces: 3 escenas de la falla hidráulica (cifras oficiales S-87-2026)",
+          },
+        ],
+      },
+      {
+        id: "mie30-los-bronces-opcion-b",
+        time: "22:15",
+        minutesFromMidnight: 22 * 60 + 15,
+        category: "video",
+        role: "matias",
+        title: "Miércoles 30 Dic · Dato 3D — Los Bronces: 3 escenas (Opción B · Blender 2.5D)",
+        detail: "Corto (88.8 s · 1080×1920 · 4 redes) · Blender 5.3.1 EEVEE 4 planos en Z + cámara ease-out + Charon + Whisper y=0.74.",
+        videoDownloadUrl: "/motor-assets/videos/MIE30-LOS-BRONCES-OPCION-B-BLENDER.mp4?v=202612302259",
+        videoLabel: "MIE30-LOS-BRONCES-OPCION-B-BLENDER.mp4",
+        finderPath: "/Users/documentos/Downloads/tuprofeindustrial-videos/salida/los-bronces-3-escenas-blender/los-bronces-3-escenas-blender.mp4",
+        qcDefaultPending: true,
+        assetPreview: {
+          url: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg?v=202612302259",
+          downloadUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg?v=202612302259",
+          name: "Portada Los Bronces Opción B (Blender)",
+        },
+        copies: [
+          {
+            key: "mie30-lb-b-ig",
+            label: "📸 Copy IG / FB / TikTok",
+            tone: "primary",
+            text: `Así colapsó el sistema hidráulico de Minera Los Bronces, en 3 escenas y con cifras oficiales:
+
+1. Sobrecarga: diseñada para 1.500 m³/h, recibió 2.800 m³/h (+86,7% · déficit de 361 L/s).
+2. Química: pH bajó de 5,2 a 3,6 (39,8× más acidez; Fe 215×, Cu 32×, As 16×).
+3. Clausura: Causa S-87-2026 (2° Tribunal Ambiental) mantiene paralización hasta el 15 de enero de 2027.
+
+Fuente: MinMinería · 2.º Tribunal Ambiental · SMA · U. de Chile.
+
+#losbronces #ingenieria #medioambiente #mineria #tuprofeindustrial`,
+          },
+          {
+            key: "mie30-lb-b-yt",
+            label: "▶️ Título YouTube Shorts",
+            text: "Los Bronces: 3 escenas de la falla hidráulica (Blender 2.5D)",
+          },
+        ],
+      },
     ],
     videos: [
       {
@@ -539,6 +617,26 @@ Guarda este dato si te voló la cabeza 👇
         mp4Name: "MIE30-TROMPETA-GABRIEL-3D.mp4",
         coverUrl: "/motor-assets/portadas/MIE30-TROMPETA-GABRIEL-3D.jpg?v=202612292324",
         coverName: "MIE30-TROMPETA-GABRIEL-3D.jpg",
+      },
+      {
+        id: "vid-mie30-lb-a",
+        time: "21:45",
+        title: "Dato · Los Bronces 3 escenas (Opción A · Motor TPI)",
+        duration: "85.4 s",
+        mp4Url: "/motor-assets/videos/MIE30-LOS-BRONCES-OPCION-A.mp4?v=202612302259",
+        mp4Name: "MIE30-LOS-BRONCES-OPCION-A.mp4",
+        coverUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-A.jpg?v=202612302259",
+        coverName: "MIE30-LOS-BRONCES-OPCION-A.jpg",
+      },
+      {
+        id: "vid-mie30-lb-b",
+        time: "22:15",
+        title: "Dato 3D · Los Bronces 3 escenas (Opción B · Blender 2.5D)",
+        duration: "88.8 s",
+        mp4Url: "/motor-assets/videos/MIE30-LOS-BRONCES-OPCION-B-BLENDER.mp4?v=202612302259",
+        mp4Name: "MIE30-LOS-BRONCES-OPCION-B-BLENDER.mp4",
+        coverUrl: "/motor-assets/portadas/MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg?v=202612302259",
+        coverName: "MIE30-LOS-BRONCES-OPCION-B-BLENDER.jpg",
       },
     ],
     carousels: [],
